@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { getDb, schema } from "@/db";
 import { verifyRecipient } from "@/server/campaigns/token";
+import { rateLimit } from "@/server/rate-limit";
 
 /*
   One-click unsubscribe (spec §13 + privacy spec §8).
@@ -12,9 +13,22 @@ import { verifyRecipient } from "@/server/campaigns/token";
 */
 
 async function handle(req: NextRequest) {
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  if (!rateLimit(`unsub:${ip}`, 30, 60_000).allowed) {
+    return new NextResponse("Too many requests", { status: 429 });
+  }
+
   const recipientId = req.nextUrl.searchParams.get("r");
   const signature = req.nextUrl.searchParams.get("s");
-  if (!recipientId || !signature || !verifyRecipient(recipientId, signature)) {
+  // Any verification failure (including missing secret or malformed id)
+  // must surface as 400, never a 500 that leaks internals.
+  let valid = false;
+  try {
+    valid = Boolean(recipientId && signature && verifyRecipient(recipientId, signature));
+  } catch {
+    valid = false;
+  }
+  if (!recipientId || !valid) {
     return new NextResponse("Invalid link", { status: 400 });
   }
 

@@ -14,7 +14,7 @@ export async function LandingHeader() {
           <Logo />
         </Link>
         <div className="flex items-center gap-3">
-          <LanguageSwitcher className="hidden sm:inline-flex" />
+          <LanguageSwitcher />
           <Link
             href="/login"
             className="text-sm font-semibold text-ink-soft transition-colors hover:text-ink"

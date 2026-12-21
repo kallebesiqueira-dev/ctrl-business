@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { and, eq, ilike } from "drizzle-orm";
 import { getDb, schema } from "@/db";
+import { rateLimit } from "@/server/rate-limit";
 
 /*
   WhatsApp Business Platform webhook (Meta Cloud API).
@@ -37,6 +38,10 @@ interface InboundMessage {
 export async function POST(req: NextRequest) {
   if (!process.env.WHATSAPP_VERIFY_TOKEN) {
     return new NextResponse("Not configured", { status: 404 });
+  }
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  if (!rateLimit(`wa:${ip}`, 120, 60_000).allowed) {
+    return new NextResponse("Too many requests", { status: 429 });
   }
 
   const payload = (await req.json().catch(() => null)) as {

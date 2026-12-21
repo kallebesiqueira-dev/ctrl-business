@@ -327,6 +327,54 @@
     "delete": "Elimina",
     "cancel": "Annulla"
   },
+  "settings": {
+    "title": "Impostazioni",
+    "subtitle": "Account, piano, lingua e privacy in un unico posto.",
+    "account": {
+      "title": "Account",
+      "name": "Nome",
+      "email": "E-mail",
+      "organization": "Organizzazione",
+      "memberSince": "Membro dal"
+    },
+    "plan": {
+      "title": "Piano e crediti",
+      "status": {
+        "trialing": "Periodo di prova",
+        "active": "Attivo",
+        "past_due": "Pagamento in sospeso",
+        "canceled": "Annullato",
+        "expired": "Scaduto"
+      },
+      "trialEnds": "scade il {date}",
+      "credits": "Crediti IA disponibili: {balance} su {monthly} mensili.",
+      "compare": "Confronta i piani",
+      "current": "Piano attuale",
+      "back": "Torna alle impostazioni",
+      "contactSales": "Contatta le vendite",
+      "salesNote": "L'attivazione dei piani a pagamento avviene tramite CTRL Agency (vendite@ctrlagency.dev). Il checkout online sarà disponibile prossimamente."
+    },
+    "language": {
+      "title": "Lingua",
+      "text": "Scegli la lingua dell'interfaccia."
+    },
+    "privacy": {
+      "title": "Privacy Center",
+      "text": "Esercita i tuoi diritti: accesso, portabilità e cancellazione dei dati (GDPR).",
+      "export": "Esporta i miei dati (JSON)",
+      "exportHint": "Scarica una copia completa dei dati della tua organizzazione. La richiesta viene registrata.",
+      "deleteAccount": "Elimina account e dati",
+      "deleteWarningTitle": "Questa azione è irreversibile.",
+      "deleteWarningText": "Verranno eliminati l'account, l'organizzazione e tutti i dati (lead, messaggi, campagne). Scrivi ELIMINA per confermare.",
+      "deleteConfirmLabel": "Conferma eliminazione",
+      "deleteForever": "Elimina definitivamente",
+      "deleteCancel": "Annulla",
+      "deleteErrors": {
+        "NOT_OWNER": "Solo il proprietario dell'organizzazione può eliminare l'account.",
+        "HAS_OTHER_MEMBERS": "Rimuovi prima gli altri membri dell'organizzazione."
+      }
+    }
+  },
   "results": {
     "title": "Monitora le performance e misura la tua crescita.",
     "subtitle": "Analizza campagne, agenti e vendite con la tua dashboard semplice e automatica.",

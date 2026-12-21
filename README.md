@@ -47,12 +47,36 @@ npm run dev
 
 I limiti per piano sono nella tabella `plans` (colonna `limits`, JSONB) e sono modificabili senza cambiare codice.
 
+## Servizi esterni (tutti opzionali in sviluppo, errori chiari se assenti)
+
+| Variabile | Servizio | Usata per |
+|---|---|---|
+| `DATABASE_URL` | Neon PostgreSQL | tutto il data layer |
+| `BETTER_AUTH_SECRET` | — | sessioni, cifratura token, firme HMAC |
+| `ANTHROPIC_API_KEY` | Anthropic | agenti IA (qualificazione, comunicazione, follow-up) |
+| `SCRAPER_API_URL` | gosom/google-maps-scraper (Docker) | prospezione Google Maps |
+| `RESEND_API_KEY` + `EMAIL_FROM` | Resend | e-mail transazionali e campagne |
+| `WHATSAPP_*` | Meta WhatsApp Business Platform | canale WhatsApp + webhook |
+| `GOOGLE_CLIENT_ID/SECRET` | Google Cloud | login Google + Google Calendar |
+| `ADMIN_EMAILS` | — | gestione Centro Assistenza |
+
+## Test
+
+```bash
+npm test          # unit (Vitest): crypto, token HMAC, CSV parser, rate limiter, embed
+npm run test:e2e  # Playwright: landing, i18n, auth pages, security headers (desktop + mobile)
+```
+
 ## Stato sviluppo (spec §25)
 
-- [x] **FASE 1 — Foundation**: repo, design system, database multi-tenant, auth, i18n, landing, login/registrazione, piani
-- [ ] FASE 2 — Core Platform (Prospezione IA, scraper, mappa, lead)
-- [ ] FASE 3 — Communication
-- [ ] FASE 4 — Automation
-- [ ] FASE 5 — Analytics
-- [ ] FASE 6 — Support
-- [ ] FASE 7 — Security & Release
+- [x] **FASE 1 — Foundation**: repo, design system, database multi-tenant, auth, i18n, landing, piani
+- [x] **FASE 2 — Core Platform**: Prospezione IA, scraper adapter, mappa MapLibre, Lead e Clienti, qualificazione
+- [x] **FASE 3 — Communication**: Messaggi, WhatsApp, E-mail Marketing, Segmenti, disiscrizione/suppression
+- [x] **FASE 4 — Automation**: motore automazioni, Google Calendar (token cifrati), Follow-up Agent
+- [x] **FASE 5 — Analytics**: Risultati con metriche reali e grafici SVG
+- [x] **FASE 6 — Support**: pulsante supporto, ticket, Centro Assistenza amministrabile
+- [x] **FASE 7 — Security & Release**: Impostazioni + Privacy Center (export/cancellazione), security headers, rate limiting, test, matrice di conformità
+
+### Blocchi noti al rilascio commerciale
+
+Vedi [docs/compliance-matrix.md](docs/compliance-matrix.md) §6: informative legali, MFA admin, retention automatica, suite tenant-isolation su DB reale. Lo stato attuale è idoneo a **beta privata**.

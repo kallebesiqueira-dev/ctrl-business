@@ -327,6 +327,54 @@
     "delete": "Delete",
     "cancel": "Cancel"
   },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Account, plan, language and privacy in one place.",
+    "account": {
+      "title": "Account",
+      "name": "Name",
+      "email": "Email",
+      "organization": "Organization",
+      "memberSince": "Member since"
+    },
+    "plan": {
+      "title": "Plan and credits",
+      "status": {
+        "trialing": "Trial period",
+        "active": "Active",
+        "past_due": "Payment past due",
+        "canceled": "Canceled",
+        "expired": "Expired"
+      },
+      "trialEnds": "ends {date}",
+      "credits": "Available AI credits: {balance} of {monthly} monthly.",
+      "compare": "Compare plans",
+      "current": "Current plan",
+      "back": "Back to settings",
+      "contactSales": "Contact sales",
+      "salesNote": "Paid plan activation is handled by CTRL Agency (vendite@ctrlagency.dev). Online checkout is coming soon."
+    },
+    "language": {
+      "title": "Language",
+      "text": "Choose the interface language."
+    },
+    "privacy": {
+      "title": "Privacy Center",
+      "text": "Exercise your rights: data access, portability and erasure (GDPR).",
+      "export": "Export my data (JSON)",
+      "exportHint": "Download a full copy of your organization's data. The request is logged.",
+      "deleteAccount": "Delete account and data",
+      "deleteWarningTitle": "This action is irreversible.",
+      "deleteWarningText": "Your account, organization and all data (leads, messages, campaigns) will be deleted. Type ELIMINA to confirm.",
+      "deleteConfirmLabel": "Confirm deletion",
+      "deleteForever": "Delete permanently",
+      "deleteCancel": "Cancel",
+      "deleteErrors": {
+        "NOT_OWNER": "Only the organization owner can delete the account.",
+        "HAS_OTHER_MEMBERS": "Remove the other organization members first."
+      }
+    }
+  },
   "results": {
     "title": "Monitor performance and measure your growth.",
     "subtitle": "Analyze campaigns, agents and sales with your simple, automatic dashboard.",
