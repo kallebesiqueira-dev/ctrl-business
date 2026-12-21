@@ -1,7 +1,8 @@
-import "dotenv/config";
-import { drizzle } from "drizzle-orm/neon-http";
-import { neon } from "@neondatabase/serverless";
-import * as schema from "./schema";
+import { config } from "dotenv";
+config({ path: ".env.local" });
+config();
+
+import { getDb, schema } from "./index";
 import { PLAN_DEFINITIONS } from "../config/plans";
 
 /*
@@ -20,9 +21,7 @@ const AI_AGENTS = [
 ];
 
 async function main() {
-  const url = process.env.DATABASE_URL;
-  if (!url) throw new Error("DATABASE_URL is not set");
-  const db = drizzle(neon(url), { schema });
+  const db = getDb();
 
   for (const plan of PLAN_DEFINITIONS) {
     await db
@@ -65,6 +64,7 @@ async function main() {
   }
 
   console.log("Seed completed.");
+  process.exit(0); // the pg pool would otherwise keep the process alive
 }
 
 main().catch((err) => {

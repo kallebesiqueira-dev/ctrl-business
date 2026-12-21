@@ -18,6 +18,12 @@ function createAuth() {
     enabled: true,
     minPasswordLength: 8,
   },
+  // Dev runs on 4455 (dev) and 4456 (prod build) — both must be trusted.
+  trustedOrigins: [
+    "http://localhost:3000",
+    "http://localhost:4455",
+    "http://localhost:4456",
+  ],
   socialProviders:
     process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
       ? {

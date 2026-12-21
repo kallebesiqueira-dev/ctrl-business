@@ -1,5 +1,9 @@
 import { defineConfig } from "drizzle-kit";
-import "dotenv/config";
+import { config } from "dotenv";
+
+// Next.js convention: secrets live in .env.local (with .env as fallback).
+config({ path: ".env.local" });
+config();
 
 export default defineConfig({
   schema: "./src/db/schema/index.ts",
