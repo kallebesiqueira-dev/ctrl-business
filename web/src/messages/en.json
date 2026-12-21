@@ -11,6 +11,7 @@
     "name": "Full name",
     "loading": "Loading…",
     "language": "Language",
+    "genericError": "Something went wrong. Please try again.",
     "perMonth": "/month",
     "mostPopular": "Most popular",
     "footerTagline": "CTRL Business is a CTRL Agency product.",
@@ -178,6 +179,91 @@
   "app": {
     "welcome": "Hi, {name}!",
     "heroTitle": "CTRL Business Your growth hub.",
-    "heroSubtitle": "Find new customers, communicate, automate and grow your company's sales with Artificial Intelligence."
+    "heroSubtitle": "Find new customers, communicate, automate and grow your company's sales with Artificial Intelligence.",
+    "stats": {
+      "leadsTotal": "Total leads",
+      "leadsQualified": "Qualified leads",
+      "customers": "Customers",
+      "credits": "AI credits"
+    }
+  },
+  "prospecting": {
+    "title": "Find new customers with Artificial Intelligence",
+    "subtitle": "Describe your ideal customer: the AI interprets the request, searches companies on Google Maps and saves them to your leads.",
+    "placeholder": "E.g. accounting firms in Milan",
+    "start": "Start AI prospecting",
+    "starting": "Starting…",
+    "interpretedByAi": "Request interpreted by AI",
+    "interpretedByRules": "Request interpreted (AI not configured: basic parsing)",
+    "jobs": "Recent searches",
+    "noJobs": "No searches yet. Start your first prospecting above.",
+    "results": "{count} results",
+    "map": "Lead map",
+    "noMapData": "No leads with coordinates to show on the map.",
+    "status": {
+      "pending": "Pending",
+      "running": "Running",
+      "paused": "Paused",
+      "completed": "Completed",
+      "failed": "Failed",
+      "canceled": "Canceled"
+    },
+    "errors": {
+      "SCRAPER_NOT_CONFIGURED": "The scraping worker is not configured. Set SCRAPER_API_URL and start the Google Maps Scraper service.",
+      "WORKER_ERROR": "The scraping worker is not responding. Check that the service is running.",
+      "INVALID_QUERY": "Enter a description of at least 3 characters."
+    }
+  },
+  "leads": {
+    "title": "Manage your leads and customers in one place.",
+    "subtitle": "Organize contacts, track opportunities and turn leads into customers.",
+    "searchPlaceholder": "Search by name, email or industry…",
+    "newLead": "New lead",
+    "empty": "No leads found. Start a prospecting search or add a lead manually.",
+    "total": "Total: {count}",
+    "pageOf": "Page {page} of {pages}",
+    "prev": "Previous",
+    "next": "Next",
+    "company": "Company",
+    "cityCol": "City",
+    "contactsCol": "Contacts",
+    "scoreCol": "Score",
+    "statusCol": "Status",
+    "notes": "Notes",
+    "saveNotes": "Save notes",
+    "activities": "Recent activity",
+    "noActivities": "No activity recorded.",
+    "qualify": "Qualify with AI",
+    "qualifying": "Qualifying…",
+    "qualified": "Score assigned: {score}/100",
+    "details": "Details",
+    "source": "Source",
+    "acquiredAt": "Acquired on",
+    "back": "Back to leads",
+    "create": "Create lead",
+    "cancel": "Cancel",
+    "allStatuses": "All statuses",
+    "status": {
+      "new": "New",
+      "to_verify": "To verify",
+      "qualified": "Qualified",
+      "contacted": "Contacted",
+      "interested": "Interested",
+      "negotiation": "Negotiation",
+      "customer": "Customer",
+      "not_interested": "Not interested"
+    },
+    "activityType": {
+      "created": "Lead created",
+      "status_change": "Status change",
+      "ai_qualification": "AI qualification",
+      "note": "Note"
+    },
+    "errors": {
+      "AI_NOT_CONFIGURED": "AI is not configured. Set ANTHROPIC_API_KEY to use qualification.",
+      "INSUFFICIENT_CREDITS": "Insufficient AI credits. Upgrade your plan or wait for renewal.",
+      "AGENT_FAILED": "The agent could not complete the analysis. No credits charged.",
+      "NOT_FOUND": "Lead not found."
+    }
   }
 }

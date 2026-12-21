@@ -11,6 +11,7 @@
     "name": "Nome completo",
     "loading": "Caricamento…",
     "language": "Lingua",
+    "genericError": "Si è verificato un errore. Riprova.",
     "perMonth": "/mese",
     "mostPopular": "Più scelto",
     "footerTagline": "CTRL Business è un prodotto CTRL Agency.",
@@ -178,6 +179,91 @@
   "app": {
     "welcome": "Ciao, {name}!",
     "heroTitle": "CTRL Business Il tuo hub di crescita.",
-    "heroSubtitle": "Trova nuovi clienti, comunica, automatizza e aumenta le vendite della tua azienda con l'Intelligenza Artificiale."
+    "heroSubtitle": "Trova nuovi clienti, comunica, automatizza e aumenta le vendite della tua azienda con l'Intelligenza Artificiale.",
+    "stats": {
+      "leadsTotal": "Lead totali",
+      "leadsQualified": "Lead qualificati",
+      "customers": "Clienti",
+      "credits": "Crediti IA"
+    }
+  },
+  "prospecting": {
+    "title": "Trova nuovi clienti con l'Intelligenza Artificiale",
+    "subtitle": "Descrivi il cliente ideale: l'IA interpreta la richiesta, cerca le aziende su Google Maps e le salva nei tuoi lead.",
+    "placeholder": "Es. studi commercialisti a Milano",
+    "start": "Avvia la prospezione con IA",
+    "starting": "Avvio in corso…",
+    "interpretedByAi": "Richiesta interpretata dall'IA",
+    "interpretedByRules": "Richiesta interpretata (IA non configurata: analisi di base)",
+    "jobs": "Ricerche recenti",
+    "noJobs": "Nessuna ricerca ancora. Avvia la prima prospezione qui sopra.",
+    "results": "{count} risultati",
+    "map": "Mappa dei lead",
+    "noMapData": "Nessun lead con coordinate da mostrare sulla mappa.",
+    "status": {
+      "pending": "In attesa",
+      "running": "In esecuzione",
+      "paused": "In pausa",
+      "completed": "Completata",
+      "failed": "Non riuscita",
+      "canceled": "Annullata"
+    },
+    "errors": {
+      "SCRAPER_NOT_CONFIGURED": "Il worker di scraping non è configurato. Imposta SCRAPER_API_URL e avvia il servizio Google Maps Scraper.",
+      "WORKER_ERROR": "Il worker di scraping non risponde. Verifica che il servizio sia attivo.",
+      "INVALID_QUERY": "Inserisci una descrizione di almeno 3 caratteri."
+    }
+  },
+  "leads": {
+    "title": "Gestisci i tuoi lead e clienti in un unico posto.",
+    "subtitle": "Organizza contatti, monitora le opportunità e trasforma i lead in clienti.",
+    "searchPlaceholder": "Cerca per nome, email o settore…",
+    "newLead": "Nuovo lead",
+    "empty": "Nessun lead trovato. Avvia una prospezione o aggiungi un lead manualmente.",
+    "total": "Totale: {count}",
+    "pageOf": "Pagina {page} di {pages}",
+    "prev": "Precedente",
+    "next": "Successiva",
+    "company": "Azienda",
+    "cityCol": "Città",
+    "contactsCol": "Contatti",
+    "scoreCol": "Punteggio",
+    "statusCol": "Stato",
+    "notes": "Note",
+    "saveNotes": "Salva note",
+    "activities": "Attività recenti",
+    "noActivities": "Nessuna attività registrata.",
+    "qualify": "Qualifica con IA",
+    "qualifying": "Qualificazione in corso…",
+    "qualified": "Punteggio assegnato: {score}/100",
+    "details": "Dettagli",
+    "source": "Fonte",
+    "acquiredAt": "Acquisito il",
+    "back": "Torna ai lead",
+    "create": "Crea lead",
+    "cancel": "Annulla",
+    "allStatuses": "Tutti gli stati",
+    "status": {
+      "new": "Nuovo",
+      "to_verify": "Da verificare",
+      "qualified": "Qualificato",
+      "contacted": "Contattato",
+      "interested": "Interessato",
+      "negotiation": "Trattativa",
+      "customer": "Cliente",
+      "not_interested": "Non interessato"
+    },
+    "activityType": {
+      "created": "Lead creato",
+      "status_change": "Cambio di stato",
+      "ai_qualification": "Qualificazione IA",
+      "note": "Nota"
+    },
+    "errors": {
+      "AI_NOT_CONFIGURED": "L'IA non è configurata. Imposta ANTHROPIC_API_KEY per usare la qualificazione.",
+      "INSUFFICIENT_CREDITS": "Crediti IA insufficienti. Passa a un piano superiore o attendi il rinnovo.",
+      "AGENT_FAILED": "L'agente non è riuscito a completare l'analisi. Nessun credito addebitato.",
+      "NOT_FOUND": "Lead non trovato."
+    }
   }
 }

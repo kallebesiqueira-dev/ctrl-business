@@ -1,19 +1,35 @@
 import { headers } from "next/headers";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { Sparkles, MessageCircle, Mail, Zap, ArrowRight } from "lucide-react";
+import {
+  Sparkles,
+  MessageCircle,
+  Mail,
+  Zap,
+  ArrowRight,
+  Users,
+  BadgeCheck,
+  Trophy,
+  Coins,
+} from "lucide-react";
 import { getAuth } from "@/lib/auth";
 import { Card } from "@/components/ui/card";
+import { getHomeStats } from "@/server/stats";
 
-/*
-  Home (FASE 2 will expand this with live data).
-  No fake metrics are shown — only real session data and quick actions.
-*/
+/* Home shows only real per-organization data — never fake metrics. */
 export default async function HomePage() {
   const session = (await getAuth().api.getSession({ headers: await headers() }))!;
   const t = await getTranslations("app");
   const nav = await getTranslations("nav");
+  const stats = await getHomeStats();
   const firstName = session.user.name.split(" ")[0];
+
+  const statCards = [
+    { key: "leadsTotal", value: stats.leadsTotal, icon: Users, positive: false },
+    { key: "leadsQualified", value: stats.leadsQualified, icon: BadgeCheck, positive: true },
+    { key: "customers", value: stats.customers, icon: Trophy, positive: true },
+    { key: "credits", value: stats.credits, icon: Coins, positive: false },
+  ] as const;
 
   const quickActions = [
     { label: nav("prospecting"), href: "/app/prospecting", icon: Sparkles },
@@ -42,6 +58,28 @@ export default async function HomePage() {
           {t("heroSubtitle")}
         </p>
       </Card>
+
+      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+        {statCards.map(({ key, value, icon: Icon, positive }) => (
+          <Card key={key} className="p-5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold uppercase tracking-wide text-ink-faint">
+                {t(`stats.${key}`)}
+              </span>
+              <span
+                className={
+                  positive
+                    ? "flex size-8 items-center justify-center rounded-lg bg-positive-soft text-positive"
+                    : "flex size-8 items-center justify-center rounded-lg bg-brand-50 text-brand-600"
+                }
+              >
+                <Icon className="size-4" strokeWidth={1.9} />
+              </span>
+            </div>
+            <p className="mt-2 text-3xl font-bold text-ink">{value}</p>
+          </Card>
+        ))}
+      </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {quickActions.map(({ label, href, icon: Icon }) => (
