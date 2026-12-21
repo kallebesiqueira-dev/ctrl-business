@@ -1,0 +1,183 @@
+{
+  "common": {
+    "appName": "CTRL Business",
+    "getStarted": "Start for free",
+    "seeHow": "See how it works",
+    "login": "Sign in",
+    "register": "Sign up",
+    "logout": "Sign out",
+    "email": "Email",
+    "password": "Password",
+    "name": "Full name",
+    "loading": "Loading…",
+    "language": "Language",
+    "perMonth": "/month",
+    "mostPopular": "Most popular",
+    "footerTagline": "CTRL Business is a CTRL Agency product.",
+    "allRightsReserved": "All rights reserved."
+  },
+  "landing": {
+    "hero": {
+      "title": "Find new customers. Automate sales. Grow with Artificial Intelligence.",
+      "subtitle": "CTRL Business turns prospecting into a smart, simple and automated process.",
+      "badge": "AI customer acquisition platform"
+    },
+    "flow": {
+      "title": "From search to conversion",
+      "subtitle": "A simple, automated journey guided by artificial intelligence.",
+      "steps": {
+        "search": "Search",
+        "identify": "Identification",
+        "qualify": "Qualification",
+        "contact": "Contact",
+        "convert": "Conversion"
+      }
+    },
+    "how": {
+      "title": "How it works",
+      "subtitle": "Four steps to turn a search into a business opportunity.",
+      "steps": [
+        { "title": "Define your target", "text": "Describe your ideal customer in plain words. The AI interprets the request and prepares the search." },
+        { "title": "Find companies", "text": "The platform searches real companies on Google Maps and public sources, with geographic and industry filters." },
+        { "title": "Qualify leads", "text": "AI agents analyze each company and assign a quality and priority score." },
+        { "title": "Start the conversation", "text": "Personalized messages via WhatsApp and email, scheduled follow-ups and calendar appointments." }
+      ]
+    },
+    "agents": {
+      "title": "Intelligent agents at your service",
+      "subtitle": "A team of specialized AI agents working in the background, under your control.",
+      "items": [
+        { "name": "Research Agent", "text": "Finds companies and collects public information." },
+        { "name": "Qualification Agent", "text": "Evaluates the quality of every potential customer." },
+        { "name": "Website Analysis Agent", "text": "Analyzes company websites and spots opportunities." },
+        { "name": "Communication Agent", "text": "Prepares personalized, relevant messages." },
+        { "name": "Follow-up Agent", "text": "Suggests when and how to re-engage a lead." },
+        { "name": "Marketing Agent", "text": "Creates email campaigns and sales content." }
+      ]
+    },
+    "maps": {
+      "title": "Google Maps search and interactive map",
+      "text": "Search by geographic area, see companies on the map, filter by industry, rating and online presence. Results are saved automatically to your leads."
+    },
+    "qualification": {
+      "title": "Automatic lead qualification",
+      "text": "Every lead gets a score based on real data: industry, reviews, website, available contacts. You focus only on the best opportunities."
+    },
+    "communication": {
+      "title": "Automated communication, always under control",
+      "text": "WhatsApp Business and email in a single inbox. The AI suggests replies, you approve what gets sent. No message leaves without your authorization."
+    },
+    "segments": {
+      "title": "Dynamic segments",
+      "text": "Group leads by area, industry or potential. Use segments in campaigns and automations."
+    },
+    "results": {
+      "title": "Dashboard and results",
+      "text": "Leads generated, qualified, converted. Campaigns and agent activity. All in one simple, readable dashboard."
+    },
+    "pricing": {
+      "title": "Plans and pricing",
+      "subtitle": "Start free, grow when you want. Transparent pricing, no hidden costs.",
+      "free": {
+        "name": "Free",
+        "price": "€0",
+        "duration": "3-day trial",
+        "features": [
+          "Platform access",
+          "Limited Google Maps search",
+          "Limited AI credits",
+          "Limited lead qualification",
+          "Dashboard and AI agent testing"
+        ],
+        "cta": "Start for free"
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "€27",
+        "features": [
+          "Full AI prospecting",
+          "Google Maps Scraper",
+          "Smart qualification",
+          "WhatsApp and email",
+          "Campaigns and automations",
+          "Google Calendar",
+          "Results and reports"
+        ],
+        "cta": "Choose Pro"
+      },
+      "premium": {
+        "name": "Premium",
+        "price": "€47",
+        "features": [
+          "Everything in Pro",
+          "More AI credits",
+          "Higher search capacity",
+          "Advanced automations",
+          "Priority AI agents",
+          "Advanced reporting",
+          "Priority support"
+        ],
+        "cta": "Choose Premium"
+      }
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": [
+        { "q": "Is CTRL Business a CRM?", "a": "No. It is a customer acquisition platform: it finds companies, qualifies them with AI and helps you contact them. Lead management is included, but the goal is finding new customers." },
+        { "q": "Where does company data come from?", "a": "From public sources such as Google Maps. We only collect necessary business data, in compliance with GDPR and data minimization." },
+        { "q": "Does the AI send messages on its own?", "a": "No. The AI prepares messages and suggestions, but every external send requires the authorizations you configure." },
+        { "q": "Can I cancel anytime?", "a": "Yes. The subscription is monthly and you can cancel it anytime from settings." },
+        { "q": "What happens after the 3-day trial?", "a": "Premium features are locked, your data stays safe under retention rules, and you can upgrade to a paid plan whenever you want." }
+      ]
+    },
+    "finalCta": {
+      "title": "Ready to find your next customers?",
+      "subtitle": "Try CTRL Business free for 3 days. No card required.",
+      "cta": "Start free now"
+    }
+  },
+  "auth": {
+    "loginTitle": "Sign in to your account",
+    "loginSubtitle": "Sign in to manage your campaigns, contacts and automations.",
+    "registerTitle": "Create your account",
+    "registerSubtitle": "Start free: 3-day trial, no card required.",
+    "remember": "Remember me",
+    "forgotPassword": "Forgot your password?",
+    "or": "or continue with",
+    "google": "Sign in with Google",
+    "noAccount": "Don't have an account?",
+    "registerNow": "Sign up now",
+    "haveAccount": "Already have an account?",
+    "organizationName": "Company name",
+    "sidePanel": {
+      "title": "The complete platform to automate your marketing and sales.",
+      "subtitle": "Email marketing, automations, segments, Google Calendar and much more, in one place."
+    },
+    "errors": {
+      "invalidCredentials": "Invalid credentials. Please try again.",
+      "generic": "Something went wrong. Please try again.",
+      "passwordTooShort": "Password must be at least 8 characters."
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "prospecting": "AI Prospecting",
+    "leads": "Leads & Customers",
+    "messages": "Messages",
+    "emailMarketing": "Email Marketing",
+    "calendar": "Google Calendar",
+    "automations": "Automations",
+    "segments": "Segments",
+    "results": "Results",
+    "settings": "Settings",
+    "planPro": "Pro Plan",
+    "planProText": "More leads, automations and results.",
+    "managePlan": "Manage plan",
+    "searchPlaceholder": "Search companies, contacts and opportunities…"
+  },
+  "app": {
+    "welcome": "Hi, {name}!",
+    "heroTitle": "CTRL Business Your growth hub.",
+    "heroSubtitle": "Find new customers, communicate, automate and grow your company's sales with Artificial Intelligence."
+  }
+}

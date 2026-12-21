@@ -1,0 +1,183 @@
+{
+  "common": {
+    "appName": "CTRL Business",
+    "getStarted": "Inizia gratis",
+    "seeHow": "Guarda come funziona",
+    "login": "Accedi",
+    "register": "Registrati",
+    "logout": "Esci",
+    "email": "Email",
+    "password": "Password",
+    "name": "Nome completo",
+    "loading": "Caricamento…",
+    "language": "Lingua",
+    "perMonth": "/mese",
+    "mostPopular": "Più scelto",
+    "footerTagline": "CTRL Business è un prodotto CTRL Agency.",
+    "allRightsReserved": "Tutti i diritti riservati."
+  },
+  "landing": {
+    "hero": {
+      "title": "Trova nuovi clienti. Automatizza le vendite. Cresci con l'Intelligenza Artificiale.",
+      "subtitle": "CTRL Business trasforma la ricerca di potenziali clienti in un processo intelligente, semplice e automatizzato.",
+      "badge": "Piattaforma IA per l'acquisizione clienti"
+    },
+    "flow": {
+      "title": "Dalla ricerca alla conversione",
+      "subtitle": "Un percorso semplice e automatizzato, guidato dall'intelligenza artificiale.",
+      "steps": {
+        "search": "Ricerca",
+        "identify": "Identificazione",
+        "qualify": "Qualificazione",
+        "contact": "Contatto",
+        "convert": "Conversione"
+      }
+    },
+    "how": {
+      "title": "Come funziona",
+      "subtitle": "Quattro passaggi per trasformare una ricerca in un'opportunità commerciale.",
+      "steps": [
+        { "title": "Definisci il target", "text": "Descrivi il cliente ideale con parole semplici. L'IA interpreta la richiesta e prepara la ricerca." },
+        { "title": "Trova le aziende", "text": "La piattaforma cerca aziende reali su Google Maps e nelle fonti pubbliche, con filtri geografici e di settore." },
+        { "title": "Qualifica i lead", "text": "Gli agenti IA analizzano ogni azienda e assegnano un punteggio di qualità e priorità." },
+        { "title": "Avvia il contatto", "text": "Messaggi personalizzati via WhatsApp ed e-mail, follow-up programmati e appuntamenti in calendario." }
+      ]
+    },
+    "agents": {
+      "title": "Agenti intelligenti al tuo servizio",
+      "subtitle": "Un team di agenti IA specializzati che lavora in background, sotto il tuo controllo.",
+      "items": [
+        { "name": "Research Agent", "text": "Cerca aziende e raccoglie informazioni pubbliche." },
+        { "name": "Qualification Agent", "text": "Valuta la qualità di ogni potenziale cliente." },
+        { "name": "Website Analysis Agent", "text": "Analizza il sito aziendale e individua opportunità." },
+        { "name": "Communication Agent", "text": "Prepara messaggi personalizzati e pertinenti." },
+        { "name": "Follow-up Agent", "text": "Suggerisce quando e come ricontattare un lead." },
+        { "name": "Marketing Agent", "text": "Crea campagne e-mail e contenuti commerciali." }
+      ]
+    },
+    "maps": {
+      "title": "Ricerca su Google Maps e mappa interattiva",
+      "text": "Cerca per area geografica, visualizza le aziende sulla mappa, filtra per settore, valutazione e presenza online. I risultati si salvano automaticamente nei tuoi lead."
+    },
+    "qualification": {
+      "title": "Qualificazione automatica dei lead",
+      "text": "Ogni lead riceve un punteggio basato su dati reali: settore, recensioni, sito web, contatti disponibili. Ti concentri solo sulle opportunità migliori."
+    },
+    "communication": {
+      "title": "Comunicazione automatizzata, sempre sotto controllo",
+      "text": "WhatsApp Business ed e-mail in un'unica casella. L'IA suggerisce le risposte, tu approvi gli invii. Nessun messaggio parte senza la tua autorizzazione."
+    },
+    "segments": {
+      "title": "Segmenti dinamici",
+      "text": "Raggruppa i lead per zona, settore o potenziale. Usa i segmenti nelle campagne e nelle automazioni."
+    },
+    "results": {
+      "title": "Dashboard e risultati",
+      "text": "Lead generati, qualificati, convertiti. Campagne e attività degli agenti. Tutto in una dashboard semplice e leggibile."
+    },
+    "pricing": {
+      "title": "Piani e prezzi",
+      "subtitle": "Inizia gratis, cresci quando vuoi. Prezzi trasparenti, nessun costo nascosto.",
+      "free": {
+        "name": "Free",
+        "price": "0 €",
+        "duration": "3 giorni di prova",
+        "features": [
+          "Accesso alla piattaforma",
+          "Ricerca Google Maps limitata",
+          "Crediti IA limitati",
+          "Qualificazione lead limitata",
+          "Dashboard e test degli agenti IA"
+        ],
+        "cta": "Inizia gratis"
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "27 €",
+        "features": [
+          "Prospezione IA completa",
+          "Google Maps Scraper",
+          "Qualificazione intelligente",
+          "WhatsApp ed e-mail",
+          "Campagne e automazioni",
+          "Google Calendar",
+          "Risultati e report"
+        ],
+        "cta": "Scegli Pro"
+      },
+      "premium": {
+        "name": "Premium",
+        "price": "47 €",
+        "features": [
+          "Tutto il piano Pro",
+          "Maggiori crediti IA",
+          "Maggiore capacità di ricerca",
+          "Automazioni avanzate",
+          "Agenti IA con priorità",
+          "Reportistica avanzata",
+          "Supporto prioritario"
+        ],
+        "cta": "Scegli Premium"
+      }
+    },
+    "faq": {
+      "title": "Domande frequenti",
+      "items": [
+        { "q": "CTRL Business è un CRM?", "a": "No. È una piattaforma di acquisizione clienti: trova aziende, le qualifica con l'IA e ti aiuta a contattarle. La gestione dei lead è inclusa, ma l'obiettivo è trovare nuovi clienti." },
+        { "q": "Da dove arrivano i dati delle aziende?", "a": "Da fonti pubbliche come Google Maps. Raccogliamo solo dati aziendali necessari, nel rispetto del GDPR e del principio di minimizzazione." },
+        { "q": "L'IA invia messaggi da sola?", "a": "No. L'IA prepara messaggi e suggerimenti, ma ogni invio esterno richiede le autorizzazioni che configuri tu." },
+        { "q": "Posso annullare quando voglio?", "a": "Sì. L'abbonamento è mensile e puoi annullarlo in qualsiasi momento dalle impostazioni." },
+        { "q": "Cosa succede dopo i 3 giorni di prova?", "a": "Le funzionalità premium si bloccano, i tuoi dati restano al sicuro secondo le regole di conservazione e puoi passare a un piano a pagamento quando vuoi." }
+      ]
+    },
+    "finalCta": {
+      "title": "Pronto a trovare i tuoi prossimi clienti?",
+      "subtitle": "Prova CTRL Business gratis per 3 giorni. Nessuna carta richiesta.",
+      "cta": "Inizia gratis ora"
+    }
+  },
+  "auth": {
+    "loginTitle": "Accedi al tuo account",
+    "loginSubtitle": "Accedi per gestire le tue campagne, contatti e automazioni.",
+    "registerTitle": "Crea il tuo account",
+    "registerSubtitle": "Inizia gratis: 3 giorni di prova, nessuna carta richiesta.",
+    "remember": "Ricordami",
+    "forgotPassword": "Hai dimenticato la password?",
+    "or": "oppure accedi con",
+    "google": "Accedi con Google",
+    "noAccount": "Non hai un account?",
+    "registerNow": "Registrati ora",
+    "haveAccount": "Hai già un account?",
+    "organizationName": "Nome azienda",
+    "sidePanel": {
+      "title": "La piattaforma completa per automatizzare il tuo marketing e le vendite.",
+      "subtitle": "Email marketing, automazioni, segmenti, Google Calendar e molto altro, in un unico posto."
+    },
+    "errors": {
+      "invalidCredentials": "Credenziali non valide. Riprova.",
+      "generic": "Si è verificato un errore. Riprova.",
+      "passwordTooShort": "La password deve contenere almeno 8 caratteri."
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "prospecting": "Prospezione IA",
+    "leads": "Lead e Clienti",
+    "messages": "Messaggi",
+    "emailMarketing": "E-mail Marketing",
+    "calendar": "Google Calendar",
+    "automations": "Automazioni",
+    "segments": "Segmenti",
+    "results": "Risultati",
+    "settings": "Impostazioni",
+    "planPro": "Piano Pro",
+    "planProText": "Più lead, automazioni e risultati.",
+    "managePlan": "Gestisci piano",
+    "searchPlaceholder": "Cerca aziende, contatti e opportunità…"
+  },
+  "app": {
+    "welcome": "Ciao, {name}!",
+    "heroTitle": "CTRL Business Il tuo hub di crescita.",
+    "heroSubtitle": "Trova nuovi clienti, comunica, automatizza e aumenta le vendite della tua azienda con l'Intelligenza Artificiale."
+  }
+}

@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/*
+  CTRL Business design system — derived from the official mockups.
+  Light lavender background, white rounded surfaces, purple gradients,
+  green positive indicators. Do not introduce new accent colors.
+*/
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand purple scale (primary actions, gradients, active nav) */
+  --color-brand-50: #f5f2ff;
+  --color-brand-100: #ece6ff;
+  --color-brand-200: #d9cdff;
+  --color-brand-300: #bda6ff;
+  --color-brand-400: #9d75ff;
+  --color-brand-500: #8347ff;
+  --color-brand-600: #7c3aed;
+  --color-brand-700: #6a21d1;
+  --color-brand-800: #581caa;
+  --color-brand-900: #49198a;
+  --color-brand-950: #2d0e5e;
+
+  /* Surfaces */
+  --color-surface: #f7f5fc;
+  --color-surface-strong: #f1edfa;
+  --color-card: #ffffff;
+
+  /* Ink (text) */
+  --color-ink: #17141f;
+  --color-ink-soft: #5b5668;
+  --color-ink-faint: #8c8699;
+
+  /* Positive indicators (results, growth) */
+  --color-positive: #16a34a;
+  --color-positive-soft: #dcfce7;
+
+  --radius-xl2: 1.25rem;
+
+  --shadow-soft: 0 4px 24px -6px rgb(93 54 180 / 0.10);
+  --shadow-card: 0 2px 12px -2px rgb(93 54 180 / 0.08);
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Glossy brand gradient used on primary buttons and the Piano Pro card */
+.gradient-brand {
+  background-image: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 55%, #6d28d9 100%);
+}
+
+.gradient-brand-text {
+  background-image: linear-gradient(90deg, #7c3aed, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
