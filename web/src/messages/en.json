@@ -257,7 +257,10 @@
       "created": "Lead created",
       "status_change": "Status change",
       "ai_qualification": "AI qualification",
-      "note": "Note"
+      "note": "Note",
+      "message": "Message",
+      "appointment": "Appointment",
+      "follow_up_suggestion": "Follow-up suggestion"
     },
     "errors": {
       "AI_NOT_CONFIGURED": "AI is not configured. Set ANTHROPIC_API_KEY to use qualification.",
@@ -266,7 +269,10 @@
       "NOT_FOUND": "Lead not found."
     },
     "contactEmail": "Contact via email",
-    "contactWhatsapp": "Contact via WhatsApp"
+    "contactWhatsapp": "Contact via WhatsApp",
+    "followUp": "Suggest follow-up",
+    "followUpLoading": "Analyzing…",
+    "followUpResult": "When: {when} · Channel: {channel}"
   },
   "messagesInbox": {
     "title": "All your messages in one place.",
@@ -320,6 +326,77 @@
     "create": "Create segment",
     "delete": "Delete",
     "cancel": "Cancel"
+  },
+  "automations": {
+    "title": "Simple automations, under your control.",
+    "subtitle": "Triggers, conditions and safe actions: external communications always require your approval.",
+    "newAutomation": "New automation",
+    "name": "Automation name",
+    "trigger": "When",
+    "conditions": "If",
+    "actions": "Then",
+    "triggerType": {
+      "lead_created": "New lead created",
+      "lead_status_changed": "Lead status changed",
+      "lead_qualified": "Lead qualified by AI"
+    },
+    "triggerStatus": "Only if the new status is",
+    "anyValue": "Any",
+    "condCity": "City contains",
+    "condIndustry": "Industry contains",
+    "condHasEmail": "Only leads with email",
+    "condMinScore": "Minimum score",
+    "actionType": {
+      "qualify_lead": "Qualify the lead with AI",
+      "set_status": "Set status",
+      "notify": "Send a team notification"
+    },
+    "notifyTitle": "Notification text",
+    "create": "Create automation",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "empty": "No automations. Create one to let the platform work for you.",
+    "history": "Execution history",
+    "noHistory": "No executions yet.",
+    "execStatus": {
+      "pending": "Pending",
+      "running": "Running",
+      "completed": "Completed",
+      "failed": "Failed"
+    }
+  },
+  "calendar": {
+    "title": "Your Google Calendar, linked to leads.",
+    "subtitle": "Sync appointments, create Meet calls and link every meeting to an opportunity.",
+    "connect": "Connect Google Calendar",
+    "connected": "Calendar connected",
+    "disconnect": "Disconnect",
+    "notConfigured": "Google OAuth is not configured. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET.",
+    "connectionError": "Could not read the calendar. Reconnect the account.",
+    "oauthError": "Connection failed. Please retry.",
+    "upcoming": "Upcoming appointments",
+    "noEvents": "No appointments in the next 31 days.",
+    "linkedEvents": "Appointments linked to leads",
+    "noLinkedEvents": "No appointments linked to a lead.",
+    "newAppointment": "New appointment",
+    "eventTitle": "Title",
+    "date": "Date and time",
+    "duration": "Duration (minutes)",
+    "lead": "Linked lead (optional)",
+    "noLead": "No lead",
+    "withMeet": "Create Google Meet call",
+    "create": "Create appointment",
+    "cancel": "Cancel",
+    "created": "Appointment created.",
+    "createdWithMeet": "Appointment created. Meet: {url}",
+    "joinMeet": "Join",
+    "errors": {
+      "NOT_CONNECTED": "Calendar not connected. Connect Google Calendar and retry.",
+      "CREATE_FAILED": "Creation failed. Please retry.",
+      "LEAD_NOT_FOUND": "Lead not found."
+    }
   },
   "campaigns": {
     "title": "Email campaigns that respect your contacts.",

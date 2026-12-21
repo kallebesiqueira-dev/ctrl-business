@@ -6,6 +6,7 @@ import { z } from "zod";
 import { getDb, schema } from "@/db";
 import { requireOrg } from "../context";
 import { parseProspectingQuery } from "../ai/parse-search";
+import { dispatchAutomationEvent } from "../automations/engine";
 import {
   createScraperJob,
   getScraperJobStatus,
@@ -165,6 +166,12 @@ export async function syncScrapingJob(jobId: string) {
         .set({ leadId: lead.id })
         .where(eq(schema.scrapingResults.id, inserted[0].id));
       imported++;
+
+      await dispatchAutomationEvent({
+        type: "lead_created",
+        organizationId: ctx.organizationId,
+        leadId: lead.id,
+      });
     }
 
     await db

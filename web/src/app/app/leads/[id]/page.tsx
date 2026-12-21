@@ -5,12 +5,21 @@ import { ArrowLeft, Globe, Mail, MapPin, MessageCircle, Phone, Star } from "luci
 import { Card } from "@/components/ui/card";
 import { LeadStatusSelect } from "@/components/leads/status-select";
 import { QualifyButton } from "@/components/leads/qualify-button";
+import { FollowUpButton } from "@/components/leads/follow-up-button";
 import { NotesEditor } from "@/components/leads/notes-editor";
 import { getLeadWithActivities } from "@/server/leads";
 import { openConversationForLead } from "@/server/conversations";
 import { cn } from "@/lib/utils";
 
-const ACTIVITY_TYPES = ["created", "status_change", "ai_qualification", "note"];
+const ACTIVITY_TYPES = [
+  "created",
+  "status_change",
+  "ai_qualification",
+  "note",
+  "message",
+  "appointment",
+  "follow_up_suggestion",
+];
 
 export default async function LeadDetailPage({
   params,
@@ -89,6 +98,7 @@ export default async function LeadDetailPage({
 
         <div className="mt-6 flex flex-wrap items-start gap-3 border-t border-brand-100/60 pt-6">
           <QualifyButton leadId={lead.id} />
+          <FollowUpButton leadId={lead.id} />
           {lead.email && (
             <form
               action={async () => {

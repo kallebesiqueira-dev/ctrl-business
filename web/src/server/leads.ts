@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getDb, schema } from "@/db";
 import { requireOrg } from "./context";
+import { dispatchAutomationEvent } from "./automations/engine";
 
 const LEAD_STATUSES = [
   "new",
@@ -116,6 +117,12 @@ export async function createLead(input: z.input<typeof createLeadSchema>) {
     payload: { source: "manual" },
   });
 
+  await dispatchAutomationEvent({
+    type: "lead_created",
+    organizationId: ctx.organizationId,
+    leadId: lead.id,
+  });
+
   revalidatePath("/app/leads");
   return lead;
 }
@@ -143,6 +150,13 @@ export async function updateLeadStatus(leadId: string, status: LeadStatus) {
     userId: ctx.userId,
     type: "status_change",
     payload: { status },
+  });
+
+  await dispatchAutomationEvent({
+    type: "lead_status_changed",
+    organizationId: ctx.organizationId,
+    leadId,
+    status,
   });
 
   revalidatePath("/app/leads");

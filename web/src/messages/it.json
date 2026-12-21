@@ -257,7 +257,10 @@
       "created": "Lead creato",
       "status_change": "Cambio di stato",
       "ai_qualification": "Qualificazione IA",
-      "note": "Nota"
+      "note": "Nota",
+      "message": "Messaggio",
+      "appointment": "Appuntamento",
+      "follow_up_suggestion": "Suggerimento follow-up"
     },
     "errors": {
       "AI_NOT_CONFIGURED": "L'IA non è configurata. Imposta ANTHROPIC_API_KEY per usare la qualificazione.",
@@ -266,7 +269,10 @@
       "NOT_FOUND": "Lead non trovato."
     },
     "contactEmail": "Contatta via e-mail",
-    "contactWhatsapp": "Contatta via WhatsApp"
+    "contactWhatsapp": "Contatta via WhatsApp",
+    "followUp": "Suggerisci follow-up",
+    "followUpLoading": "Analisi in corso…",
+    "followUpResult": "Quando: {when} · Canale: {channel}"
   },
   "messagesInbox": {
     "title": "Tutti i tuoi messaggi in un unico posto.",
@@ -320,6 +326,77 @@
     "create": "Crea segmento",
     "delete": "Elimina",
     "cancel": "Annulla"
+  },
+  "automations": {
+    "title": "Automazioni semplici, sotto il tuo controllo.",
+    "subtitle": "Trigger, condizioni e azioni sicure: le comunicazioni esterne richiedono sempre la tua approvazione.",
+    "newAutomation": "Nuova automazione",
+    "name": "Nome dell'automazione",
+    "trigger": "Quando",
+    "conditions": "Se",
+    "actions": "Allora",
+    "triggerType": {
+      "lead_created": "Nuovo lead creato",
+      "lead_status_changed": "Stato del lead cambiato",
+      "lead_qualified": "Lead qualificato dall'IA"
+    },
+    "triggerStatus": "Solo se il nuovo stato è",
+    "anyValue": "Qualsiasi",
+    "condCity": "Città contiene",
+    "condIndustry": "Settore contiene",
+    "condHasEmail": "Solo lead con e-mail",
+    "condMinScore": "Punteggio minimo",
+    "actionType": {
+      "qualify_lead": "Qualifica il lead con l'IA",
+      "set_status": "Imposta lo stato",
+      "notify": "Invia una notifica al team"
+    },
+    "notifyTitle": "Testo della notifica",
+    "create": "Crea automazione",
+    "cancel": "Annulla",
+    "delete": "Elimina",
+    "enabled": "Attiva",
+    "disabled": "Disattivata",
+    "empty": "Nessuna automazione. Creane una per far lavorare la piattaforma per te.",
+    "history": "Cronologia esecuzioni",
+    "noHistory": "Nessuna esecuzione ancora.",
+    "execStatus": {
+      "pending": "In attesa",
+      "running": "In esecuzione",
+      "completed": "Completata",
+      "failed": "Non riuscita"
+    }
+  },
+  "calendar": {
+    "title": "Il tuo Google Calendar, collegato ai lead.",
+    "subtitle": "Sincronizza gli appuntamenti, crea riunioni Meet e collega ogni incontro a un'opportunità.",
+    "connect": "Collega Google Calendar",
+    "connected": "Calendario collegato",
+    "disconnect": "Scollega",
+    "notConfigured": "Google OAuth non è configurato. Imposta GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET.",
+    "connectionError": "Impossibile leggere il calendario. Ricollega l'account.",
+    "oauthError": "Collegamento non riuscito. Riprova.",
+    "upcoming": "Prossimi appuntamenti",
+    "noEvents": "Nessun appuntamento nei prossimi 31 giorni.",
+    "linkedEvents": "Appuntamenti collegati ai lead",
+    "noLinkedEvents": "Nessun appuntamento collegato a un lead.",
+    "newAppointment": "Nuovo appuntamento",
+    "eventTitle": "Titolo",
+    "date": "Data e ora",
+    "duration": "Durata (minuti)",
+    "lead": "Lead collegato (facoltativo)",
+    "noLead": "Nessun lead",
+    "withMeet": "Crea riunione Google Meet",
+    "create": "Crea appuntamento",
+    "cancel": "Annulla",
+    "created": "Appuntamento creato.",
+    "createdWithMeet": "Appuntamento creato. Meet: {url}",
+    "joinMeet": "Partecipa",
+    "errors": {
+      "NOT_CONNECTED": "Calendario non collegato. Collega Google Calendar e riprova.",
+      "CREATE_FAILED": "Creazione non riuscita. Riprova.",
+      "LEAD_NOT_FOUND": "Lead non trovato."
+    }
   },
   "campaigns": {
     "title": "Campagne e-mail che rispettano i tuoi contatti.",
