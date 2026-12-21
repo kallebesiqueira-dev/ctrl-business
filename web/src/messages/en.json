@@ -264,6 +264,94 @@
       "INSUFFICIENT_CREDITS": "Insufficient AI credits. Upgrade your plan or wait for renewal.",
       "AGENT_FAILED": "The agent could not complete the analysis. No credits charged.",
       "NOT_FOUND": "Lead not found."
+    },
+    "contactEmail": "Contact via email",
+    "contactWhatsapp": "Contact via WhatsApp"
+  },
+  "messagesInbox": {
+    "title": "All your messages in one place.",
+    "subtitle": "WhatsApp and email linked to your leads, with AI-suggested replies.",
+    "empty": "No conversations. Open one from a lead's detail page.",
+    "composer": "Write a message…",
+    "send": "Send",
+    "sending": "Sending…",
+    "suggest": "Suggest with AI",
+    "suggesting": "Suggesting…",
+    "suppressedNotice": "This contact opted out: sending is blocked.",
+    "noMessages": "No messages in this conversation.",
+    "backToList": "All conversations",
+    "status": {
+      "draft": "Draft",
+      "queued": "Queued",
+      "sent": "Sent",
+      "delivered": "Delivered",
+      "read": "Read",
+      "failed": "Failed"
+    },
+    "errors": {
+      "EMAIL_NOT_CONFIGURED": "Email sending is not configured. Set RESEND_API_KEY and EMAIL_FROM.",
+      "WHATSAPP_NOT_CONFIGURED": "WhatsApp is not configured. Set the WhatsApp Business Platform credentials.",
+      "NO_RECIPIENT": "The lead has no contact detail for this channel.",
+      "SUPPRESSED": "Contact is on the suppression list: sending blocked.",
+      "SEND_FAILED": "Send failed. Please retry.",
+      "NOT_FOUND": "Conversation not found.",
+      "AI_NOT_CONFIGURED": "AI is not configured. Set ANTHROPIC_API_KEY.",
+      "INSUFFICIENT_CREDITS": "Insufficient AI credits.",
+      "AGENT_FAILED": "The agent could not generate a suggestion. No credits charged."
+    }
+  },
+  "segments": {
+    "title": "Dynamic segments for targeted campaigns.",
+    "subtitle": "Group leads by area, industry or potential: segments update themselves.",
+    "newSegment": "New segment",
+    "name": "Segment name",
+    "description": "Description (optional)",
+    "filterStatus": "Lead status",
+    "filterCity": "City",
+    "filterIndustry": "Industry",
+    "filterHasWebsite": "Only with website",
+    "filterNoWebsite": "Only without website",
+    "filterHasEmail": "Only with email",
+    "filterMinScore": "Minimum score",
+    "anyStatus": "Any status",
+    "websiteAny": "Website: any",
+    "leadsInSegment": "{count} leads in segment",
+    "empty": "No segments. Create one to use it in campaigns.",
+    "create": "Create segment",
+    "delete": "Delete",
+    "cancel": "Cancel"
+  },
+  "campaigns": {
+    "title": "Email campaigns that respect your contacts.",
+    "subtitle": "Create, personalize and send campaigns to your segments, with automatic unsubscribe.",
+    "newCampaign": "New campaign",
+    "name": "Campaign name",
+    "subject": "Subject",
+    "body": "Message body",
+    "bodyHint": "Use {{azienda}} to insert the company name. The unsubscribe link is added automatically.",
+    "segment": "Recipient segment",
+    "selectSegment": "Select a segment…",
+    "create": "Create campaign",
+    "cancel": "Cancel",
+    "sendNow": "Send now",
+    "sendingNow": "Sending…",
+    "empty": "No campaigns. Create the first one above.",
+    "noSegments": "Before creating a campaign, create a recipient segment.",
+    "sentSummary": "Sent: {sent} · Skipped: {skipped} · Failed: {failed}",
+    "recipients": "{sent} sent · {failed} failed",
+    "status": {
+      "draft": "Draft",
+      "scheduled": "Scheduled",
+      "sending": "Sending",
+      "sent": "Sent",
+      "paused": "Paused",
+      "canceled": "Canceled"
+    },
+    "errors": {
+      "EMAIL_NOT_CONFIGURED": "Email sending is not configured. Set RESEND_API_KEY and EMAIL_FROM.",
+      "NOT_FOUND": "Campaign not found.",
+      "ALREADY_SENT": "This campaign has already been sent.",
+      "NO_SEGMENT": "The campaign has no recipient segment."
     }
   }
 }

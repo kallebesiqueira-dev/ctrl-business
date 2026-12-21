@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations, getFormatter } from "next-intl/server";
-import { ArrowLeft, Globe, Mail, MapPin, Phone, Star } from "lucide-react";
+import { ArrowLeft, Globe, Mail, MapPin, MessageCircle, Phone, Star } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { LeadStatusSelect } from "@/components/leads/status-select";
 import { QualifyButton } from "@/components/leads/qualify-button";
 import { NotesEditor } from "@/components/leads/notes-editor";
 import { getLeadWithActivities } from "@/server/leads";
+import { openConversationForLead } from "@/server/conversations";
 import { cn } from "@/lib/utils";
 
 const ACTIVITY_TYPES = ["created", "status_change", "ai_qualification", "note"];
@@ -86,8 +87,40 @@ export default async function LeadDetailPage({
           </div>
         </div>
 
-        <div className="mt-6 border-t border-brand-100/60 pt-6">
+        <div className="mt-6 flex flex-wrap items-start gap-3 border-t border-brand-100/60 pt-6">
           <QualifyButton leadId={lead.id} />
+          {lead.email && (
+            <form
+              action={async () => {
+                "use server";
+                await openConversationForLead(lead.id, "email");
+              }}
+            >
+              <button
+                type="submit"
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-brand-50 px-5 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-100"
+              >
+                <Mail className="size-4" />
+                {t("contactEmail")}
+              </button>
+            </form>
+          )}
+          {lead.phone && (
+            <form
+              action={async () => {
+                "use server";
+                await openConversationForLead(lead.id, "whatsapp");
+              }}
+            >
+              <button
+                type="submit"
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-positive-soft px-5 text-sm font-semibold text-positive transition-colors hover:brightness-95"
+              >
+                <MessageCircle className="size-4" />
+                {t("contactWhatsapp")}
+              </button>
+            </form>
+          )}
         </div>
       </Card>
 

@@ -264,6 +264,94 @@
       "INSUFFICIENT_CREDITS": "Crediti IA insufficienti. Passa a un piano superiore o attendi il rinnovo.",
       "AGENT_FAILED": "L'agente non è riuscito a completare l'analisi. Nessun credito addebitato.",
       "NOT_FOUND": "Lead non trovato."
+    },
+    "contactEmail": "Contatta via e-mail",
+    "contactWhatsapp": "Contatta via WhatsApp"
+  },
+  "messagesInbox": {
+    "title": "Tutti i tuoi messaggi in un unico posto.",
+    "subtitle": "WhatsApp ed e-mail collegati ai tuoi lead, con risposte suggerite dall'IA.",
+    "empty": "Nessuna conversazione. Apri una conversazione dalla scheda di un lead.",
+    "composer": "Scrivi un messaggio…",
+    "send": "Invia",
+    "sending": "Invio…",
+    "suggest": "Suggerisci con IA",
+    "suggesting": "Suggerimento in corso…",
+    "suppressedNotice": "Questo contatto ha esercitato l'opposizione: gli invii sono bloccati.",
+    "noMessages": "Nessun messaggio in questa conversazione.",
+    "backToList": "Tutte le conversazioni",
+    "status": {
+      "draft": "Bozza",
+      "queued": "In coda",
+      "sent": "Inviato",
+      "delivered": "Consegnato",
+      "read": "Letto",
+      "failed": "Non inviato"
+    },
+    "errors": {
+      "EMAIL_NOT_CONFIGURED": "L'invio e-mail non è configurato. Imposta RESEND_API_KEY ed EMAIL_FROM.",
+      "WHATSAPP_NOT_CONFIGURED": "WhatsApp non è configurato. Imposta le credenziali WhatsApp Business Platform.",
+      "NO_RECIPIENT": "Il lead non ha un recapito per questo canale.",
+      "SUPPRESSED": "Contatto in lista di soppressione: invio bloccato.",
+      "SEND_FAILED": "Invio non riuscito. Riprova.",
+      "NOT_FOUND": "Conversazione non trovata.",
+      "AI_NOT_CONFIGURED": "L'IA non è configurata. Imposta ANTHROPIC_API_KEY.",
+      "INSUFFICIENT_CREDITS": "Crediti IA insufficienti.",
+      "AGENT_FAILED": "L'agente non è riuscito a generare un suggerimento. Nessun credito addebitato."
+    }
+  },
+  "segments": {
+    "title": "Segmenti dinamici per campagne mirate.",
+    "subtitle": "Raggruppa i lead per zona, settore o potenziale: i segmenti si aggiornano da soli.",
+    "newSegment": "Nuovo segmento",
+    "name": "Nome del segmento",
+    "description": "Descrizione (facoltativa)",
+    "filterStatus": "Stato del lead",
+    "filterCity": "Città",
+    "filterIndustry": "Settore",
+    "filterHasWebsite": "Solo con sito web",
+    "filterNoWebsite": "Solo senza sito web",
+    "filterHasEmail": "Solo con e-mail",
+    "filterMinScore": "Punteggio minimo",
+    "anyStatus": "Qualsiasi stato",
+    "websiteAny": "Sito web: indifferente",
+    "leadsInSegment": "{count} lead nel segmento",
+    "empty": "Nessun segmento. Creane uno per usarlo nelle campagne.",
+    "create": "Crea segmento",
+    "delete": "Elimina",
+    "cancel": "Annulla"
+  },
+  "campaigns": {
+    "title": "Campagne e-mail che rispettano i tuoi contatti.",
+    "subtitle": "Crea, personalizza e invia campagne ai tuoi segmenti, con disiscrizione automatica.",
+    "newCampaign": "Nuova campagna",
+    "name": "Nome della campagna",
+    "subject": "Oggetto",
+    "body": "Testo del messaggio",
+    "bodyHint": "Usa {{azienda}} per inserire il nome dell'azienda. Il link di disiscrizione viene aggiunto automaticamente.",
+    "segment": "Segmento destinatari",
+    "selectSegment": "Seleziona un segmento…",
+    "create": "Crea campagna",
+    "cancel": "Annulla",
+    "sendNow": "Invia ora",
+    "sendingNow": "Invio in corso…",
+    "empty": "Nessuna campagna. Crea la prima qui sopra.",
+    "noSegments": "Prima di creare una campagna, crea un segmento di destinatari.",
+    "sentSummary": "Inviate: {sent} · Saltate: {skipped} · Non riuscite: {failed}",
+    "recipients": "{sent} inviate · {failed} non riuscite",
+    "status": {
+      "draft": "Bozza",
+      "scheduled": "Programmata",
+      "sending": "In invio",
+      "sent": "Inviata",
+      "paused": "In pausa",
+      "canceled": "Annullata"
+    },
+    "errors": {
+      "EMAIL_NOT_CONFIGURED": "L'invio e-mail non è configurato. Imposta RESEND_API_KEY ed EMAIL_FROM.",
+      "NOT_FOUND": "Campagna non trovata.",
+      "ALREADY_SENT": "Questa campagna è già stata inviata.",
+      "NO_SEGMENT": "La campagna non ha un segmento di destinatari."
     }
   }
 }
