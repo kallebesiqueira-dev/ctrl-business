@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getAuth } from "@/lib/auth";
 import { Sidebar } from "@/components/app/sidebar";
 import { AppHeader } from "@/components/app/header";
+import { SupportButton } from "@/components/support/support-button";
 
 export default async function AppLayout({
   children,
@@ -22,6 +23,7 @@ export default async function AppLayout({
         />
         <main className="min-w-0 flex-1">{children}</main>
       </div>
+      <SupportButton />
     </div>
   );
 }

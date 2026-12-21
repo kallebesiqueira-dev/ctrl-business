@@ -327,6 +327,74 @@
     "delete": "Delete",
     "cancel": "Cancel"
   },
+  "results": {
+    "title": "Monitor performance and measure your growth.",
+    "subtitle": "Analyze campaigns, agents and sales with your simple, automatic dashboard.",
+    "kpi": {
+      "leadsTotal": "Leads generated",
+      "leadsQualified": "Qualified leads",
+      "customers": "Customers won",
+      "conversionRate": "Conversion rate",
+      "creditsConsumed": "Credits used"
+    },
+    "trend": "Trend over time",
+    "sources": "Lead sources",
+    "sourceKind": {
+      "google_maps": "Google Maps",
+      "manual": "Manual entry",
+      "import": "Import"
+    },
+    "campaigns": "Campaign performance",
+    "agents": "AI agent activity",
+    "executions": "{count} runs",
+    "noData": "No data yet. Results will appear here as you use the platform."
+  },
+  "support": {
+    "title": "CTRL Business Support",
+    "subtitle": "How can we help?",
+    "helpCenter": "Help center",
+    "contactSupport": "Contact support",
+    "ticketSubject": "Subject",
+    "ticketBody": "Describe the issue",
+    "sendTicket": "Send request",
+    "ticketSent": "Request sent",
+    "ticketSentText": "We will reply as soon as possible to your account email address.",
+    "back": "Back",
+    "topics": {
+      "gettingStarted": { "q": "Getting started", "a": "Go to AI Prospecting, describe your ideal customer and start your first search. Results will appear in Leads & Customers." },
+      "access": { "q": "Access issues", "a": "Check your email and password. If you forgot your password, use the link on the sign-in page." },
+      "credits": { "q": "Credits and plans", "a": "Every AI action consumes real credits, visible on Home and Results. Upgrade to Pro or Premium for more credits." },
+      "prospecting": { "q": "Prospecting", "a": "Search uses Google Maps through a dedicated worker. Imported leads are deduplicated automatically." },
+      "campaigns": { "q": "Campaigns", "a": "Create a segment first, then a campaign. Unsubscribed contacts are automatically excluded from every send." },
+      "calendar": { "q": "Google Calendar", "a": "Connect your account from the Google Calendar page. Tokens are encrypted and you can disconnect anytime." }
+    }
+  },
+  "help": {
+    "title": "Help Center",
+    "subtitle": "Guides, video tutorials and instructions to get the most out of CTRL Business.",
+    "empty": "No published content yet.",
+    "manage": "Manage content",
+    "admin": {
+      "title": "Help Center Management",
+      "subtitle": "Add and publish tutorials, guides and videos without touching code.",
+      "back": "Back to Help Center",
+      "newTutorial": "New content",
+      "titleField": "Title",
+      "category": "Category",
+      "videoUrl": "YouTube/Vimeo video (optional)",
+      "description": "Short description",
+      "content": "Guide text (optional)",
+      "locale": "Language",
+      "sortOrder": "Order",
+      "publish": "Publish immediately",
+      "create": "Create",
+      "cancel": "Cancel",
+      "published": "Published",
+      "draft": "Draft",
+      "delete": "Delete",
+      "empty": "No content. Create the first tutorial."
+    }
+  },
   "automations": {
     "title": "Simple automations, under your control.",
     "subtitle": "Triggers, conditions and safe actions: external communications always require your approval.",

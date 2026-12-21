@@ -327,6 +327,74 @@
     "delete": "Elimina",
     "cancel": "Annulla"
   },
+  "results": {
+    "title": "Monitora le performance e misura la tua crescita.",
+    "subtitle": "Analizza campagne, agenti e vendite con la tua dashboard semplice e automatica.",
+    "kpi": {
+      "leadsTotal": "Lead generati",
+      "leadsQualified": "Lead qualificati",
+      "customers": "Clienti acquisiti",
+      "conversionRate": "Tasso di conversione",
+      "creditsConsumed": "Crediti usati"
+    },
+    "trend": "Andamento nel tempo",
+    "sources": "Origine dei lead",
+    "sourceKind": {
+      "google_maps": "Google Maps",
+      "manual": "Inserimento manuale",
+      "import": "Importazione"
+    },
+    "campaigns": "Performance delle campagne",
+    "agents": "Attività degli agenti IA",
+    "executions": "{count} esecuzioni",
+    "noData": "Nessun dato ancora. I risultati compariranno qui man mano che usi la piattaforma."
+  },
+  "support": {
+    "title": "Supporto CTRL Business",
+    "subtitle": "Come possiamo aiutarti?",
+    "helpCenter": "Centro assistenza",
+    "contactSupport": "Contatta il supporto",
+    "ticketSubject": "Oggetto",
+    "ticketBody": "Descrivi il problema",
+    "sendTicket": "Invia richiesta",
+    "ticketSent": "Richiesta inviata",
+    "ticketSentText": "Ti risponderemo il prima possibile all'indirizzo e-mail del tuo account.",
+    "back": "Indietro",
+    "topics": {
+      "gettingStarted": { "q": "Come iniziare", "a": "Vai su Prospezione IA, descrivi il tuo cliente ideale e avvia la prima ricerca. I risultati compariranno in Lead e Clienti." },
+      "access": { "q": "Problemi di accesso", "a": "Verifica e-mail e password. Se hai dimenticato la password, usa il collegamento nella pagina di accesso." },
+      "credits": { "q": "Crediti e piani", "a": "Ogni azione IA consuma crediti reali, visibili nella Home e nei Risultati. Puoi aumentare i crediti passando a Pro o Premium." },
+      "prospecting": { "q": "Prospezione", "a": "La ricerca usa Google Maps tramite un worker dedicato. I lead importati sono deduplicati automaticamente." },
+      "campaigns": { "q": "Campagne", "a": "Crea prima un segmento, poi una campagna. I contatti disiscritti vengono esclusi automaticamente da ogni invio." },
+      "calendar": { "q": "Google Calendar", "a": "Collega il tuo account dalla pagina Google Calendar. I token sono cifrati e puoi scollegarti in qualsiasi momento." }
+    }
+  },
+  "help": {
+    "title": "Centro Assistenza",
+    "subtitle": "Guide, video tutorial e istruzioni per ottenere il massimo da CTRL Business.",
+    "empty": "Nessun contenuto pubblicato ancora.",
+    "manage": "Gestisci contenuti",
+    "admin": {
+      "title": "Gestione Centro Assistenza",
+      "subtitle": "Aggiungi e pubblica tutorial, guide e video senza toccare il codice.",
+      "back": "Torna al Centro Assistenza",
+      "newTutorial": "Nuovo contenuto",
+      "titleField": "Titolo",
+      "category": "Categoria",
+      "videoUrl": "Video YouTube/Vimeo (facoltativo)",
+      "description": "Descrizione breve",
+      "content": "Testo della guida (facoltativo)",
+      "locale": "Lingua",
+      "sortOrder": "Ordine",
+      "publish": "Pubblica subito",
+      "create": "Crea",
+      "cancel": "Annulla",
+      "published": "Pubblicato",
+      "draft": "Bozza",
+      "delete": "Elimina",
+      "empty": "Nessun contenuto. Crea il primo tutorial."
+    }
+  },
   "automations": {
     "title": "Automazioni semplici, sotto il tuo controllo.",
     "subtitle": "Trigger, condizioni e azioni sicure: le comunicazioni esterne richiedono sempre la tua approvazione.",
