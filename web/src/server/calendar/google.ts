@@ -187,6 +187,8 @@ export async function getConnection(organizationId: string, userId: string) {
 export interface GoogleEvent {
   id: string;
   summary?: string;
+  description?: string;
+  htmlLink?: string;
   start?: { dateTime?: string; date?: string };
   end?: { dateTime?: string; date?: string };
   hangoutLink?: string;
@@ -203,7 +205,7 @@ export async function listGoogleEvents(
     timeMax: timeMax.toISOString(),
     singleEvents: "true",
     orderBy: "startTime",
-    maxResults: "100",
+    maxResults: "250",
   });
   const res = await fetch(
     `https://www.googleapis.com/calendar/v3/calendars/primary/events?${params}`,
@@ -245,4 +247,55 @@ export async function createGoogleEvent(
   );
   if (!res.ok) throw new Error(`Google Calendar create failed: ${res.status}`);
   return (await res.json()) as GoogleEvent;
+}
+
+export async function updateGoogleEvent(
+  connection: typeof schema.calendarConnections.$inferSelect,
+  eventId: string,
+  args: { title: string; startsAt: Date; endsAt: Date; withMeet: boolean }
+): Promise<GoogleEvent> {
+  const token = await getValidAccessToken(connection);
+  const body: Record<string, unknown> = {
+    summary: args.title,
+    start: { dateTime: args.startsAt.toISOString() },
+    end: { dateTime: args.endsAt.toISOString() },
+  };
+  if (args.withMeet) {
+    body.conferenceData = {
+      createRequest: {
+        requestId: crypto.randomUUID(),
+        conferenceSolutionKey: { type: "hangoutsMeet" },
+      },
+    };
+  }
+  const res = await fetch(
+    `https://www.googleapis.com/calendar/v3/calendars/primary/events/${encodeURIComponent(eventId)}?conferenceDataVersion=1`,
+    {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(body),
+    }
+  );
+  if (!res.ok) throw new Error(`Google Calendar update failed: ${res.status}`);
+  return (await res.json()) as GoogleEvent;
+}
+
+export async function deleteGoogleEvent(
+  connection: typeof schema.calendarConnections.$inferSelect,
+  eventId: string
+): Promise<void> {
+  const token = await getValidAccessToken(connection);
+  const res = await fetch(
+    `https://www.googleapis.com/calendar/v3/calendars/primary/events/${encodeURIComponent(eventId)}`,
+    {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` },
+    }
+  );
+  if (!res.ok && res.status !== 404 && res.status !== 410) {
+    throw new Error(`Google Calendar delete failed: ${res.status}`);
+  }
 }

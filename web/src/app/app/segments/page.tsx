@@ -1,68 +1,124 @@
-import { getTranslations } from "next-intl/server";
-import { Filter, Trash2 } from "lucide-react";
-import { Card } from "@/components/ui/card";
-import { NewSegmentForm } from "@/components/segments/new-segment-form";
-import { listSegmentsWithCounts, deleteSegment } from "@/server/segments";
+import Image from "next/image";
+import { getLocale, getTranslations } from "next-intl/server";
+import { Layers, Mail, Send, Target, Users } from "lucide-react";
+import { SegmentsBoard } from "@/components/segments/segments-board";
+import { getSegmentsDashboard } from "@/server/segments-dashboard";
+
+function formatCount(value: number, locale: string) {
+  return new Intl.NumberFormat(locale === "en" ? "en-US" : "it-IT").format(value);
+}
+
+function formatRate(value: number, locale: string) {
+  return `${new Intl.NumberFormat(locale === "en" ? "en-US" : "it-IT", {
+    maximumFractionDigits: 1,
+  }).format(value)}%`;
+}
 
 export default async function SegmentsPage() {
   const t = await getTranslations("segments");
-  const segments = await listSegmentsWithCounts();
+  const locale = await getLocale();
+  const dashboard = await getSegmentsDashboard();
+
+  const kpis = [
+    {
+      key: "total" as const,
+      icon: Users,
+      value: formatCount(dashboard.kpis.total, locale),
+    },
+    {
+      key: "contacts" as const,
+      icon: Users,
+      value: formatCount(dashboard.kpis.segmentedContacts, locale),
+    },
+    {
+      key: "campaigns" as const,
+      icon: Send,
+      value: formatCount(dashboard.kpis.sentCampaigns, locale),
+    },
+    {
+      key: "openRate" as const,
+      icon: Mail,
+      value: formatRate(dashboard.kpis.openRate, locale),
+    },
+    {
+      key: "conversion" as const,
+      icon: Target,
+      value: formatRate(dashboard.kpis.conversionRate, locale),
+    },
+  ];
 
   return (
-    <div className="space-y-4">
-      <Card className="p-8">
-        <h1 className="text-2xl font-bold text-ink">
-          {t("title").split(" ")[0]}{" "}
-          <span className="gradient-brand-text">
-            {t("title").split(" ").slice(1).join(" ")}
-          </span>
-        </h1>
-        <p className="mt-2 text-sm text-ink-soft">{t("subtitle")}</p>
-      </Card>
-
-      <div className="flex justify-end">
-        <NewSegmentForm />
-      </div>
-
-      {segments.length === 0 ? (
-        <Card>
-          <p className="text-sm text-ink-faint">{t("empty")}</p>
-        </Card>
-      ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {segments.map((s) => (
-            <Card key={s.id} className="flex h-full flex-col">
-              <div className="flex items-start justify-between gap-3">
-                <span className="flex size-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
-                  <Filter className="size-5" strokeWidth={1.9} />
-                </span>
-                <form
-                  action={async () => {
-                    "use server";
-                    await deleteSegment(s.id);
-                  }}
-                >
-                  <button
-                    type="submit"
-                    className="text-ink-faint transition-colors hover:text-red-500"
-                    aria-label={t("delete")}
-                    title={t("delete")}
-                  >
-                    <Trash2 className="size-4" />
-                  </button>
-                </form>
-              </div>
-              <h3 className="mt-3 font-bold text-ink">{s.name}</h3>
-              {s.description && (
-                <p className="mt-1 text-sm text-ink-soft">{s.description}</p>
-              )}
-              <p className="mt-auto pt-4 text-sm font-semibold text-brand-700">
-                {t("leadsInSegment", { count: s.leadCount })}
-              </p>
-            </Card>
-          ))}
+    <div className="space-y-3 overflow-x-hidden pb-16">
+      <section className="relative overflow-hidden rounded-3xl shadow-[0_18px_40px_-24px_rgb(76_29_149_/_0.7)] lg:min-h-[176px]">
+        <Image
+          src="/images/prospezione-hero-bg.webp"
+          alt=""
+          fill
+          priority
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#4c1d95]/55 via-[#5b21b6]/22 to-transparent lg:w-[62%]" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[54%] lg:block">
+          <Image
+            src="/segments/hero-cutout.webp"
+            alt={t("heroAlt")}
+            fill
+            priority
+            unoptimized
+            className="object-contain object-right object-bottom p-1"
+            sizes="(min-width: 1024px) 54vw, 100vw"
+          />
         </div>
-      )}
+        <div className="relative grid items-center gap-2 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(280px,48%)] lg:gap-4 lg:px-7 lg:py-6">
+          <div className="relative z-10 min-w-0 lg:py-1">
+            <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-white">
+              <Layers className="size-4" />
+              {t("eyebrow")}
+            </p>
+            <h1 className="mt-1.5 max-w-xl text-[1.35rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-white sm:text-[1.55rem] lg:mt-2 xl:text-[1.9rem]">
+              {t("titleLead")}
+              <br />
+              <span className="text-[#ddd6fe]">{t("titleHighlight")}</span>
+            </h1>
+            <p className="mt-1.5 max-w-lg text-[14px] leading-relaxed text-white/90 lg:mt-2">
+              {t("subtitle")}
+            </p>
+          </div>
+          <div className="relative mx-auto h-24 w-full max-w-md lg:hidden">
+            <Image
+              src="/segments/hero-cutout.webp"
+              alt={t("heroAlt")}
+              fill
+              unoptimized
+              className="object-contain object-center"
+              sizes="100vw"
+              priority
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="grid grid-cols-2 gap-3 xl:grid-cols-5">
+        {kpis.map(({ key, icon: Icon, value }) => (
+          <article
+            key={key}
+            className="flex items-center gap-3 rounded-[22px] border border-brand-100/70 bg-white px-3 py-2.5 shadow-[0_10px_24px_-20px_rgb(76_29_149_/_0.4)]"
+          >
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
+              <Icon className="size-4" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium leading-tight text-ink-soft">{t(`kpis.${key}`)}</p>
+              <p className="mt-0.5 text-[1.15rem] font-extrabold leading-none tracking-tight text-ink">
+                {value}
+              </p>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <SegmentsBoard segments={dashboard.segments} locale={locale} />
     </div>
   );
 }

@@ -60,11 +60,30 @@ I limiti per piano sono nella tabella `plans` (colonna `limits`, JSONB) e sono m
 | `GOOGLE_CLIENT_ID/SECRET` | Google Cloud | login Google + Google Calendar |
 | `ADMIN_EMAILS` | — | gestione Centro Assistenza |
 
+## Redesign visivo
+
+Il redesign copre le 10 schermate principali, con shell condiviso, dati reali e i18n IT/EN.
+
+1. **Login / Registrati** — pannello brand, form, selettore lingua e logo compatto su mobile.
+2. **Home** — dashboard con dati reali dell'organizzazione.
+3. **Prospezione IA** — hero a sfere viola, KPI reali, ricerca, ultimi lead e avvio job.
+4. **Lead e Clienti** — pipeline, tabella, ricerca, creazione lead e attività.
+5. **Messaggi** — inbox a 3 pannelli, Plugin e Canali per WhatsApp ed e-mail.
+6. **E-mail Marketing** — campagne, composer, andamento e segmenti di pubblico.
+7. **Google Calendar** — calendario mensile, appuntamenti, Meet e sincronizzazione.
+8. **Automazioni** — elenco, editor del flusso, template e log esecuzioni.
+9. **Segmenti** — elenco, dettaglio, criteri e azioni verso campagne e messaggi.
+10. **Risultati** — KPI, andamento, origine lead, performance campagne e obiettivi mensili.
+
+Shell condiviso: sidebar bianca con collasso persistente (`[|<]`), topbar con `⌘ K`, selettore IT/EN, avatar con anello viola e widget **Assistente CTRL IA** in basso a destra.
+
 ## Test
 
 ```bash
-npm test          # unit (Vitest): crypto, token HMAC, CSV parser, rate limiter, embed
-npm run test:e2e  # Playwright: landing, i18n, auth pages, security headers (desktop + mobile)
+npm run lint      # ESLint
+npm test          # unit (Vitest)
+npm run build     # build di produzione Next.js
+npm run test:e2e  # Playwright: landing, i18n, auth, shell (desktop + mobile)
 ```
 
 ## Stato sviluppo (spec §25)
@@ -74,7 +93,7 @@ npm run test:e2e  # Playwright: landing, i18n, auth pages, security headers (des
 - [x] **FASE 3 — Communication**: Messaggi, WhatsApp, E-mail Marketing, Segmenti, disiscrizione/suppression
 - [x] **FASE 4 — Automation**: motore automazioni, Google Calendar (token cifrati), Follow-up Agent
 - [x] **FASE 5 — Analytics**: Risultati con metriche reali e grafici SVG
-- [x] **FASE 6 — Support**: pulsante supporto, ticket, Centro Assistenza amministrabile
+- [x] **FASE 6 — Support**: Assistente CTRL IA, ticket, Centro Assistenza amministrabile
 - [x] **FASE 7 — Security & Release**: Impostazioni + Privacy Center (export/cancellazione), security headers, rate limiting, test, matrice di conformità
 
 ### Blocchi noti al rilascio commerciale

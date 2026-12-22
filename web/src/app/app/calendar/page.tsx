@@ -1,13 +1,14 @@
-import { getTranslations, getFormatter, getLocale } from "next-intl/server";
-import { eq } from "drizzle-orm";
-import { CalendarDays, Video } from "lucide-react";
-import { Card } from "@/components/ui/card";
-import { buttonVariants } from "@/components/ui/button";
-import { NewAppointmentForm } from "@/components/calendar/new-appointment-form";
-import { getCalendarState, disconnectCalendar } from "@/server/calendar/actions";
-import { requireOrg } from "@/server/context";
-import { getDb, schema } from "@/db";
-import { cn } from "@/lib/utils";
+import Image from "next/image";
+import { getLocale, getTranslations } from "next-intl/server";
+import { CalendarDays, CalendarRange, Clock, Users } from "lucide-react";
+import { CalendarScreen } from "@/components/calendar/calendar-screen";
+import { GoogleCalendarBadge } from "@/components/calendar/google-calendar-badge";
+import { formatBookedHours } from "@/lib/calendar-kpis";
+import { getCalendarDashboard } from "@/server/calendar-dashboard";
+
+function formatCount(value: number, locale: string) {
+  return new Intl.NumberFormat(locale === "en" ? "en-US" : "it-IT").format(value);
+}
 
 export default async function CalendarPage({
   searchParams,
@@ -15,239 +16,143 @@ export default async function CalendarPage({
   searchParams: Promise<{ error?: string }>;
 }) {
   const t = await getTranslations("calendar");
-  const format = await getFormatter();
   const locale = await getLocale();
   const { error } = await searchParams;
-  const state = await getCalendarState();
+  const dashboard = await getCalendarDashboard();
+
+  const kpis = [
+    {
+      key: "today" as const,
+      icon: CalendarDays,
+      value: formatCount(dashboard.kpis.today, locale),
+      delta: dashboard.kpis.todayDelta,
+      showDelta: dashboard.kpis.today > 0 || dashboard.kpis.todayDelta !== 0,
+    },
+    {
+      key: "week" as const,
+      icon: CalendarRange,
+      value: formatCount(dashboard.kpis.week, locale),
+      delta: dashboard.kpis.weekDelta,
+      showDelta: dashboard.kpis.week > 0 || dashboard.kpis.weekDelta !== 0,
+    },
+    {
+      key: "meetings" as const,
+      icon: Users,
+      value: formatCount(dashboard.kpis.meetings, locale),
+      delta: dashboard.kpis.meetingsDelta,
+      showDelta: dashboard.kpis.meetings > 0 || dashboard.kpis.meetingsDelta !== 0,
+    },
+    {
+      key: "hours" as const,
+      icon: Clock,
+      value: formatBookedHours(dashboard.kpis.hours),
+      delta: dashboard.kpis.hoursDelta,
+      showDelta: dashboard.kpis.hours > 0 || dashboard.kpis.hoursDelta !== 0,
+    },
+  ];
 
   return (
-    <div className="space-y-4">
-      <Card className="p-8">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold text-ink">
-              {t("title").split(" ").slice(0, 3).join(" ")}{" "}
-              <span className="gradient-brand-text">
-                {t("title").split(" ").slice(3).join(" ")}
-              </span>
-            </h1>
-            <p className="mt-2 text-sm text-ink-soft">{t("subtitle")}</p>
-          </div>
-          {state.connected ? (
-            <div className="flex items-center gap-3">
-              <span className="rounded-full bg-positive-soft px-3 py-1.5 text-xs font-semibold text-positive">
-                ✓ {t("connected")}
-              </span>
-              <form
-                action={async () => {
-                  "use server";
-                  await disconnectCalendar();
-                }}
-              >
-                <button
-                  type="submit"
-                  className="text-xs font-semibold text-ink-faint hover:text-red-500"
-                >
-                  {t("disconnect")}
-                </button>
-              </form>
-            </div>
-          ) : state.configured ? (
-            // Full-page navigation is required for the OAuth redirect.
-            <a href="/api/google-calendar/connect" className={buttonVariants({})}>
-              <CalendarDays className="size-4" />
-              {t("connect")}
-            </a>
-          ) : (
-            <p className="max-w-xs rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-700">
-              {t("notConfigured")}
-            </p>
-          )}
+    <div className="space-y-3 overflow-x-hidden pb-16">
+      <section className="relative overflow-hidden rounded-3xl shadow-[0_18px_40px_-24px_rgb(76_29_149_/_0.7)] lg:min-h-[176px]">
+        <Image
+          src="/images/prospezione-hero-bg.webp"
+          alt=""
+          fill
+          priority
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#4c1d95]/55 via-[#5b21b6]/22 to-transparent lg:w-[62%]" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[54%] lg:block">
+          <Image
+            src="/calendar/hero-cutout.webp"
+            alt={t("heroAlt")}
+            fill
+            priority
+            unoptimized
+            className="object-contain object-right object-bottom p-1"
+            sizes="(min-width: 1024px) 54vw, 100vw"
+          />
         </div>
-        {error === "oauth" && (
-          <p role="alert" className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
-            {t("oauthError")}
-          </p>
-        )}
-        {state.connected && state.connectionError && (
-          <p role="alert" className="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-700">
-            {t("connectionError")}
-          </p>
-        )}
-      </Card>
-
-      {state.connected && (
-        <>
-          <div className="flex justify-end">
-            <AppointmentFormLoader />
+        <div className="relative grid items-center gap-2 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(280px,48%)] lg:gap-4 lg:px-7 lg:py-6">
+          <div className="relative z-10 min-w-0 lg:py-1">
+            <p className="inline-flex items-center gap-2 text-sm font-semibold text-white">
+              <GoogleCalendarBadge className="size-6" />
+              {t("eyebrow")}
+            </p>
+            <h1 className="mt-1.5 max-w-xl text-[1.55rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-white lg:mt-2 xl:text-[1.9rem]">
+              {t("titleLead")}
+              <br />
+              <span className="text-[#ddd6fe]">{t("titleHighlight")}</span>
+            </h1>
+            <p className="mt-1.5 max-w-lg text-[14px] leading-relaxed text-white/90 lg:mt-2">
+              {t("subtitle")}
+            </p>
           </div>
-
-          <div className="grid gap-4 lg:grid-cols-2">
-            <MonthGrid
-              locale={locale}
-              eventDays={
-                new Set(
-                  state.events.map((e) => new Date(e.startsAt).toDateString())
-                )
-              }
+          <div className="relative mx-auto h-28 w-full max-w-md lg:hidden">
+            <Image
+              src="/calendar/hero-cutout.webp"
+              alt={t("heroAlt")}
+              fill
+              unoptimized
+              className="object-contain object-center"
+              sizes="100vw"
+              priority
             />
-
-            <Card>
-              <h2 className="mb-4 text-sm font-bold uppercase tracking-wide text-ink-soft">
-                {t("upcoming")}
-              </h2>
-              {state.events.length === 0 ? (
-                <p className="text-sm text-ink-faint">{t("noEvents")}</p>
-              ) : (
-                <ul className="space-y-2">
-                  {state.events.slice(0, 12).map((e) => (
-                    <li
-                      key={e.id}
-                      className="flex items-center gap-3 rounded-xl bg-surface px-4 py-3"
-                    >
-                      <span className="w-24 shrink-0 text-xs font-semibold text-brand-700">
-                        {format.dateTime(new Date(e.startsAt), {
-                          day: "2-digit",
-                          month: "short",
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        })}
-                      </span>
-                      <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">
-                        {e.title}
-                      </span>
-                      {e.meetUrl && (
-                        <a
-                          href={e.meetUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 hover:bg-brand-100"
-                        >
-                          <Video className="size-3.5" />
-                          {t("joinMeet")}
-                        </a>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </Card>
           </div>
+        </div>
+      </section>
 
-          {state.localEvents && state.localEvents.length > 0 && (
-            <Card>
-              <h2 className="mb-4 text-sm font-bold uppercase tracking-wide text-ink-soft">
-                {t("linkedEvents")}
-              </h2>
-              <ul className="space-y-2">
-                {state.localEvents.map((e) => (
-                  <li
-                    key={e.id}
-                    className="flex items-center gap-3 rounded-xl bg-surface px-4 py-3 text-sm"
-                  >
-                    <span className="w-24 shrink-0 text-xs font-semibold text-brand-700">
-                      {format.dateTime(e.startsAt, {
-                        day: "2-digit",
-                        month: "short",
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
-                    </span>
-                    <span className="min-w-0 flex-1 truncate font-medium text-ink">
-                      {e.title}
-                    </span>
-                    {e.leadName && (
-                      <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
-                        {e.leadName}
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          )}
-        </>
+      {error === "oauth" && (
+        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+          {t("oauthError")}
+        </p>
+      )}
+      {dashboard.connected && dashboard.connectionError && (
+        <p role="alert" className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-700">
+          {t("connectionError")}
+        </p>
+      )}
+
+      <section className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        {kpis.map(({ key, icon: Icon, value, delta, showDelta }) => (
+          <article
+            key={key}
+            className="flex items-center gap-3 rounded-[22px] border border-brand-100/70 bg-white px-3 py-2.5 shadow-[0_10px_24px_-20px_rgb(76_29_149_/_0.4)]"
+          >
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
+              <Icon className="size-4" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium leading-tight text-ink-soft">{t(`kpis.${key}`)}</p>
+              <div className="mt-0.5 flex items-end gap-1.5">
+                <p className="text-[1.15rem] font-extrabold leading-none tracking-tight text-ink">
+                  {value}
+                </p>
+                {showDelta && (
+                  <span className="mb-0.5 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-600">
+                    {delta >= 0 ? "↑" : "↓"} {Math.abs(delta)}%
+                  </span>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <CalendarScreen
+        events={dashboard.events}
+        leads={dashboard.leads}
+        locale={locale}
+        todayIso={dashboard.todayIso}
+        connected={dashboard.connected}
+        configured={dashboard.configured}
+      />
+      {!dashboard.configured && (
+        <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-700">
+          {t("notConfigured")}
+        </p>
       )}
     </div>
-  );
-}
-
-async function AppointmentFormLoader() {
-  const ctx = await requireOrg();
-  const leads = await getDb()
-    .select({ id: schema.leads.id, companyName: schema.leads.companyName })
-    .from(schema.leads)
-    .where(eq(schema.leads.organizationId, ctx.organizationId))
-    .orderBy(schema.leads.companyName)
-    .limit(200);
-  return <NewAppointmentForm leads={leads} />;
-}
-
-function MonthGrid({
-  locale,
-  eventDays,
-}: {
-  locale: string;
-  eventDays: Set<string>;
-}) {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = now.getMonth();
-  const firstDay = new Date(year, month, 1);
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-  // Monday-first offset (IT convention)
-  const offset = (firstDay.getDay() + 6) % 7;
-
-  const monthLabel = new Intl.DateTimeFormat(locale, {
-    month: "long",
-    year: "numeric",
-  }).format(now);
-  const weekdays = Array.from({ length: 7 }, (_, i) =>
-    new Intl.DateTimeFormat(locale, { weekday: "short" }).format(
-      new Date(2024, 0, i + 1) // 2024-01-01 is a Monday
-    )
-  );
-
-  return (
-    <Card>
-      <h2 className="mb-4 text-sm font-bold uppercase tracking-wide text-ink-soft">
-        {monthLabel}
-      </h2>
-      <div className="grid grid-cols-7 gap-1 text-center text-xs">
-        {weekdays.map((d) => (
-          <span key={d} className="pb-2 font-semibold text-ink-faint">
-            {d}
-          </span>
-        ))}
-        {Array.from({ length: offset }).map((_, i) => (
-          <span key={`pad-${i}`} />
-        ))}
-        {Array.from({ length: daysInMonth }, (_, i) => {
-          const day = i + 1;
-          const date = new Date(year, month, day);
-          const isToday = day === now.getDate();
-          const hasEvent = eventDays.has(date.toDateString());
-          return (
-            <span
-              key={day}
-              className={cn(
-                "relative mx-auto flex size-9 items-center justify-center rounded-full text-sm",
-                isToday ? "gradient-brand font-bold text-white" : "text-ink"
-              )}
-            >
-              {day}
-              {hasEvent && (
-                <span
-                  className={cn(
-                    "absolute bottom-1 size-1.5 rounded-full",
-                    isToday ? "bg-white" : "bg-brand-500"
-                  )}
-                />
-              )}
-            </span>
-          );
-        })}
-      </div>
-    </Card>
   );
 }

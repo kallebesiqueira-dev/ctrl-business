@@ -1,6 +1,6 @@
 "use server";
 
-import { and, count, desc, eq } from "drizzle-orm";
+import { and, count, desc, eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getDb, schema } from "@/db";
@@ -8,6 +8,8 @@ import { requireOrg } from "../context";
 import { resolveSegmentLeads } from "../segments";
 import { sendEmail, emailConfigured } from "../email/resend";
 import { unsubscribeUrl } from "./token";
+import { consumeCredits, InsufficientCreditsError } from "../credits";
+import { getAiProvider } from "../ai/provider";
 
 const createCampaignSchema = z.object({
   name: z.string().trim().min(1).max(150),
@@ -195,4 +197,166 @@ export async function sendCampaign(campaignId: string): Promise<SendCampaignResu
 
   revalidatePath("/app/email-marketing");
   return { ok: true, sent, skipped, failed };
+}
+
+async function getOwnedCampaign(campaignId: string) {
+  const ctx = await requireOrg();
+  const db = getDb();
+  const [campaign] = await db
+    .select()
+    .from(schema.campaigns)
+    .where(
+      and(
+        eq(schema.campaigns.id, campaignId),
+        eq(schema.campaigns.organizationId, ctx.organizationId)
+      )
+    )
+    .limit(1);
+  return { ctx, campaign: campaign ?? null };
+}
+
+export async function updateCampaign(
+  campaignId: string,
+  input: z.input<typeof createCampaignSchema>
+) {
+  const data = createCampaignSchema.parse(input);
+  const { campaign } = await getOwnedCampaign(campaignId);
+  if (!campaign) throw new Error("NOT_FOUND");
+  if (campaign.status !== "draft") throw new Error("ALREADY_SENT");
+
+  const db = getDb();
+  const [segment] = await db
+    .select({ id: schema.segments.id })
+    .from(schema.segments)
+    .where(
+      and(
+        eq(schema.segments.id, data.segmentId),
+        eq(schema.segments.organizationId, campaign.organizationId)
+      )
+    )
+    .limit(1);
+  if (!segment) throw new Error("SEGMENT_NOT_FOUND");
+
+  await db
+    .update(schema.campaigns)
+    .set({
+      name: data.name,
+      subject: data.subject,
+      body: data.body,
+      segmentId: data.segmentId,
+      updatedAt: new Date(),
+    })
+    .where(eq(schema.campaigns.id, campaignId));
+  revalidatePath("/app/email-marketing");
+}
+
+export async function duplicateCampaign(campaignId: string) {
+  const { ctx, campaign } = await getOwnedCampaign(campaignId);
+  if (!campaign) throw new Error("NOT_FOUND");
+  const db = getDb();
+  await db.insert(schema.campaigns).values({
+    organizationId: ctx.organizationId,
+    segmentId: campaign.segmentId,
+    name: `${campaign.name} (copia)`,
+    channel: "email",
+    subject: campaign.subject,
+    body: campaign.body,
+    status: "draft",
+  });
+  revalidatePath("/app/email-marketing");
+}
+
+export async function deleteCampaign(campaignId: string) {
+  const { campaign } = await getOwnedCampaign(campaignId);
+  if (!campaign) throw new Error("NOT_FOUND");
+  if (campaign.status === "sending") throw new Error("ALREADY_SENT");
+  const db = getDb();
+  await db.delete(schema.campaigns).where(eq(schema.campaigns.id, campaignId));
+  revalidatePath("/app/email-marketing");
+}
+
+export type SuggestCampaignResult =
+  | { ok: true; subject: string; body: string }
+  | {
+      ok: false;
+      error: "AI_NOT_CONFIGURED" | "INSUFFICIENT_CREDITS" | "AGENT_FAILED";
+    };
+
+export async function suggestCampaignCopy(input: {
+  name: string;
+  audience: string;
+}): Promise<SuggestCampaignResult> {
+  const ctx = await requireOrg();
+  const provider = getAiProvider();
+  if (!provider) return { ok: false, error: "AI_NOT_CONFIGURED" };
+  const db = getDb();
+
+  let [agent] = await db
+    .select()
+    .from(schema.aiAgents)
+    .where(eq(schema.aiAgents.code, "marketing"))
+    .limit(1);
+  if (!agent) {
+    [agent] = await db
+      .insert(schema.aiAgents)
+      .values({
+        code: "marketing",
+        name: "Marketing Agent",
+        purpose: "Crea campagne e-mail e contenuti commerciali.",
+        model: "claude-haiku-4-5-20251001",
+        provider: "anthropic",
+        creditCost: 2,
+      })
+      .onConflictDoNothing({ target: schema.aiAgents.code })
+      .returning();
+  }
+  if (!agent) {
+    [agent] = await db
+      .select()
+      .from(schema.aiAgents)
+      .where(eq(schema.aiAgents.code, "marketing"))
+      .limit(1);
+  }
+  if (!agent) return { ok: false, error: "AGENT_FAILED" };
+
+  try {
+    await consumeCredits(ctx.organizationId, agent.creditCost, "ai.marketing", {
+      name: input.name,
+    });
+  } catch (err) {
+    if (err instanceof InsufficientCreditsError)
+      return { ok: false, error: "INSUFFICIENT_CREDITS" };
+    throw err;
+  }
+
+  try {
+    const raw = await provider.complete({
+      system:
+        'Sei il Marketing Agent di CTRL Business. Rispondi SOLO con JSON: {"subject": string, "body": string}. Il testo usa {{azienda}} per personalizzare. Tono professionale, italiano se la richiesta è in italiano.',
+      prompt: `Campagna: ${input.name || "Nuova campagna"}\nPubblico: ${input.audience || "lead aziendali"}`,
+      model: agent.model,
+      maxTokens: 500,
+    });
+    const match = raw.match(/\{[\s\S]*\}/);
+    if (!match) return { ok: false, error: "AGENT_FAILED" };
+    const parsed = JSON.parse(match[0]) as { subject?: string; body?: string };
+    if (!parsed.subject || !parsed.body) return { ok: false, error: "AGENT_FAILED" };
+    return { ok: true, subject: parsed.subject.trim(), body: parsed.body.trim() };
+  } catch {
+    await db.insert(schema.creditTransactions).values({
+      organizationId: ctx.organizationId,
+      type: "refund",
+      amount: agent.creditCost,
+      reason: "ai.marketing.failed",
+      metadata: { name: input.name },
+    });
+    await db
+      .update(schema.creditBalances)
+      .set({
+        balance: sql`${schema.creditBalances.balance} + ${agent.creditCost}`,
+        updatedAt: new Date(),
+      })
+      .where(eq(schema.creditBalances.organizationId, ctx.organizationId));
+    return { ok: false, error: "AGENT_FAILED" };
+  }
 }

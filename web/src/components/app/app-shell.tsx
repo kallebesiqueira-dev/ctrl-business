@@ -1,0 +1,96 @@
+"use client";
+
+import { useCallback, useState, useSyncExternalStore } from "react";
+import { Sidebar } from "@/components/app/sidebar";
+import { AppHeader } from "@/components/app/header";
+import { SupportButton } from "@/components/support/support-button";
+
+const SIDEBAR_COLLAPSED_KEY = "ctrl-sidebar-collapsed";
+const SIDEBAR_EVENT = "ctrl-sidebar-collapsed-change";
+
+function subscribeCollapsed(onStoreChange: () => void) {
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener(SIDEBAR_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener(SIDEBAR_EVENT, onStoreChange);
+  };
+}
+
+function getCollapsedSnapshot() {
+  return window.localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "1";
+}
+
+function getCollapsedServerSnapshot() {
+  return false;
+}
+
+export function AppShell({
+  userName,
+  userEmail,
+  userImage,
+  unreadMessages,
+  children,
+}: {
+  userName: string;
+  userEmail: string;
+  userImage?: string;
+  unreadMessages: number;
+  children: React.ReactNode;
+}) {
+  const collapsed = useSyncExternalStore(
+    subscribeCollapsed,
+    getCollapsedSnapshot,
+    getCollapsedServerSnapshot
+  );
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const toggleCollapsed = useCallback(() => {
+    const next = !getCollapsedSnapshot();
+    window.localStorage.setItem(SIDEBAR_COLLAPSED_KEY, next ? "1" : "0");
+    window.dispatchEvent(new Event(SIDEBAR_EVENT));
+  }, []);
+
+  return (
+    <div className="flex min-h-screen gap-3 bg-[#F4F2FA] p-3 lg:gap-4 lg:p-4">
+      <div className="sticky top-4 hidden h-[calc(100vh-2rem)] shrink-0 lg:block">
+        <Sidebar
+          collapsed={collapsed}
+          unreadMessages={unreadMessages}
+          onToggleCollapsed={toggleCollapsed}
+        />
+      </div>
+
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <button
+            type="button"
+            className="absolute inset-0 bg-[#17141f]/40"
+            aria-label="Close menu"
+            onClick={() => setMobileOpen(false)}
+          />
+          <div className="absolute inset-y-3 left-3 w-[min(84vw,280px)]">
+            <Sidebar
+              collapsed={false}
+              unreadMessages={unreadMessages}
+              onToggleCollapsed={() => setMobileOpen(false)}
+              onNavigate={() => setMobileOpen(false)}
+            />
+          </div>
+        </div>
+      )}
+
+      <div className="flex min-w-0 flex-1 flex-col gap-3 lg:gap-4">
+        <AppHeader
+          userName={userName}
+          userEmail={userEmail}
+          userImage={userImage}
+          unreadMessages={unreadMessages}
+          onOpenMobileNav={() => setMobileOpen(true)}
+        />
+        <main className="min-w-0 flex-1">{children}</main>
+      </div>
+      <SupportButton />
+    </div>
+  );
+}

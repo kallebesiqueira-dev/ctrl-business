@@ -44,7 +44,11 @@ export function JobList({ jobs }: { jobs: JobView[] }) {
   }, [hasActive, jobs, router]);
 
   if (jobs.length === 0) {
-    return <p className="text-sm text-ink-faint">{t("noJobs")}</p>;
+    return (
+      <div className="rounded-2xl bg-[#f8f6fd] px-4 py-6 text-center">
+        <p className="text-sm text-ink-soft">{t("noJobs")}</p>
+      </div>
+    );
   }
 
   return (
@@ -52,7 +56,7 @@ export function JobList({ jobs }: { jobs: JobView[] }) {
       {jobs.map((job) => (
         <li
           key={job.id}
-          className="flex items-center gap-3 rounded-xl bg-surface px-4 py-3"
+          className="flex items-center gap-3 rounded-2xl bg-[#f8f6fd] px-4 py-3"
         >
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm font-medium text-ink">

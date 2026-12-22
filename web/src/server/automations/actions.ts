@@ -25,6 +25,33 @@ export async function createAutomation(
   revalidatePath("/app/automations");
 }
 
+export async function updateAutomation(
+  automationId: string,
+  input: z.input<typeof automationDefinitionSchema>
+) {
+  const ctx = await requireOrg();
+  const id = z.string().uuid().parse(automationId);
+  const data = automationDefinitionSchema.parse(input);
+  const db = getDb();
+
+  await db
+    .update(schema.automations)
+    .set({
+      name: data.name,
+      trigger: data.trigger,
+      conditions: data.conditions,
+      actions: data.actions,
+      updatedAt: new Date(),
+    })
+    .where(
+      and(
+        eq(schema.automations.id, id),
+        eq(schema.automations.organizationId, ctx.organizationId)
+      )
+    );
+  revalidatePath("/app/automations");
+}
+
 export async function toggleAutomation(automationId: string, enabled: boolean) {
   const ctx = await requireOrg();
   const db = getDb();

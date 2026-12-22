@@ -20,27 +20,23 @@ export function AutomationToggle({
       type="button"
       role="switch"
       aria-checked={enabled}
+      aria-label={enabled ? t("enabled") : t("disabled")}
       disabled={isPending}
-      onClick={() => startTransition(() => toggleAutomation(automationId, !enabled))}
+      onClick={(event) => {
+        event.stopPropagation();
+        startTransition(() => toggleAutomation(automationId, !enabled));
+      }}
       className={cn(
-        "flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-60",
-        enabled ? "bg-positive-soft text-positive" : "bg-surface text-ink-faint"
+        "relative h-6 w-11 shrink-0 rounded-full transition-colors disabled:opacity-60",
+        enabled ? "bg-positive" : "bg-ink-faint/35"
       )}
     >
       <span
         className={cn(
-          "relative h-4 w-7 rounded-full transition-colors",
-          enabled ? "bg-positive" : "bg-ink-faint/40"
+          "absolute top-0.5 size-5 rounded-full bg-white shadow-sm transition-transform",
+          enabled ? "left-5" : "left-0.5"
         )}
-      >
-        <span
-          className={cn(
-            "absolute top-0.5 size-3 rounded-full bg-white transition-all",
-            enabled ? "left-3.5" : "left-0.5"
-          )}
-        />
-      </span>
-      {enabled ? t("enabled") : t("disabled")}
+      />
     </button>
   );
 }

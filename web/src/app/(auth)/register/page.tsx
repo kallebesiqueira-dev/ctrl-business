@@ -4,11 +4,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Logo } from "@/components/brand/logo";
-import { Button } from "@/components/ui/button";
-import { Input, Label } from "@/components/ui/input";
-import { authClient } from "@/lib/auth-client";
+import {
+  AuthEmailField,
+  AuthPasswordField,
+  AuthTextField,
+} from "@/components/auth/auth-fields";
 import { GoogleIcon } from "@/components/brand/google-icon";
+import { authClient } from "@/lib/auth-client";
 
 export default function RegisterPage() {
   const t = useTranslations("auth");
@@ -39,74 +41,70 @@ export default function RegisterPage() {
 
   return (
     <div>
-      <div className="mb-8 hidden lg:block">
-        <Logo />
-      </div>
-      <h2 className="text-2xl font-bold text-ink">{t("registerTitle")}</h2>
-      <p className="mt-2 text-sm text-ink-soft">{t("registerSubtitle")}</p>
+      <h2 className="text-center text-[1.85rem] font-extrabold tracking-[-0.03em] text-ink">
+        {t("registerTitle")}
+      </h2>
+      <p className="mx-auto mt-2 max-w-[22rem] text-center text-sm leading-relaxed text-ink-soft">
+        {t("registerSubtitle")}
+      </p>
 
-      <form onSubmit={onSubmit} className="mt-8 space-y-4">
-        <div>
-          <Label htmlFor="name">{tc("name")}</Label>
-          <Input
-            id="name"
-            autoComplete="name"
-            required
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-          />
-        </div>
-        <div>
-          <Label htmlFor="email">{tc("email")}</Label>
-          <Input
-            id="email"
-            type="email"
-            autoComplete="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        </div>
-        <div>
-          <Label htmlFor="password">{tc("password")}</Label>
-          <Input
-            id="password"
-            type="password"
-            autoComplete="new-password"
-            required
-            minLength={8}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-        </div>
+      <form onSubmit={onSubmit} className="mt-8 space-y-3.5">
+        <AuthTextField
+          id="name"
+          label={tc("name")}
+          placeholder={tc("name")}
+          value={name}
+          onChange={setName}
+          autoComplete="name"
+        />
+        <AuthEmailField
+          id="email"
+          label={tc("email")}
+          placeholder={tc("email")}
+          value={email}
+          onChange={setEmail}
+        />
+        <AuthPasswordField
+          id="password"
+          label={tc("password")}
+          placeholder={tc("password")}
+          value={password}
+          onChange={setPassword}
+          autoComplete="new-password"
+          minLength={8}
+          showLabel={t("showPassword")}
+          hideLabel={t("hidePassword")}
+        />
 
         {error && (
-          <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+          <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-600">
             {error}
           </p>
         )}
 
-        <Button type="submit" size="lg" className="w-full" disabled={loading}>
+        <button
+          type="submit"
+          disabled={loading}
+          className="auth-cta mt-1 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl text-[15px] font-semibold text-white shadow-[0_14px_30px_-12px_rgb(109_40_217_/_0.85)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-60"
+        >
           {loading ? tc("loading") : tc("register")}
-        </Button>
+        </button>
       </form>
 
       <div className="my-6 flex items-center gap-3 text-xs text-ink-faint">
-        <span className="h-px flex-1 bg-brand-100" />
+        <span className="h-px flex-1 bg-[#ece7f4]" />
         {t("or")}
-        <span className="h-px flex-1 bg-brand-100" />
+        <span className="h-px flex-1 bg-[#ece7f4]" />
       </div>
 
-      <Button
+      <button
         type="button"
-        variant="outline"
-        size="lg"
-        className="w-full"
+        className="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-2xl border border-[#e4def0] bg-white text-sm font-semibold text-ink shadow-[0_8px_20px_-16px_rgb(76_29_149_/_0.45)] transition hover:border-brand-200 hover:bg-[#fcfbff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
         onClick={() => authClient.signIn.social({ provider: "google", callbackURL: "/app" })}
       >
-        <GoogleIcon className="size-4" />
+        <GoogleIcon className="size-[18px]" />
         {t("google")}
-      </Button>
+      </button>
 
       <p className="mt-8 text-center text-sm text-ink-soft">
         {t("haveAccount")}{" "}

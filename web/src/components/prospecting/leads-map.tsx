@@ -5,6 +5,9 @@ import { useRouter } from "next/navigation";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 
+/* Next.js bundling hides import.meta.url, so MapLibre cannot find its worker. */
+maplibregl.setWorkerUrl("/maplibre-gl-worker.mjs");
+
 export interface LeadFeatureCollection {
   type: "FeatureCollection";
   features: Array<{

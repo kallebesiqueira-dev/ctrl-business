@@ -1,6 +1,6 @@
 "use server";
 
-import { and, desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, ne, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -63,6 +63,18 @@ export async function getConversationThread(conversationId: string) {
     .where(eq(schema.messages.conversationId, conversationId))
     .orderBy(schema.messages.createdAt)
     .limit(200);
+
+  await db
+    .update(schema.messages)
+    .set({ status: "read" })
+    .where(
+      and(
+        eq(schema.messages.conversationId, conversationId),
+        eq(schema.messages.organizationId, ctx.organizationId),
+        eq(schema.messages.direction, "inbound"),
+        ne(schema.messages.status, "read")
+      )
+    );
 
   return { conversation, messages };
 }

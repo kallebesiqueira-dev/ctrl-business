@@ -1,29 +1,19 @@
 "use server";
 
-import { and, count, desc, eq, gte, ilike, isNotNull, isNull, type SQL } from "drizzle-orm";
+import { and, count, desc, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { getLocale } from "next-intl/server";
 import { getDb, schema } from "@/db";
 import { requireOrg } from "./context";
 import { segmentFilterSchema, type SegmentFilter } from "./segment-filter";
+import { filterConditions } from "./segment-query";
 
 /*
   Dynamic segments (spec §16): a stored filter evaluated at read time,
   reusable by campaigns and automations. The filter vocabulary is small
   and typed — not a generic query builder.
 */
-
-function filterConditions(organizationId: string, filter: SegmentFilter): SQL[] {
-  const conds: SQL[] = [eq(schema.leads.organizationId, organizationId)];
-  if (filter.status) conds.push(eq(schema.leads.status, filter.status));
-  if (filter.city) conds.push(ilike(schema.leads.city, `%${filter.city}%`));
-  if (filter.industry) conds.push(ilike(schema.leads.industry, `%${filter.industry}%`));
-  if (filter.hasWebsite === true) conds.push(isNotNull(schema.leads.website));
-  if (filter.hasWebsite === false) conds.push(isNull(schema.leads.website));
-  if (filter.hasEmail === true) conds.push(isNotNull(schema.leads.email));
-  if (filter.minScore !== undefined) conds.push(gte(schema.leads.score, filter.minScore));
-  return conds;
-}
 
 export async function countLeadsForFilter(filter: SegmentFilter): Promise<number> {
   const ctx = await requireOrg();
@@ -82,6 +72,52 @@ export async function createSegment(input: z.input<typeof createSegmentSchema>) 
     name: data.name,
     description: data.description || null,
     filter: data.filter,
+  });
+  revalidatePath("/app/segments");
+}
+
+export async function updateSegment(
+  segmentId: string,
+  input: z.input<typeof createSegmentSchema>
+) {
+  const ctx = await requireOrg();
+  const id = z.string().uuid().parse(segmentId);
+  const data = createSegmentSchema.parse(input);
+  const db = getDb();
+
+  await db
+    .update(schema.segments)
+    .set({
+      name: data.name,
+      description: data.description || null,
+      filter: data.filter,
+      updatedAt: new Date(),
+    })
+    .where(
+      and(eq(schema.segments.id, id), eq(schema.segments.organizationId, ctx.organizationId))
+    );
+  revalidatePath("/app/segments");
+}
+
+export async function duplicateSegment(segmentId: string) {
+  const ctx = await requireOrg();
+  const id = z.string().uuid().parse(segmentId);
+  const db = getDb();
+  const [segment] = await db
+    .select()
+    .from(schema.segments)
+    .where(
+      and(eq(schema.segments.id, id), eq(schema.segments.organizationId, ctx.organizationId))
+    )
+    .limit(1);
+  if (!segment) throw new Error("NOT_FOUND");
+
+  const locale = await getLocale();
+  await db.insert(schema.segments).values({
+    organizationId: ctx.organizationId,
+    name: `${segment.name}${locale === "en" ? " (copy)" : " (copia)"}`,
+    description: segment.description,
+    filter: segment.filter,
   });
   revalidatePath("/app/segments");
 }
