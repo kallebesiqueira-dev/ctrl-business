@@ -55,7 +55,7 @@ export function JourneyWire({
 function JourneyConnector({ emerald, delay }: { emerald: boolean; delay: number }) {
   const stroke = emerald ? "#10B981" : "#7C3AED";
   return (
-    <div className="relative mt-[18px] h-2 min-w-3 flex-1 px-1">
+    <div className="relative mt-[25px] h-2 min-w-3 flex-1 px-1">
       <svg viewBox="0 0 100 8" preserveAspectRatio="none" className="h-2 w-full overflow-visible" aria-hidden>
         <circle cx="3" cy="4" r="2.4" fill="#fff" stroke={stroke} strokeWidth="1.4" />
         <path
@@ -94,16 +94,16 @@ function JourneyNode({
 }) {
   const Icon: LucideIcon = ICONS[step.key];
   return (
-    <div className="relative flex h-[5.6rem] w-11 shrink-0 flex-col items-center text-center">
+    <div className="relative flex h-[6.7rem] w-[58px] shrink-0 flex-col items-center text-center">
       <Link href={step.href} className="flex flex-col items-center">
         <span
-          className={`relative z-10 flex size-11 items-center justify-center rounded-full ring-4 ring-white ${
+          className={`relative z-10 flex size-[58px] items-center justify-center rounded-full ring-4 ring-white ${
             step.tone === "green" ? "bg-emerald-50 text-emerald-600" : "bg-brand-50 text-brand-600"
           }`}
         >
-          <Icon className="size-5" />
+          <Icon className="size-[25px]" strokeWidth={1.9} />
         </span>
-        <span className="absolute top-[3.15rem] left-1/2 flex min-h-[2.4rem] w-[7.4rem] -translate-x-1/2 items-start justify-center text-xs font-semibold leading-tight text-ink">
+        <span className="absolute top-[4.15rem] left-1/2 flex min-h-[2.4rem] w-[7.4rem] -translate-x-1/2 items-start justify-center text-xs font-semibold leading-tight text-ink">
           {step.label}
         </span>
       </Link>
