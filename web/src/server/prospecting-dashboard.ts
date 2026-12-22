@@ -151,7 +151,7 @@ export async function getProspectingDashboard() {
       .from(schema.leads)
       .where(eq(schema.leads.organizationId, orgId))
       .orderBy(desc(schema.leads.createdAt))
-      .limit(3),
+      .limit(5),
   ]);
 
   return {

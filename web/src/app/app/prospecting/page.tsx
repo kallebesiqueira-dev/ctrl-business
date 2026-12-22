@@ -169,7 +169,7 @@ export default async function ProspectingPage() {
 
       <div className="grid items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
         <section className="flex h-full flex-col rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
-          <div className="mb-2 flex items-center justify-between gap-3">
+          <div className="mb-3 flex items-center justify-between gap-3">
             <h2 className="inline-flex items-center gap-2 text-base font-bold text-ink">
               <Building2 className="size-4 text-brand-600" />
               {t("latestLeads")}
@@ -183,14 +183,14 @@ export default async function ProspectingPage() {
           </div>
 
           {dashboard.latestLeads.length === 0 ? (
-            <div className="flex flex-1 items-center justify-center rounded-2xl bg-[#f8f6fd] px-4 py-8 text-center">
+            <div className="rounded-2xl bg-[#f8f6fd] px-4 py-8 text-center">
               <div>
                 <Crosshair className="mx-auto size-6 text-brand-400" />
                 <p className="mt-2 text-sm text-ink-soft">{t("noLeads")}</p>
               </div>
             </div>
           ) : (
-            <ul className="flex flex-1 flex-col justify-center divide-y divide-brand-50">
+            <ul className="flex flex-col justify-start divide-y divide-brand-50">
               {dashboard.latestLeads.map((lead, index) => {
                 const location = locationLabel(lead.city, lead.country);
                 return (
