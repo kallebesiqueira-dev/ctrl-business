@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Plus } from "lucide-react";
+import { Plus, X } from "lucide-react";
 
 export function Faq({ items }: { items: Array<{ q: string; a: string }> }) {
   const [open, setOpen] = useState<number | null>(0);
@@ -17,7 +17,7 @@ export function Faq({ items }: { items: Array<{ q: string; a: string }> }) {
               <button type="button" aria-expanded={isOpen} aria-controls={id} onClick={() => setOpen(isOpen ? null : index)}>
                 <span>{item.q}</span>
                 <span className="lp-faq-icon" aria-hidden="true">
-                  <Plus size={20} strokeWidth={2.6} />
+                  {isOpen ? <X size={18} strokeWidth={2.6} /> : <Plus size={18} strokeWidth={2.6} />}
                 </span>
               </button>
             </h3>

@@ -277,7 +277,7 @@
       "nodes": [
         {
           "id": "prospect",
-          "tag": "01 · AI Prospecting",
+          "tag": "01 · Prospecting",
           "title": "Google Maps + enrichment",
           "summary": "Geo search, public sources and AI scoring.",
           "detail": "The scraping job queries Google Maps, normalizes records, enriches website/reviews/contacts and hands the payload to the Qualification Agent. Output: raw leads with a 0–100 score."
@@ -291,14 +291,14 @@
         },
         {
           "id": "auto",
-          "tag": "03 · Automation Engine",
+          "tag": "03 · Automations",
           "title": "Trigger → action + AI",
           "summary": "Workflows and CTRL AI Assistant.",
           "detail": "Each event (lead created, status changed, message received) can fire a workflow. The CTRL AI Assistant proposes copy and next actions; external execution stays gated by your authorizations."
         },
         {
           "id": "omni",
-          "tag": "04 · Omnichannel & Calendar",
+          "tag": "04 · Omnichannel",
           "title": "WhatsApp, email, calendar",
           "summary": "Unified inbox and Google Calendar sync.",
           "detail": "WhatsApp and email conversations land in the same inbox. Appointments sync with Google Calendar. OAuth tokens stay encrypted on the server."
@@ -316,8 +316,14 @@
       "eyebrow": "How it works",
       "title1": "Three steps,",
       "title2": "then",
-      "titleAccent": "grow"
+      "titleAccent": "grow",
+      "tags": ["One-time setup", "AI search included", "Real-time score"]
     },
+    "bentoCards": [
+      { "tag": "Real-time" },
+      { "tag": "AI agents included" },
+      { "tag": "Automated workflow" }
+    ],
     "pricingEditorial": {
       "eyebrow": "Pricing",
       "title1": "Clear prices,",
@@ -327,7 +333,8 @@
       "eyebrow": "FAQ",
       "title1": "Frequently",
       "titleAccent": "asked",
-      "lead": "Can't find the answer? Write to"
+      "lead": "Can't find the answer? Write to",
+      "stamp": "NO SURPRISES • CLEAR ANSWERS • NO SURPRISES • CLEAR ANSWERS • "
     },
     "finalEditorial": {
       "sticker": "Ready in minutes",

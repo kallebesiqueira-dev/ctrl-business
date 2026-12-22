@@ -36,11 +36,43 @@ function Words({ text }: { text: string }) {
   );
 }
 
+const BAND_COPIES = 8;
+
+function Squiggle() {
+  return (
+    <svg className="lp-squiggle" viewBox="0 0 180 120" fill="none" aria-hidden="true">
+      <path d="M8 20c30-14 62 2 58 26-3 22-36 24-34 6 3-24 52-22 78-4 18 12 30 34 34 56" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <path d="M128 96l17 12 9-20" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function FaqStamp({ text }: { text: string }) {
+  return (
+    <div className="lp-badge lp-badge-faq" aria-hidden="true">
+      <svg viewBox="0 0 200 200" className="lp-badge-ring">
+        <defs>
+          <path id="lp-faq-ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
+        </defs>
+        <text>
+          <textPath href="#lp-faq-ring" startOffset="0">
+            {text}
+          </textPath>
+        </text>
+      </svg>
+      <span className="lp-badge-core">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/ctrl-business-icon.png" alt="" width={72} height={72} />
+      </span>
+    </div>
+  );
+}
+
 function Band({ items, tone, reverse = false }: { items: string[]; tone: "plain" | "violet"; reverse?: boolean }) {
-  const row = (hidden: boolean) => (
+  const row = (hidden: boolean, copy: number) => (
     <div className="lp-band-row" aria-hidden={hidden || undefined}>
-      {items.map((item) => (
-        <span key={item}>
+      {items.map((item, index) => (
+        <span key={`${copy}-${item}`} className={`is-wave-${index % 6}`}>
           {item}
           <i>✺</i>
         </span>
@@ -51,8 +83,7 @@ function Band({ items, tone, reverse = false }: { items: string[]; tone: "plain"
     <div className={`lp-band is-${tone}${reverse ? " is-reverse" : ""}`}>
       <div className="lp-band-track">
         <div className="lp-band-inner">
-          {row(false)}
-          {row(true)}
+          {Array.from({ length: BAND_COPIES }, (_, copy) => row(copy > 0, copy))}
         </div>
       </div>
     </div>
@@ -258,35 +289,44 @@ export async function Landing() {
               <p className="lp-lead">{t("hero.subtitle")}</p>
             </div>
             <div className="lp-bento">
-              <article className="lp-tile is-dark is-wide" data-reveal="">
+              <article className="lp-tile is-dark is-wide is-phone" data-reveal="">
                 <p className="lp-tile-tag">{t("maps.title")}</p>
                 <h3>{t("qualification.title")}</h3>
                 <p>{t("maps.text")}</p>
-                <div className="lp-tile-shot" data-speed="0.28">
+                <div className="lp-phone" aria-hidden="true">
+                  <span className="lp-phone-island" />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={SHOTS.prospecting} alt="" width={1440} height={900} />
+                  <img src="/images/landing-mobile-app.png" alt="" width={390} height={844} />
                 </div>
               </article>
-              <article className="lp-tile is-violet is-narrow" data-reveal="">
+              <article className="lp-tile is-violet is-narrow is-portrait" data-reveal="">
                 <p className="lp-tile-tag">{t("communication.title")}</p>
                 <h3>{t("segments.title")}</h3>
                 <p>{t("communication.text")}</p>
+                <div className="lp-tile-portrait">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/images/landing-bento-woman.webp" alt="" width={1278} height={1231} />
+                </div>
               </article>
-              <article className="lp-tile is-third" data-reveal="">
-                <p className="lp-tile-tag">CRM</p>
-                <h3>{t("results.title")}</h3>
-                <p>{t("results.text")}</p>
-              </article>
-              <article className="lp-tile is-third" data-reveal="">
-                <p className="lp-tile-tag">IA</p>
-                <h3>{t("agents.title")}</h3>
-                <p>{t("agents.subtitle")}</p>
-              </article>
-              <article className="lp-tile is-third" data-reveal="">
-                <p className="lp-tile-tag">Flow</p>
-                <h3>{t("flow.title")}</h3>
-                <p>{t("flow.subtitle")}</p>
-              </article>
+              {(
+                [
+                  { title: t("results.title"), text: t("results.text") },
+                  { title: t("agents.title"), text: t("agents.subtitle") },
+                  { title: t("flow.title"), text: t("flow.subtitle") },
+                ] as const
+              ).map((card, index) => (
+                <article key={card.title} className="lp-tile is-third lp-feature-card" data-reveal="">
+                  <div className="lp-feature-top">
+                    <span className={`lp-num is-${index + 1}`}>{String(index + 1).padStart(2, "0")}</span>
+                    <span className="lp-tilt-pill">
+                      <i />
+                      {(t.raw("bentoCards") as Array<{ tag: string }>)[index]?.tag}
+                    </span>
+                  </div>
+                  <h3>{card.title}</h3>
+                  <p>{card.text}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -334,25 +374,34 @@ export async function Landing() {
 
         <section className="lp-steps" id="come-funziona" aria-labelledby="lp-steps-title">
           <div className="lp-wrap">
-            <div className="lp-section-head is-end">
-              <p className="lp-eyebrow">
-                <span>05</span> {t("howEditorial.eyebrow")}
-              </p>
-              <h2 id="lp-steps-title" className="lp-display" data-split="">
-                <Lines
-                  lines={[
-                    t("howEditorial.title1"),
-                    <>
-                      {t("howEditorial.title2")} <span className="lp-pill is-violet">{t("howEditorial.titleAccent")}</span>
-                    </>,
-                  ]}
-                />
-              </h2>
+            <div className="lp-section-head lp-steps-head">
+              <div>
+                <p className="lp-eyebrow">
+                  <span>05</span> {t("howEditorial.eyebrow")}
+                </p>
+                <h2 id="lp-steps-title" className="lp-display" data-split="">
+                  <Lines
+                    lines={[
+                      t("howEditorial.title1"),
+                      <>
+                        {t("howEditorial.title2")} <span className="lp-pill is-violet">{t("howEditorial.titleAccent")}</span>
+                      </>,
+                    ]}
+                  />
+                </h2>
+              </div>
+              <Squiggle />
             </div>
             <ol className="lp-step-grid">
               {[0, 1, 2].map((i) => (
                 <li key={i} className="lp-step" data-reveal="">
-                  <span className="lp-step-num">{String(i + 1).padStart(2, "0")}</span>
+                  <div className="lp-feature-top">
+                    <span className={`lp-num is-${i + 1}`}>{String(i + 1).padStart(2, "0")}</span>
+                    <span className="lp-tilt-pill">
+                      <i />
+                      {(t.raw("howEditorial.tags") as string[])[i]}
+                    </span>
+                  </div>
                   <h3>{t(`how.steps.${i}.title`)}</h3>
                   <p>{t(`how.steps.${i}.text`)}</p>
                 </li>
@@ -379,9 +428,8 @@ export async function Landing() {
         </section>
 
         <section className="lp-faq" id="faq" aria-labelledby="lp-faq-title">
-          <div className="lp-wrap lp-faq-grid is-flip">
-            <Faq items={t.raw("faq.items") as Array<{ q: string; a: string }>} />
-            <div>
+          <div className="lp-wrap lp-faq-grid">
+            <div className="lp-faq-side">
               <p className="lp-eyebrow">
                 <span>07</span> {t("faqEditorial.eyebrow")}
               </p>
@@ -398,7 +446,9 @@ export async function Landing() {
               <p className="lp-faq-lead">
                 {t("faqEditorial.lead")} <a href="mailto:vendite@ctrlagency.dev">vendite@ctrlagency.dev</a>.
               </p>
+              <FaqStamp text={t("faqEditorial.stamp")} />
             </div>
+            <Faq items={t.raw("faq.items") as Array<{ q: string; a: string }>} />
           </div>
         </section>
 

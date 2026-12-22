@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 
 export type EngineeringNode = {
   id: string;
@@ -53,7 +53,7 @@ export function EngineeringFlow({
       <div className="lp-uml-board">
         <div className="lp-uml-nodes">
           {nodes.map((node, index) => (
-            <div key={node.id} className="lp-uml-slot">
+            <Fragment key={node.id}>
               <button
                 type="button"
                 className={`lp-uml-node${node.id === active ? " is-on" : ""}`}
@@ -68,8 +68,10 @@ export function EngineeringFlow({
                     {live}
                   </span>
                 </header>
-                <h3>{node.title}</h3>
-                <p>{node.summary}</p>
+                <div className="lp-uml-copy">
+                  <h3>{node.title}</h3>
+                  <p>{node.summary}</p>
+                </div>
                 <div className="lp-uml-ports">
                   <span>{input}</span>
                   <span>{output}</span>
@@ -86,7 +88,7 @@ export function EngineeringFlow({
                   <circle cx="66" cy="14" r="3.2" fill="#fff" stroke={index === activeIndex || index === activeIndex - 1 ? "#7c3aed" : "#c4b5fd"} strokeWidth="1.6" />
                 </svg>
               ) : null}
-            </div>
+            </Fragment>
           ))}
         </div>
       </div>

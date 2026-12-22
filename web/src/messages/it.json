@@ -277,7 +277,7 @@
       "nodes": [
         {
           "id": "prospect",
-          "tag": "01 · Prospezione IA",
+          "tag": "01 · Prospezione",
           "title": "Google Maps + enrichment",
           "summary": "Ricerca geografica, fonti pubbliche e scoring IA.",
           "detail": "Il job di scraping interroga Google Maps, normalizza anagrafiche, arricchisce sito/recensioni/contatti e passa il payload al Qualification Agent. Output: lead grezzi con score 0–100."
@@ -291,14 +291,14 @@
         },
         {
           "id": "auto",
-          "tag": "03 · Motore Automazioni",
+          "tag": "03 · Automazioni",
           "title": "Trigger → azione + IA",
           "summary": "Workflow e Assistente CTRL IA.",
           "detail": "Ogni evento (lead creato, stato cambiato, messaggio ricevuto) può attivare un workflow. L'Assistente CTRL IA propone testi e prossime azioni; l'esecuzione esterna resta gated dalle autorizzazioni."
         },
         {
           "id": "omni",
-          "tag": "04 · Omnichannel & Calendar",
+          "tag": "04 · Omnichannel",
           "title": "WhatsApp, e-mail, agenda",
           "summary": "Inbox unica e sync Google Calendar.",
           "detail": "Le conversazioni WhatsApp ed e-mail convergono nella stessa inbox. Gli appuntamenti si sincronizzano con Google Calendar. I token OAuth restano cifrati lato server."
@@ -316,8 +316,14 @@
       "eyebrow": "Come funziona",
       "title1": "Tre passi,",
       "title2": "poi",
-      "titleAccent": "cresci"
+      "titleAccent": "cresci",
+      "tags": ["Una volta sola", "Ricerca IA inclusa", "Score in tempo reale"]
     },
+    "bentoCards": [
+      { "tag": "In tempo reale" },
+      { "tag": "Agenti IA inclusi" },
+      { "tag": "Workflow automatico" }
+    ],
     "pricingEditorial": {
       "eyebrow": "Prezzi",
       "title1": "Prezzi chiari,",
@@ -327,7 +333,8 @@
       "eyebrow": "FAQ",
       "title1": "Domande",
       "titleAccent": "frequenti",
-      "lead": "Non trovi la risposta? Scrivici a"
+      "lead": "Non trovi la risposta? Scrivici a",
+      "stamp": "ZERO SORPRESE • RISPOSTE CHIARE • ZERO SORPRESE • RISPOSTE CHIARE • "
     },
     "finalEditorial": {
       "sticker": "Pronto in pochi minuti",
