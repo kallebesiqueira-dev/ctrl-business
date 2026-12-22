@@ -323,12 +323,14 @@ html.lp-motion .lp-page {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
+  height: 64px;
   min-height: 64px;
+  max-height: 64px;
   padding: 8px 10px 8px 18px;
   position: relative;
   pointer-events: auto;
   color: #fff;
-  transition: width 0.48s var(--lp-ease), padding 0.48s var(--lp-ease), gap 0.48s var(--lp-ease);
+  transition: width 0.48s var(--lp-ease);
 }
 
 .lp-nav-cluster {
@@ -336,14 +338,12 @@ html.lp-motion .lp-page {
   align-items: center;
   gap: 8px;
   min-width: 0;
+  height: 48px;
   overflow: hidden;
-  transition: opacity 0.28s var(--lp-ease), max-width 0.48s var(--lp-ease), margin 0.48s var(--lp-ease);
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  transition: opacity 0.28s var(--lp-ease), max-width 0.48s var(--lp-ease);
   max-width: 860px;
-}
-
-.lp-nav-shell.is-collapsed .lp-nav {
-  gap: 10px;
-  padding-inline: 10px 8px;
 }
 
 .lp-nav-shell.is-collapsed .lp-nav-cluster {
@@ -370,7 +370,9 @@ html.lp-motion .lp-page {
 
 .lp-nav nav {
   display: flex;
+  flex-wrap: nowrap;
   gap: 4px;
+  white-space: nowrap;
 }
 
 .lp-nav nav a {
