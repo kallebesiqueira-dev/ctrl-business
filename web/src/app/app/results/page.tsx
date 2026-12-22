@@ -122,7 +122,7 @@ export default async function ResultsPage({
       </section>
 
       <div className="grid items-stretch gap-3 lg:grid-cols-2">
-        <section className="rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
+        <section className="flex flex-col rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
           <h2 className="mb-3 inline-flex items-center gap-2 text-base font-bold text-ink">
             <BarChart3 className="size-4 text-brand-600" />
             {t("trend")}
@@ -134,23 +134,26 @@ export default async function ResultsPage({
           />
         </section>
 
-        <section className="rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
+        <section className="flex flex-col rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
           <h2 className="mb-3 inline-flex items-center gap-2 text-base font-bold text-ink">
             <Target className="size-4 text-brand-600" />
             {t("sources")}
           </h2>
-          {data.sources.length === 0 ? (
+          {data.kpi.leadsTotal === 0 ? (
             <p className="text-sm text-ink-faint">{t("noData")}</p>
           ) : (
-            <DonutChart
-              totalLabel={t("leadsTotal")}
-              segments={data.sources.map((source) => ({
-                label: t.has(`sourceKind.${source.kind}`)
-                  ? t(`sourceKind.${source.kind}`)
-                  : source.kind,
-                value: source.count,
-              }))}
-            />
+            <div className="flex flex-1 items-center">
+              <DonutChart
+                totalLabel={t("leadsTotal")}
+                segments={data.sources.map((source) => ({
+                  label: t.has(`sourceKind.${source.kind}`)
+                    ? t(`sourceKind.${source.kind}`)
+                    : source.kind,
+                  value: source.count,
+                  percent: source.percent,
+                }))}
+              />
+            </div>
           )}
         </section>
       </div>

@@ -90,55 +90,76 @@ export function DonutChart({
   segments,
   totalLabel,
 }: {
-  segments: Array<{ label: string; value: number }>;
+  segments: Array<{ label: string; value: number; percent?: number }>;
   totalLabel: string;
 }) {
   const total = segments.reduce((sum, segment) => sum + segment.value, 0);
-  const r = 54;
-  const cx = 70;
-  const cy = 70;
-  const strokeW = 18;
+  const r = 58;
+  const cx = 80;
+  const cy = 80;
+  const strokeW = 20;
   const circumference = 2 * Math.PI * r;
-  const dashes = segments.map((segment) => (total > 0 ? (segment.value / total) * circumference : 0));
+  const active = segments.filter((segment) => segment.value > 0);
+  const dashes = active.map((segment) => (total > 0 ? (segment.value / total) * circumference : 0));
   const offsets = dashes.map((_, index) => dashes.slice(0, index).reduce((sum, value) => sum + value, 0));
 
   return (
-    <div className="flex flex-wrap items-center gap-5">
-      <svg viewBox="0 0 140 140" className="size-36" role="img" aria-label={totalLabel}>
+    <div className="flex w-full flex-col items-center gap-4 sm:flex-row sm:items-center sm:gap-6">
+      <svg
+        viewBox="0 0 160 160"
+        className="size-[156px] shrink-0 sm:size-[164px]"
+        role="img"
+        aria-label={totalLabel}
+      >
         <circle cx={cx} cy={cy} r={r} fill="none" stroke="#efeaf8" strokeWidth={strokeW} />
         {total > 0 &&
-          segments.map((segment, index) => (
+          active.map((segment, index) => (
             <circle
               key={segment.label}
               cx={cx}
               cy={cy}
               r={r}
               fill="none"
-              stroke={DONUT_COLORS[index % DONUT_COLORS.length]}
+              stroke={DONUT_COLORS[segments.findIndex((item) => item.label === segment.label) % DONUT_COLORS.length]}
               strokeWidth={strokeW}
               strokeDasharray={`${dashes[index]} ${circumference - dashes[index]}`}
               strokeDashoffset={-offsets[index]}
               transform={`rotate(-90 ${cx} ${cy})`}
             />
           ))}
-        <text x={cx} y={cy - 2} textAnchor="middle" fontSize="20" fontWeight="800" fill="#17141f">
+        <text x={cx} y={cy - 2} textAnchor="middle" fontSize="22" fontWeight="800" fill="#17141f">
           {total}
         </text>
-        <text x={cx} y={cy + 14} textAnchor="middle" fontSize="9" fill="#8c8699">
+        <text x={cx} y={cy + 16} textAnchor="middle" fontSize="10" fill="#8c8699">
           {totalLabel}
         </text>
       </svg>
-      <ul className="min-w-0 flex-1 space-y-2 text-sm">
+      <ul className="w-full min-w-0 flex-1 space-y-2 text-sm">
         {segments.map((segment, index) => {
-          const pct = total > 0 ? Math.round((segment.value / total) * 1000) / 10 : 0;
+          const pct = segment.percent ?? (total > 0 ? Math.round((segment.value / total) * 1000) / 10 : 0);
+          const inactive = segment.value === 0;
           return (
-            <li key={segment.label} className="flex items-center gap-2">
+            <li key={segment.label} className="grid grid-cols-[auto_minmax(0,1fr)_3rem] items-center gap-2">
               <span
                 className="size-2.5 shrink-0 rounded-full"
-                style={{ backgroundColor: DONUT_COLORS[index % DONUT_COLORS.length] }}
+                style={{
+                  backgroundColor: inactive
+                    ? "#d9cdff"
+                    : DONUT_COLORS[index % DONUT_COLORS.length],
+                }}
               />
-              <span className="min-w-0 flex-1 truncate text-ink">{segment.label}</span>
-              <span className="font-semibold text-ink-soft">{pct}%</span>
+              <span className={inactive ? "truncate text-ink-faint" : "truncate text-ink"}>
+                {segment.label}
+              </span>
+              <span
+                className={
+                  inactive
+                    ? "text-right text-xs font-semibold tabular-nums text-ink-faint"
+                    : "text-right text-xs font-semibold tabular-nums text-ink-soft"
+                }
+              >
+                {pct}%
+              </span>
             </li>
           );
         })}

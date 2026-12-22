@@ -18,7 +18,7 @@ export interface ResultsData {
     revenue: number;
   };
   monthlyLeads: Array<{ month: string; count: number }>;
-  sources: Array<{ kind: string; count: number }>;
+  sources: Array<{ kind: string; count: number; percent: number }>;
   campaigns: Array<{
     name: string;
     leads: number;
@@ -31,6 +31,52 @@ export interface ResultsData {
 function rate(part: number, total: number) {
   if (total <= 0) return 0;
   return Math.round((part / total) * 1000) / 10;
+}
+
+const SOURCE_CHANNELS = ["email", "whatsapp", "website", "ads", "manual", "other"] as const;
+
+function sourceChannel(kind: string): (typeof SOURCE_CHANNELS)[number] {
+  switch (kind) {
+    case "email":
+    case "email_marketing":
+    case "campaign":
+      return "email";
+    case "whatsapp":
+      return "whatsapp";
+    case "website":
+    case "form":
+    case "web":
+      return "website";
+    case "ads":
+    case "advertising":
+    case "google_ads":
+      return "ads";
+    case "manual":
+      return "manual";
+    case "import":
+    case "other":
+      return "other";
+    default:
+      return "other";
+  }
+}
+
+function structuredSources(
+  rows: Array<{ kind: string; count: number }>,
+  total: number
+) {
+  const counts = Object.fromEntries(SOURCE_CHANNELS.map((kind) => [kind, 0])) as Record<
+    (typeof SOURCE_CHANNELS)[number],
+    number
+  >;
+  for (const row of rows) {
+    counts[sourceChannel(row.kind)] += row.count;
+  }
+  return SOURCE_CHANNELS.map((kind) => ({
+    kind,
+    count: counts[kind],
+    percent: rate(counts[kind], total),
+  }));
 }
 
 export async function getResultsData(segmentId?: string): Promise<ResultsData> {
@@ -135,7 +181,10 @@ export async function getResultsData(segmentId?: string): Promise<ResultsData> {
       revenue: 0,
     },
     monthlyLeads: months,
-    sources: sourcesRaw.map((source) => ({ kind: source.kind, count: Number(source.count) })),
+    sources: structuredSources(
+      sourcesRaw.map((source) => ({ kind: source.kind, count: Number(source.count) })),
+      total
+    ),
     campaigns: campaignsRaw.map((campaign) => {
       const leads = Number(campaign.leads ?? 0);
       const opened = Number(campaign.opened ?? 0);

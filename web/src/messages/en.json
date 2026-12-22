@@ -642,9 +642,14 @@
     "sources": "Lead sources",
     "leadsTotal": "Total leads",
     "sourceKind": {
+      "email": "Email Marketing",
+      "whatsapp": "WhatsApp",
+      "website": "Website / Form",
+      "ads": "Ads",
       "google_maps": "Google Maps",
       "manual": "Manual entry",
-      "import": "Import"
+      "import": "Import",
+      "other": "Other"
     },
     "campaigns": "Campaign performance",
     "colCampaign": "Campaign",
