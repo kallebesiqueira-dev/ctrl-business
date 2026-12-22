@@ -37,6 +37,15 @@ npm run db:seed              # piani (Free/Pro/Premium) + registro agenti AI
 npm run dev
 ```
 
+## Deploy su Vercel
+
+1. Crea un database Neon e imposta `DATABASE_URL` con `sslmode=require`.
+2. Imposta `APP_URL`, `BETTER_AUTH_URL` e `NEXT_PUBLIC_APP_URL` sull'URL pubblico `https://...`.
+3. Imposta `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET`.
+4. Per l'IA iniziale usa Groq: `AI_PROVIDER=auto` (o `groq`), `GROQ_API_KEY` e `GROQ_MODEL=llama-3.3-70b-versatile`. I model id `claude-*` salvati nel database vengono rimappati automaticamente su `GROQ_MODEL`.
+5. In Google Cloud aggiungi l'origine `APP_URL` e i redirect `${APP_URL}/api/auth/callback/google` e `${APP_URL}/api/google-calendar/callback`.
+6. Dopo il deploy esegui `npm run db:push` e `npm run db:seed` contro il database Neon.
+
 ## Piani
 
 | Piano | Prezzo | Note |
@@ -52,13 +61,34 @@ I limiti per piano sono nella tabella `plans` (colonna `limits`, JSONB) e sono m
 | Variabile | Servizio | Usata per |
 |---|---|---|
 | `DATABASE_URL` | Neon PostgreSQL | tutto il data layer |
+| `APP_URL` / `BETTER_AUTH_URL` / `NEXT_PUBLIC_APP_URL` | — | URL pubblico, cookie Better Auth e redirect OAuth |
 | `BETTER_AUTH_SECRET` | — | sessioni, cifratura token, firme HMAC |
-| `ANTHROPIC_API_KEY` | Anthropic | agenti IA (qualificazione, comunicazione, follow-up) |
+| `AI_PROVIDER` | — | `auto` (default), `groq` o `anthropic` |
+| `GROQ_API_KEY` + `GROQ_MODEL` | Groq | provider IA iniziale (`llama-3.3-70b-versatile`) |
+| `ANTHROPIC_API_KEY` | Anthropic | provider IA alternativo |
 | `SCRAPER_API_URL` | gosom/google-maps-scraper (Docker) | prospezione Google Maps |
 | `RESEND_API_KEY` + `EMAIL_FROM` | Resend | e-mail transazionali e campagne |
 | `WHATSAPP_*` | Meta WhatsApp Business Platform | canale WhatsApp + webhook |
-| `GOOGLE_CLIENT_ID/SECRET` | Google Cloud | login Google + Google Calendar |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google Cloud | login Google + Google Calendar |
 | `ADMIN_EMAILS` | — | gestione Centro Assistenza |
+
+## Landing page
+
+La home pubblica (`/`) adotta il ritmo editoriale di CTRL® Quotes, adattato a CTRL Business: header flottante con logo ufficiale, hero tipografico, showcase 3D della dashboard reale, sezioni narrative, prezzi, FAQ, CTA e wordmark finale `CTRL® BUSINESS`.
+
+- **Palette** — viola `#7c3aed` / `#6d28d9`, inchiostro `#111827`, bianco e carta `#f8f7fc`. Niente fondi a griglia o quadratini; l'hero scuro usa React Bits `LineWaves` (`AmbientWaves` `variant="landing"`, glow basso).
+- **Niente neon** — bordi hairline `1px`, ombre neutre, hover tattile sulle CTA.
+- **Screenshot reali** — Home, Prospezione IA, Lead e Clienti, Messaggi e Risultati in `web/public/images/landing/*.webp`, inseriti nell'hero 3D e nelle tab della vetrina, con copy editoriale e tre highlight per tab.
+- **Movimento GSAP** — Lenis, ScrollTrigger, tilt 3D con sollevamento e bordo hairline, bobbing dei chip, parallax, reveal a stagger, marquee e cleanup con `gsap.context()`. `prefers-reduced-motion: reduce` salta tween e Lenis; un failsafe toglie `html.lp-motion` se il JS non parte.
+- **Bento in tasca** — sezione 02 con fondo perla `#f0eff7` / `#eef0f6`, bordi a onda, copy editoriale e mockup iPhone 16 Pro dell'app mobile.
+- **Prezzi** — trittico Quotes: Free bianca, Pro viola, Premium ossidiana, con tessere isometriche, due barre quota, icone circolari e CTA allineate.
+- **Movimento** — manifesto a scrub parola per parola, chip e telefono in float, reveal a stagger su bento, passi e prezzi.
+- **Navbar** — pillola fissa in alto. In cima resta aperta; dopo lo scroll si chiude su logo, Accedi e Inizia gratis, si riapre al passaggio del mouse o al focus, e scompare vicino al footer.
+- **Mobile** — menu hamburger sotto i 980px, hero in colonna, pipeline UML verticale e sezioni impilate senza overflow orizzontale. La barra resta fissa e si nasconde vicino al footer.
+- **Architettura UML** — sezione `#architettura` con cinque nodi (Prospezione IA → CRM & Segmenti → Motore Automazioni → Omnichannel & Calendar → Risultati & ROI), linee SVG tratteggiate, impulsi in movimento, ciclo automatico del modulo attivo ogni 3,5s e dettaglio tecnico al hover/click.
+- **Wordmark** — knockout SVG `CTRL® BUSINESS` con riempimento liquido viola (gradiente CSS + shader WebGL2), nello stesso impianto di CTRL Quotes.
+- **Ritmo editoriale** — hero con showcase 3D a sinistra e copy a destra; manifesto e UML centrati; bento e vetrina dashboard in split; passi allineati a destra; prezzi e CTA centrati; FAQ a due colonne invertite.
+- **i18n** — italiano predefinito, inglese dal selettore IT/EN. Titolo hero: `TROVA` / `nuovi clienti` (EN: `FIND` / `new clients`).
 
 ## Redesign visivo
 
@@ -80,7 +110,7 @@ Shell condiviso: sidebar bianca con collasso persistente (`[|<]`), topbar con `�
 ### Movimento e sfondo
 
 - **Transizioni GSAP** — ogni visita a una sezione di `/app` (anche tornando indietro o riaprendo una tab già vista) fa entrare hero, KPI e card con una coreografia direzionale; al cambio sezione le stesse superfici escono in reverse-stagger (~220 ms) prima di `router.push`. I link interni `/app/*` sono intercettati dallo shell; un secondo click durante l'uscita annulla il timer e naviga subito verso la destinazione più recente. Back/forward (`popstate`) azzera lo stato `leaving`. `prefers-reduced-motion: reduce` salta ritardo e tween. A riposo `clearProps: "transform,opacity,willChange"` lascia intatti `position: fixed`, modali, drag-and-drop della pipeline, tooltip e dropdown. GSAP anima solo `transform` e `opacity` (`force3D`).
-- **Sfondo React Bits `LineWaves`** — canvas WebGL2 dietro login/registrazione (`variant="auth"`) e dietro lo shell `/app` (`variant="panel"`), nello stesso impianto di Agenda Easy: idle callback, supporto WebGL2, pausa in background, `prefers-reduced-motion`, tinta viola CTRL `#7c3aed`, glow basso (`0.18`) per linee editoriali. Il pixel ratio è limitato (`1.5` auth / `1.25` panel) e il pannello non registra listener di puntatore, così lo sfondo non compete con le transizioni GSAP.
+- **Sfondo React Bits `LineWaves`** — canvas WebGL2 dietro login/registrazione (`variant="auth"`), dietro lo shell `/app` (`variant="panel"`) e dietro l'hero della landing (`variant="landing"`), nello stesso impianto di Agenda Easy: idle callback, supporto WebGL2, pausa in background, `prefers-reduced-motion`, tinta viola CTRL `#7c3aed`, glow basso (`0.18`) per linee editoriali. Il pixel ratio è limitato (`1.5` auth / `1.25` panel e landing) e panel/landing non registrano listener di puntatore, così lo sfondo non compete con le transizioni GSAP.
 - **Niente neon** — niente aloni viola, orbs sfocati o `box-shadow` luminosi. Card, sidebar, hero e modali usano bordo hairline `1px` e ombra neutra. CTA, pillole auth, sidebar e card interattive rispondono con lift `translateY(-2px)`, press `scale(0.985)`, nudge dell'icona e sheen diagonale sul primario.
 - **Bordo cobrinha** — l'avatar in alto e il pulsante `?` dell'Assistente CTRL IA hanno un anello viola nitido che ruota (`snake-ring-trail`), senza alone sfocato.
 - **Logo ufficiale** — lockup `CTRL® Business` con icona `$` su squircle scuro. Superfici chiare usano `ctrl-business-logo-light.png`, superfici scure `ctrl-business-logo-dark.png`, sidebar compressa e favicon usano `ctrl-business-icon.png`.

@@ -74,36 +74,37 @@ function tint(hex: string, amount: number) {
  * Full-page React Bits LineWaves, matching Agenda Easy's AuthWaves.
  * `auth` is the interactive login/register field; `panel` is quieter behind the dashboard.
  */
-export function AmbientWaves({ variant = "auth" }: { variant?: "auth" | "panel" }) {
+export function AmbientWaves({ variant = "auth" }: { variant?: "auth" | "panel" | "landing" }) {
   const env = useWavesEnv();
   const idle = useAfterIdle();
   if (!env.ok || !idle) return null;
   const panel = variant === "panel";
+  const landing = variant === "landing";
   return (
     <div className="ambient-waves" aria-hidden>
       <LineWaves
-        color1={tint(BRAND, 0.55)}
-        color2={tint(BRAND, 0.3)}
-        color3={tint(BRAND, 0.75)}
-        speed={panel ? 0.22 : 0.3}
-        lineCount={panel ? (env.mobile ? 16 : 48) : env.mobile ? 22 : 72}
-        maxDevicePixelRatio={panel ? 1.25 : 1.5}
-        lineWidth={1.3}
+        color1={landing ? "#c4b5fd" : tint(BRAND, 0.55)}
+        color2={landing ? "#7c3aed" : tint(BRAND, 0.3)}
+        color3={landing ? "#a855f7" : tint(BRAND, 0.75)}
+        speed={landing ? 0.28 : panel ? 0.22 : 0.3}
+        lineCount={landing ? (env.mobile ? 22 : 64) : panel ? (env.mobile ? 16 : 48) : env.mobile ? 22 : 72}
+        maxDevicePixelRatio={panel || landing ? 1.25 : 1.5}
+        lineWidth={landing ? 1.45 : 1.3}
         highlight={1}
         warpIntensity={1}
         rotation={-33}
-        enableMouseInteraction={!panel}
+        enableMouseInteraction={!panel && !landing}
         colorCycleSpeed={1}
         glow={0.18}
-        brightness={1}
+        brightness={landing ? 1.15 : 1}
         highlightWidth={1}
         warpScale={1}
         edgeFade={0}
-        mouseInfluence={panel ? 0 : 2}
-        clickRipple={!panel}
+        mouseInfluence={panel || landing ? 0 : 2}
+        clickRipple={!panel && !landing}
         intro
-        lightMode
-        opacity={panel ? 0.22 : 0.45}
+        lightMode={!landing}
+        opacity={landing ? 0.46 : panel ? 0.22 : 0.45}
       />
     </div>
   );

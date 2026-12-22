@@ -1,29 +1,6 @@
-import { LandingHeader } from "@/components/landing/header";
-import {
-  Hero,
-  FlowSection,
-  HowItWorks,
-  AgentsSection,
-  FeatureSections,
-  FinalCta,
-} from "@/components/landing/sections";
-import { PricingSection } from "@/components/landing/pricing";
-import { FaqSection } from "@/components/landing/faq";
-import { LandingFooter } from "@/components/landing/footer";
+import { Landing } from "@/components/landing/landing";
+import "./landing.css";
 
 export default function LandingPage() {
-  return (
-    <>
-      <LandingHeader />
-      <Hero />
-      <FlowSection />
-      <HowItWorks />
-      <AgentsSection />
-      <FeatureSections />
-      <PricingSection />
-      <FaqSection />
-      <FinalCta />
-      <LandingFooter />
-    </>
-  );
+  return <Landing />;
 }

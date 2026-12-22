@@ -3,6 +3,38 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { getDb, schema } from "@/db";
 import { provisionOrganizationForUser } from "@/server/onboarding";
 
+function normalizeOrigin(value: string | undefined): string | null {
+  const trimmed = value?.trim().replace(/\/$/, "");
+  if (!trimmed) return null;
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) return trimmed;
+  return `https://${trimmed}`;
+}
+
+export function authBaseURL(): string | undefined {
+  return (
+    process.env.BETTER_AUTH_URL ||
+    process.env.APP_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : undefined)
+  );
+}
+
+export function trustedOrigins(): string[] {
+  const origins = [
+    "http://localhost:3000",
+    "http://localhost:4455",
+    "http://localhost:4456",
+    normalizeOrigin(process.env.APP_URL),
+    normalizeOrigin(process.env.BETTER_AUTH_URL),
+    normalizeOrigin(process.env.NEXT_PUBLIC_APP_URL),
+    normalizeOrigin(process.env.VERCEL_URL),
+    normalizeOrigin(process.env.VERCEL_PROJECT_PRODUCTION_URL),
+    "https://*.vercel.app",
+  ];
+  return [...new Set(origins.filter((origin): origin is string => Boolean(origin)))];
+}
+
 function createAuth() {
   return betterAuth({
   database: drizzleAdapter(getDb(), {
@@ -14,16 +46,14 @@ function createAuth() {
       verification: schema.verifications,
     },
   }),
+  baseURL: authBaseURL(),
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 8,
   },
-  // Dev runs on 4455 (dev) and 4456 (prod build) — both must be trusted.
-  trustedOrigins: [
-    "http://localhost:3000",
-    "http://localhost:4455",
-    "http://localhost:4456",
-  ],
+  // Dev runs on 4455 (dev) and 4456 (prod build). Production also trusts
+  // APP_URL, Better Auth, and Vercel deployment origins.
+  trustedOrigins: trustedOrigins(),
   socialProviders:
     process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
       ? {
