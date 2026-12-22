@@ -148,7 +148,7 @@ export function LandingMotion({ children }: { children: ReactNode }) {
       });
 
       const reveals = q<HTMLElement>("[data-reveal]");
-      gsap.set(reveals, { y: 44, opacity: 0, rotateX: 12, scale: 0.96, transformPerspective: 1200 });
+      gsap.set(reveals, { y: 36, opacity: 0, scale: 0.98 });
       ScrollTrigger.batch(reveals, {
         start: "top 88%",
         once: true,
@@ -156,12 +156,12 @@ export function LandingMotion({ children }: { children: ReactNode }) {
           gsap.to(batch, {
             y: 0,
             opacity: 1,
-            rotateX: 0,
             scale: 1,
             duration: 1,
             ease: "expo.out",
             stagger: 0.08,
             overwrite: true,
+            clearProps: "transform",
           }),
       });
 

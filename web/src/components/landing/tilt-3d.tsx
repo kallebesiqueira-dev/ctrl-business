@@ -5,7 +5,7 @@ import { useRef, type PointerEvent, type ReactNode } from "react";
 export function Tilt3D({
   children,
   className = "",
-  max = 11,
+  max = 7,
 }: {
   children: ReactNode;
   className?: string;
@@ -21,8 +21,6 @@ export function Tilt3D({
     const ny = (event.clientY - rect.top) / Math.max(rect.height, 1) - 0.5;
     node.style.setProperty("--tilt-x", `${(-ny * max).toFixed(2)}deg`);
     node.style.setProperty("--tilt-y", `${(nx * max).toFixed(2)}deg`);
-    node.style.setProperty("--sheen-x", `${((nx + 0.5) * 100).toFixed(1)}%`);
-    node.style.setProperty("--sheen-y", `${((ny + 0.5) * 100).toFixed(1)}%`);
     node.classList.add("is-tilting");
   };
 
@@ -37,7 +35,6 @@ export function Tilt3D({
   return (
     <div ref={ref} className={`lp-tilt3d ${className}`.trim()} onPointerMove={move} onPointerLeave={leave}>
       <div className="lp-tilt3d-inner">{children}</div>
-      <span className="lp-tilt3d-sheen" aria-hidden="true" />
     </div>
   );
 }

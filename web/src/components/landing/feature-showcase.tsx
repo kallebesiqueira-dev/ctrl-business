@@ -61,17 +61,15 @@ export function FeatureShowcase({ tabs }: { tabs: ShowcaseTab[] }) {
             <h3>{current.title}</h3>
             <p className="lp-lead">{current.text}</p>
           </div>
-          <Tilt3D className="lp-tilt lp-frame" max={12}>
-            <div data-reveal="" data-speed="0.35">
-              <div className="lp-frame-bar">
-                <span />
-                <span />
-                <span />
-                <p>business.ctrl / {current.label}</p>
-              </div>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={current.src} alt={current.title} width={1440} height={900} />
+          <Tilt3D className="lp-tilt lp-frame" max={7}>
+            <div className="lp-frame-bar">
+              <span />
+              <span />
+              <span />
+              <p>business.ctrl / {current.label}</p>
             </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={current.src} alt={current.title} width={1440} height={900} />
           </Tilt3D>
         </div>
       ) : null}

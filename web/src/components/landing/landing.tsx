@@ -27,6 +27,18 @@ function Lines({ lines }: { lines: ReactNode[] }) {
   );
 }
 
+function SectionWave({ edge }: { edge: "top" | "bottom" }) {
+  const d =
+    edge === "top"
+      ? "M0 0H1440V28C1260 92 1080 4 900 40C720 96 540 8 360 46C180 98 90 18 0 52Z"
+      : "M0 104H1440V70C1260 8 1080 98 900 58C720 6 540 96 360 54C180 4 90 86 0 48Z";
+  return (
+    <svg className={`lp-features-wave is-${edge}`} viewBox="0 0 1440 104" preserveAspectRatio="none" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
+
 function Words({ text }: { text: string }) {
   return (
     <>
@@ -139,7 +151,7 @@ export async function Landing() {
           <div className="lp-hero-inner" id="contenuto">
             <div className="lp-hero-stage">
               <div className="lp-float lp-float-shot" data-depth="1">
-                <Tilt3D className="lp-tilt lp-frame" max={12}>
+                <Tilt3D className="lp-tilt lp-frame" max={7}>
                   <div className="lp-frame-bar">
                     <span />
                     <span />
@@ -247,6 +259,7 @@ export async function Landing() {
         </section>
 
         <section className="lp-features" id="funzionalita" aria-labelledby="lp-feat-title">
+          <SectionWave edge="top" />
           <div className="lp-wrap">
             <div className="lp-section-head is-row">
               <div>
@@ -301,6 +314,7 @@ export async function Landing() {
               ))}
             </div>
           </div>
+          <SectionWave edge="bottom" />
         </section>
 
         <section className="lp-showcase" aria-labelledby="lp-show-title">
