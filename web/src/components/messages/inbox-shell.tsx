@@ -107,7 +107,17 @@ export function InboxShell({
   const [pane, setPane] = useState<"list" | "thread" | "details">(
     pathname.startsWith("/app/messages/") ? "thread" : "list"
   );
+  const [panePath, setPanePath] = useState(pathname);
   const [search, setSearch] = useState(query);
+  const [searchQuery, setSearchQuery] = useState(query);
+  if (panePath !== pathname) {
+    setPanePath(pathname);
+    setPane(pathname.startsWith("/app/messages/") ? "thread" : "list");
+  }
+  if (searchQuery !== query) {
+    setSearchQuery(query);
+    setSearch(query);
+  }
 
   useEffect(() => {
     document.documentElement.dataset.inboxPane = pane;

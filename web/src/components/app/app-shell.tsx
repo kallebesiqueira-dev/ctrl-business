@@ -21,7 +21,11 @@ function subscribeCollapsed(onStoreChange: () => void) {
 }
 
 function getCollapsedSnapshot() {
-  return window.localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "1";
+  try {
+    return window.localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "1";
+  } catch {
+    return false;
+  }
 }
 
 function getCollapsedServerSnapshot() {
@@ -50,7 +54,11 @@ export function AppShell({
 
   const toggleCollapsed = useCallback(() => {
     const next = !getCollapsedSnapshot();
-    window.localStorage.setItem(SIDEBAR_COLLAPSED_KEY, next ? "1" : "0");
+    try {
+      window.localStorage.setItem(SIDEBAR_COLLAPSED_KEY, next ? "1" : "0");
+    } catch {
+      /* private mode / blocked storage */
+    }
     window.dispatchEvent(new Event(SIDEBAR_EVENT));
   }, []);
 

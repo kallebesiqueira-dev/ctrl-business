@@ -19,7 +19,7 @@ import {
   Crown,
   ArrowRight,
 } from "lucide-react";
-import { Logo } from "@/components/brand/logo";
+import { Logo, LogoMark } from "@/components/brand/logo";
 import { cn } from "@/lib/utils";
 
 /* Sidebar order is fixed by spec §4 — do not reorder or add entries. */
@@ -58,8 +58,8 @@ export function Sidebar({
       )}
     >
       <div className={cn("flex items-center gap-2 px-1 py-1", collapsed && "flex-col")}>
-        <Link href="/app" className="min-w-0" onClick={onNavigate}>
-          {collapsed ? <LogoMarkOnly /> : <Logo />}
+        <Link href="/app" className="min-w-0" onClick={onNavigate} aria-label="CTRL Business">
+          {collapsed ? <LogoMark /> : <Logo />}
         </Link>
         <button
           type="button"
@@ -86,6 +86,7 @@ export function Sidebar({
               title={collapsed ? t(key) : undefined}
               className={cn(
                 "ui-lift flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium",
+                "relative",
                 collapsed && "justify-center px-0",
                 active
                   ? "border border-[#6d28d9] bg-gradient-to-r from-[#7C3AED] to-[#9333EA] text-white"
@@ -130,16 +131,5 @@ export function Sidebar({
         </div>
       )}
     </aside>
-  );
-}
-
-function LogoMarkOnly() {
-  return (
-    <span className="flex size-9 items-center justify-center rounded-xl bg-ink text-white" aria-hidden>
-      <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M17 6.5a4.3 4.3 0 0 0-3.8-2H11a3.5 3.5 0 0 0 0 7h2a3.5 3.5 0 0 1 0 7h-2.3A4.3 4.3 0 0 1 7 16.5" />
-        <path d="M12 2.5v19" />
-      </svg>
-    </span>
   );
 }

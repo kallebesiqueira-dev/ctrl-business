@@ -13,6 +13,13 @@ export const metadata: Metadata = {
   title: "CTRL Business — Find. Qualify. Connect. Grow.",
   description:
     "CTRL Business trasforma la ricerca di potenziali clienti in un processo intelligente, semplice e automatizzato. A CTRL Agency product.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/images/ctrl-business-icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

@@ -48,8 +48,16 @@ export function SupportButton() {
   const [loadingTicket, setLoadingTicket] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const idRef = useRef(0);
+  const aliveRef = useRef(true);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [chips, setChips] = useState<string[]>([]);
+
+  useEffect(() => {
+    aliveRef.current = true;
+    return () => {
+      aliveRef.current = false;
+    };
+  }, []);
 
   function nextId(prefix: string) {
     idRef.current += 1;
@@ -171,6 +179,7 @@ export function SupportButton() {
       text: null,
     }));
     await new Promise((resolve) => setTimeout(resolve, 700));
+    if (!aliveRef.current) return;
 
     const follow = followUps(result.intent);
     const reply = result.text || t(`chat.replies.${result.intent}`);
@@ -398,12 +407,12 @@ export function SupportButton() {
           if (!open && messages.length === 0) resetChat();
           setOpen((value) => !value);
         }}
-        className="ui-lift snake-ring relative ml-auto flex size-11 items-center justify-center overflow-hidden rounded-full border border-[rgb(15_23_42_/_0.08)] bg-[#1a1033] p-[2px] lg:size-12"
+        className="ui-lift snake-ring relative ml-auto flex size-11 items-center justify-center overflow-hidden rounded-full p-[2px] lg:size-12"
         aria-label={t("chat.agentName")}
         aria-expanded={open}
       >
         <span className="snake-ring-trail" aria-hidden />
-        <span className="relative flex size-10 items-center justify-center rounded-full bg-[#1a1033] text-white lg:size-[44px]">
+        <span className="relative z-[1] flex size-10 items-center justify-center rounded-full bg-[#1a1033] text-white lg:size-[44px]">
           {open ? <X className="size-5 lg:size-6" strokeWidth={2.4} /> : <HelpCircle className="size-5 lg:size-6" strokeWidth={2.4} />}
         </span>
       </button>

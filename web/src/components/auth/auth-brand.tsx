@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 export function AuthBrand({
@@ -8,42 +9,13 @@ export function AuthBrand({
   inverted?: boolean;
 }) {
   return (
-    <span className={cn("flex items-center gap-3", className)}>
-      <span
-        className="flex size-12 shrink-0 items-center justify-center rounded-[15px] bg-ink text-white border border-[rgb(15_23_42_/_0.12)]"
-        aria-hidden
-      >
-        <svg
-          viewBox="0 0 24 24"
-          className="size-[26px]"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M17 6.5a4.3 4.3 0 0 0-3.8-2H11a3.5 3.5 0 0 0 0 7h2a3.5 3.5 0 0 1 0 7h-2.3A4.3 4.3 0 0 1 7 16.5" />
-          <path d="M12 2.5v19" />
-        </svg>
-      </span>
-      <span className="flex flex-col leading-none">
-        <span
-          className={cn(
-            "text-[18px] font-bold tracking-tight",
-            inverted ? "text-white" : "text-ink"
-          )}
-        >
-          CTRL<sup className="text-[10px] font-semibold">®</sup>
-        </span>
-        <span
-          className={cn(
-            "mt-1 text-[13px] font-medium",
-            inverted ? "text-white/80" : "text-ink-soft"
-          )}
-        >
-          Business
-        </span>
-      </span>
-    </span>
+    <Image
+      src={inverted ? "/images/ctrl-business-logo-dark.png" : "/images/ctrl-business-logo-light.png"}
+      alt="CTRL Business"
+      width={240}
+      height={91}
+      className={cn("h-12 w-auto", className)}
+      priority
+    />
   );
 }

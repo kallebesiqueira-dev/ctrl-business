@@ -8,6 +8,7 @@ import { deleteAccount } from "@/server/privacy";
 
 export function DeleteAccountSection() {
   const t = useTranslations("settings.privacy");
+  const confirmWord = t("deleteConfirmWord");
   const [confirming, setConfirming] = useState(false);
   const [confirmText, setConfirmText] = useState("");
   const [loading, setLoading] = useState(false);
@@ -42,7 +43,7 @@ export function DeleteAccountSection() {
       <input
         value={confirmText}
         onChange={(e) => setConfirmText(e.target.value)}
-        placeholder="ELIMINA"
+        placeholder={confirmWord}
         className="h-10 w-full max-w-xs rounded-xl border border-red-200 bg-white px-3 text-sm focus:border-red-400 focus:outline-none"
         aria-label={t("deleteConfirmLabel")}
       />
@@ -54,7 +55,7 @@ export function DeleteAccountSection() {
       <div className="flex gap-2">
         <button
           type="button"
-          disabled={confirmText !== "ELIMINA" || loading}
+          disabled={confirmText !== confirmWord || loading}
           onClick={onDelete}
           className="rounded-full bg-red-600 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-40"
         >

@@ -25,13 +25,21 @@ function subscribePref(onStoreChange: () => void) {
 }
 
 function readPref(key: string) {
-  const stored = window.localStorage.getItem(key);
-  if (stored === null) return true;
-  return stored === "1";
+  try {
+    const stored = window.localStorage.getItem(key);
+    if (stored === null) return true;
+    return stored === "1";
+  } catch {
+    return true;
+  }
 }
 
 function writePref(key: string, value: boolean) {
-  window.localStorage.setItem(key, value ? "1" : "0");
+  try {
+    window.localStorage.setItem(key, value ? "1" : "0");
+  } catch {
+    /* private mode / blocked storage */
+  }
   window.dispatchEvent(new Event(PREF_EVENT));
 }
 

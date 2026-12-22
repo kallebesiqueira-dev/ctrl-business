@@ -241,11 +241,30 @@ a:hover .ui-nudge {
 }
 
 .snake-ring {
-  border: 1px solid rgb(15 23 42 / 0.08);
+  isolation: isolate;
+  background: #fff;
 }
 
 .snake-ring-trail {
-  display: none;
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  width: 180%;
+  height: 180%;
+  background: conic-gradient(from 0deg, transparent 0 62%, #c4b5fd 74%, #7c3aed 86%, #6d28d9 94%, transparent 100%);
+  animation: snake-spin 2.4s linear infinite;
+  will-change: transform;
+}
+
+@keyframes snake-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
 }
 
 .prospecting-hero-visual {
@@ -330,6 +349,7 @@ a:hover .ui-nudge {
   .journey-wire-packet,
   .snake-ring-trail {
     animation: none;
+    will-change: auto;
   }
 
   .journey-wire-pulse {
