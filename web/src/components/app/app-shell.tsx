@@ -7,11 +7,13 @@ import { SupportButton } from "@/components/support/support-button";
 
 export function AppShell({
   userName,
+  userEmail,
   userImage,
   unreadMessages,
   children,
 }: {
   userName: string;
+  userEmail: string;
   userImage?: string;
   unreadMessages: number;
   children: React.ReactNode;
@@ -55,6 +57,7 @@ export function AppShell({
       <div className="flex min-w-0 flex-1 flex-col gap-3 lg:gap-4">
         <AppHeader
           userName={userName}
+          userEmail={userEmail}
           userImage={userImage}
           unreadMessages={unreadMessages}
           onOpenMobileNav={() => setMobileOpen(true)}

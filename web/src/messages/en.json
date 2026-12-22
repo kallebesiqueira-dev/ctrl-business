@@ -231,6 +231,7 @@
     "cards": {
       "company": "My company",
       "companyFallback": "CTRL Business workspace",
+      "companyLocationFallback": "Add the location in settings",
       "customize": "Customize strategy",
       "activeCampaign": "Active campaign",
       "noCampaign": "No campaign yet",
@@ -466,6 +467,13 @@
   "support": {
     "title": "CTRL Business Support",
     "subtitle": "How can we help?",
+    "hubTitle": "CTRL AI Hub",
+    "hubSubtitle": "Shortcuts, tips and support in one place.",
+    "hubTrigger": "AI Hub",
+    "hubSearch": "Search the app",
+    "hubAi": "Open AI Prospecting",
+    "hubTips": "Tips for this page",
+    "hubPage": "Current page: {path}",
     "helpCenter": "Help center",
     "contactSupport": "Contact support",
     "ticketSubject": "Subject",

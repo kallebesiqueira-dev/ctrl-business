@@ -4,18 +4,19 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Bell, ChevronDown, LogOut, Menu, Search, Settings } from "lucide-react";
+import { Bell, LogOut, Menu, Search, Settings } from "lucide-react";
 import { AppLanguageSwitcher } from "@/components/app/app-language-switcher";
 import { authClient } from "@/lib/auth-client";
-import { cn } from "@/lib/utils";
 
 export function AppHeader({
   userName,
+  userEmail,
   userImage,
   unreadMessages,
   onOpenMobileNav,
 }: {
   userName: string;
+  userEmail: string;
   userImage?: string;
   unreadMessages: number;
   onOpenMobileNav: () => void;
@@ -72,19 +73,21 @@ export function AppHeader({
         <Menu className="size-5" />
       </button>
 
-      <form onSubmit={onSearch} className="relative min-w-0 flex-1">
-        <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-faint" />
-        <input
-          ref={searchRef}
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder={t("searchPlaceholder")}
-          className="h-11 w-full max-w-xl rounded-full border border-transparent bg-[#f6f3fc] pl-10 pr-16 text-sm text-ink placeholder:text-ink-faint focus:border-brand-300 focus:bg-white focus:outline-none"
-        />
-        <kbd className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-md border border-[#e4dcf4] bg-white px-1.5 py-0.5 text-[10px] font-semibold text-ink-faint sm:inline">
-          ⌘ K
-        </kbd>
+      <form onSubmit={onSearch} className="min-w-0 flex-1">
+        <div className="relative w-full max-w-xl">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-faint" />
+          <input
+            ref={searchRef}
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={t("searchPlaceholder")}
+            className="h-11 w-full rounded-full border border-transparent bg-[#f6f3fc] pl-10 pr-[4.25rem] text-sm text-ink placeholder:text-ink-faint focus:border-brand-300 focus:bg-white focus:outline-none"
+          />
+          <kbd className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded-md border border-[#e4dcf4] bg-white px-1.5 py-0.5 text-[10px] font-semibold text-ink-faint sm:inline">
+            ⌘ K
+          </kbd>
+        </div>
       </form>
 
       <AppLanguageSwitcher className="hidden sm:block" />
@@ -123,9 +126,10 @@ export function AppHeader({
         <button
           type="button"
           onClick={() => setMenuOpen((value) => !value)}
-          className="flex items-center gap-2 rounded-full py-1 pl-1 pr-2 transition hover:bg-[#f6f3fc]"
+          className="flex size-10 items-center justify-center rounded-full transition hover:ring-2 hover:ring-brand-200"
           aria-expanded={menuOpen}
           aria-haspopup="menu"
+          aria-label={userName}
         >
           {userImage ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -135,16 +139,16 @@ export function AppHeader({
               {userName.charAt(0).toUpperCase()}
             </span>
           )}
-          <span className="hidden max-w-32 truncate text-sm font-semibold text-ink md:block">
-            {userName}
-          </span>
-          <ChevronDown className={cn("hidden size-3.5 text-ink-faint md:block", menuOpen && "rotate-180")} />
         </button>
         {menuOpen && (
           <div
             role="menu"
-            className="absolute right-0 z-40 mt-2 w-48 overflow-hidden rounded-2xl border border-[#efeaf8] bg-white py-1.5 shadow-[0_18px_40px_-18px_rgb(76_29_149_/_0.45)]"
+            className="absolute right-0 z-40 mt-2 w-56 overflow-hidden rounded-2xl border border-[#efeaf8] bg-white py-1.5 shadow-[0_18px_40px_-18px_rgb(76_29_149_/_0.45)]"
           >
+            <div className="border-b border-[#f1edfa] px-3 py-2">
+              <p className="truncate text-sm font-semibold text-ink">{userName}</p>
+              <p className="truncate text-xs text-ink-soft">{userEmail}</p>
+            </div>
             <Link
               href="/app/settings"
               role="menuitem"

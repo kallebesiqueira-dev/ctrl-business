@@ -231,6 +231,7 @@
     "cards": {
       "company": "La mia azienda",
       "companyFallback": "Workspace CTRL Business",
+      "companyLocationFallback": "Aggiungi la sede nelle impostazioni",
       "customize": "Personalizza la strategia",
       "activeCampaign": "Campagna attiva",
       "noCampaign": "Nessuna campagna",
@@ -466,6 +467,13 @@
   "support": {
     "title": "Supporto CTRL Business",
     "subtitle": "Come possiamo aiutarti?",
+    "hubTitle": "CTRL AI Hub",
+    "hubSubtitle": "Scorciatoie, suggerimenti e supporto in un unico posto.",
+    "hubTrigger": "AI Hub",
+    "hubSearch": "Cerca nell'app",
+    "hubAi": "Apri Prospezione IA",
+    "hubTips": "Consigli per questa pagina",
+    "hubPage": "Pagina attuale: {path}",
     "helpCenter": "Centro assistenza",
     "contactSupport": "Contatta il supporto",
     "ticketSubject": "Oggetto",

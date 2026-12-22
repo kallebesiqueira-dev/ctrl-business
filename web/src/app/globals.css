@@ -111,3 +111,73 @@ body {
 .auth-cta {
   background-image: linear-gradient(90deg, #7c3aed 0%, #6d28d9 48%, #5b21b6 100%);
 }
+
+.journey-wire-base {
+  opacity: 0.85;
+}
+
+.journey-wire-flow {
+  animation: journey-dash 1.4s linear infinite;
+}
+
+.journey-wire-port {
+  fill: #fff;
+  stroke: #7c3aed;
+  stroke-width: 1.6;
+}
+
+.journey-wire-pulse {
+  fill: #c4b5fd;
+}
+
+@keyframes journey-dash {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.ctrl-hub-aura {
+  background: conic-gradient(from 180deg, #7c3aed, #c084fc, #34d399, #7c3aed);
+  animation: ctrl-hub-spin 6s linear infinite;
+}
+
+@keyframes ctrl-hub-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sidebar-nav {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(124 58 237 / 0.55) rgb(124 58 237 / 0.08);
+  scrollbar-gutter: stable;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: rgb(124 58 237 / 0.55);
+  border-radius: 999px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background: rgb(124 58 237 / 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-wire-flow,
+  .journey-wire-pulse,
+  .ctrl-hub-aura {
+    animation: none;
+  }
+
+  .journey-wire-pulse {
+    display: none;
+  }
+}

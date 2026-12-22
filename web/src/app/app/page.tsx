@@ -3,37 +3,33 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import {
-  ArrowRight,
   Building2,
-  CalendarCheck,
-  Filter,
-  Handshake,
-  Mail,
-  MessageCircle,
   Search,
   Send,
   Settings,
   Sparkles,
-  Target,
   UserRoundSearch,
   Users,
-  Zap,
 } from "lucide-react";
 import { getAuth } from "@/lib/auth";
+import { JourneyWire } from "@/components/app/journey-wire";
 import { getHomeDashboard } from "@/server/stats";
+
+function companyInitials(name: string) {
+  const parts = name
+    .split(/\s+/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+  if (parts.length === 0) return "CB";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+}
 
 export default async function HomePage() {
   const session = (await getAuth().api.getSession({ headers: await headers() }))!;
   const t = await getTranslations("app");
   const firstName = session.user.name.split(" ")[0];
   const data = await getHomeDashboard();
-
-  const quickActions = [
-    { href: "/app/prospecting", icon: Search, label: t("quick.findClients") },
-    { href: "/app/messages", icon: MessageCircle, label: t("quick.replyMessages") },
-    { href: "/app/email-marketing", icon: Mail, label: t("quick.createCampaign") },
-    { href: "/app/automations", icon: Zap, label: t("quick.automate") },
-  ];
 
   const assistantActions = [
     { href: "/app/prospecting", icon: Search, label: t("assistant.searchSector") },
@@ -43,14 +39,15 @@ export default async function HomePage() {
   ];
 
   const journey = [
-    { href: "/app/prospecting", icon: Target, label: t("journey.prospect"), tone: "purple" },
-    { href: "/app/messages", icon: Users, label: t("journey.engage"), tone: "purple" },
-    { href: "/app/leads", icon: Filter, label: t("journey.qualify"), tone: "purple" },
-    { href: "/app/calendar", icon: CalendarCheck, label: t("journey.meet"), tone: "purple" },
-    { href: "/app/results", icon: Handshake, label: t("journey.close"), tone: "green" },
-  ] as const;
+    { key: "prospect" as const, href: "/app/prospecting", label: t("journey.prospect"), tone: "purple" as const },
+    { key: "engage" as const, href: "/app/messages", label: t("journey.engage"), tone: "purple" as const },
+    { key: "qualify" as const, href: "/app/leads", label: t("journey.qualify"), tone: "purple" as const },
+    { key: "meet" as const, href: "/app/calendar", label: t("journey.meet"), tone: "purple" as const },
+    { key: "close" as const, href: "/app/results", label: t("journey.close"), tone: "green" as const },
+  ];
 
   const extraQualified = Math.max(0, data.leadsQualified - Math.min(3, data.qualifiedLeads.length));
+  const companyLocation = data.organizationCountry || t("cards.companyLocationFallback");
 
   return (
     <div className="space-y-4">
@@ -64,15 +61,15 @@ export default async function HomePage() {
             className="object-cover object-[78%_center]"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#f8f5ff] via-[#f8f5ff]/88 via-40% to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#f8f5ff] via-[#f8f5ff]/82 via-40% to-transparent" />
         </div>
 
-        <div className="relative grid gap-4 p-5 lg:grid-cols-[minmax(0,1fr)_320px] lg:p-6">
-          <div className="min-w-0">
+        <div className="relative grid items-center gap-6 p-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:p-8">
+          <div className="min-w-0 py-2 lg:py-6">
             <p className="text-sm font-semibold text-brand-700">
               👋 {t("welcome", { name: firstName })}
             </p>
-            <h1 className="mt-2 max-w-xl text-[1.85rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-ink xl:text-[2.15rem]">
+            <h1 className="mt-3 max-w-xl text-[2rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-ink xl:text-[2.35rem]">
               CTRL Business
               <br />
               {t("heroLead")}{" "}
@@ -80,27 +77,9 @@ export default async function HomePage() {
                 {t("heroHighlight")}
               </span>
             </h1>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-soft">
+            <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-ink-soft">
               {t("heroSubtitle")}
             </p>
-
-            <div className="mt-5 grid grid-cols-2 gap-2.5 xl:grid-cols-4">
-              {quickActions.map(({ href, icon: Icon, label }) => (
-                <Link
-                  key={href}
-                  href={href}
-                  className="group flex min-h-[108px] flex-col rounded-2xl border border-white/80 bg-white/92 p-3.5 shadow-[0_10px_22px_-16px_rgb(76_29_149_/_0.4)] backdrop-blur transition hover:-translate-y-0.5 hover:border-brand-200"
-                >
-                  <span className="flex size-9 items-center justify-center rounded-full bg-brand-50 text-brand-600">
-                    <Icon className="size-4" />
-                  </span>
-                  <span className="mt-auto flex items-end justify-between gap-2 pt-3 text-[12.5px] font-semibold leading-tight text-ink">
-                    {label}
-                    <ArrowRight className="size-3.5 shrink-0 text-ink-faint transition group-hover:translate-x-0.5 group-hover:text-brand-600" />
-                  </span>
-                </Link>
-              ))}
-            </div>
           </div>
 
           <aside className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#8B5CF6] via-[#7C3AED] to-[#5B21B6] p-4 text-white shadow-[0_18px_36px_-18px_rgb(91_33_182_/_0.85)]">
@@ -138,47 +117,18 @@ export default async function HomePage() {
       <section className="rounded-[24px] bg-white p-5 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)]">
         <h2 className="text-base font-bold text-ink">{t("journey.title")}</h2>
         <p className="mt-1 text-sm text-ink-soft">{t("journey.subtitle")}</p>
-        <ol className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-5">
-          {journey.map(({ href, icon: Icon, label, tone }, index) => (
-            <li key={href} className="relative flex flex-col items-center text-center">
-              {index < journey.length - 1 && (
-                <span
-                  className={`absolute left-[58%] top-5 hidden h-[2px] w-[84%] md:block ${
-                    index === journey.length - 2 ? "bg-emerald-300" : "bg-brand-200"
-                  }`}
-                  aria-hidden
-                />
-              )}
-              <Link href={href} className="relative z-10 flex flex-col items-center gap-2">
-                <span
-                  className={`flex size-11 items-center justify-center rounded-full ${
-                    tone === "green"
-                      ? "bg-emerald-50 text-emerald-600"
-                      : "bg-brand-50 text-brand-600"
-                  }`}
-                >
-                  <Icon className="size-5" />
-                </span>
-                <span className="max-w-[9rem] text-xs font-semibold leading-tight text-ink">
-                  {label}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ol>
+        <JourneyWire steps={journey} />
       </section>
 
       <section className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
         <article className="relative min-h-[168px] overflow-hidden rounded-[22px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)]">
-          <div className="relative z-10 max-w-[62%]">
+          <div className="relative z-10 max-w-[68%]">
             <div className="flex items-center gap-2 text-xs font-semibold text-ink-soft">
               <Building2 className="size-4 text-brand-600" />
               {t("cards.company")}
             </div>
             <h3 className="mt-3 text-lg font-bold text-ink">{data.organizationName}</h3>
-            <p className="mt-1 text-sm text-ink-soft">
-              {data.organizationCountry || t("cards.companyFallback")}
-            </p>
+            <p className="mt-1 text-sm text-ink-soft">{companyLocation}</p>
             <Link
               href="/app/settings"
               className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-700"
@@ -187,9 +137,10 @@ export default async function HomePage() {
               {t("cards.customize")}
             </Link>
           </div>
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-[42%]">
-            <Image src="/home/company-building.webp" alt="" fill className="object-cover object-center" sizes="180px" />
-            <div className="absolute inset-0 bg-gradient-to-r from-white via-white/30 to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 flex w-[38%] items-center justify-center bg-gradient-to-br from-[#f6f1ff] to-[#ebe4ff]">
+            <span className="flex size-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7C3AED] to-[#5B21B6] text-lg font-extrabold text-white shadow-[0_12px_24px_-14px_rgb(91_33_182_/_0.9)]">
+              {companyInitials(data.organizationName)}
+            </span>
           </div>
         </article>
 

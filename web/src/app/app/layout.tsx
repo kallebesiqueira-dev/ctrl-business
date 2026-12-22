@@ -22,6 +22,7 @@ export default async function AppLayout({
   return (
     <AppShell
       userName={session.user.name}
+      userEmail={session.user.email}
       userImage={session.user.image ?? undefined}
       unreadMessages={unreadMessages}
     >

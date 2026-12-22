@@ -77,6 +77,7 @@ export async function getHomeDashboard() {
       .select({
         name: schema.organizations.name,
         country: schema.organizations.country,
+        slug: schema.organizations.slug,
       })
       .from(schema.organizations)
       .where(eq(schema.organizations.id, orgId))
@@ -189,7 +190,8 @@ export async function getHomeDashboard() {
   return {
     ...stats,
     organizationName: organization?.name ?? ctx.userName,
-    organizationCountry: organization?.country,
+    organizationCountry: organization?.country ?? null,
+    organizationSlug: organization?.slug ?? null,
     qualifiedLeads,
     qualifiedThisWeek: qualifiedThisWeek.v,
     qualifiedDelta,
