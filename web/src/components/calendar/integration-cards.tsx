@@ -98,7 +98,7 @@ export function IntegrationCards({
 
   return (
     <section className="grid gap-3 md:grid-cols-3">
-      <article className="flex min-h-[84px] items-center gap-3 rounded-[22px] bg-white px-4 py-3 shadow-[0_10px_24px_-20px_rgb(76_29_149_/_0.4)]">
+      <article className="flex min-h-[84px] items-center gap-3 rounded-[22px] bg-white px-4 py-3 elev-card">
         <GoogleGBadge className="size-9 shrink-0" />
         <div className="min-w-0 flex-1">
           <p className="text-sm font-bold text-ink">{t("syncTitle")}</p>
@@ -143,7 +143,7 @@ export function IntegrationCards({
         )}
       </article>
 
-      <article className="flex min-h-[84px] items-center gap-3 rounded-[22px] bg-white px-4 py-3 shadow-[0_10px_24px_-20px_rgb(76_29_149_/_0.4)]">
+      <article className="flex min-h-[84px] items-center gap-3 rounded-[22px] bg-white px-4 py-3 elev-card">
         <span className="flex size-9 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
           <Bell className="size-4" />
         </span>
@@ -158,7 +158,7 @@ export function IntegrationCards({
         />
       </article>
 
-      <article className="flex min-h-[84px] items-center gap-3 rounded-[22px] bg-white px-4 py-3 shadow-[0_10px_24px_-20px_rgb(76_29_149_/_0.4)]">
+      <article className="flex min-h-[84px] items-center gap-3 rounded-[22px] bg-white px-4 py-3 elev-card">
         <GoogleMeetBadge className="size-9 shrink-0" />
         <div className="min-w-0 flex-1">
           <p className="text-sm font-bold text-ink">{t("meetTitle")}</p>

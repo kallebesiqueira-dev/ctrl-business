@@ -95,7 +95,7 @@ export default async function ProspectingPage() {
 
   return (
     <div className="space-y-4 pb-24">
-      <section className="relative overflow-hidden rounded-3xl shadow-[0_18px_40px_-24px_rgb(76_29_149_/_0.7)]">
+      <section className="relative overflow-hidden rounded-3xl elev-card">
         <Image
           src="/images/prospezione-hero-bg.webp"
           alt=""
@@ -153,7 +153,7 @@ export default async function ProspectingPage() {
         {kpis.map(({ key, icon: Icon, value, delta }) => (
           <article
             key={key}
-            className="flex items-center gap-3 rounded-[22px] border border-brand-100/70 bg-white px-3 py-3 shadow-[0_10px_24px_-20px_rgb(76_29_149_/_0.4)] sm:px-4"
+            className="flex items-center gap-3 ui-lift rounded-[22px] border border-brand-100/70 bg-white px-3 py-3 elev-card sm:px-4"
           >
             <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
               <Icon className="size-5" />
@@ -176,7 +176,7 @@ export default async function ProspectingPage() {
       </section>
 
       <div className="grid items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <section className="flex h-full flex-col rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
+        <section className="flex h-full flex-col rounded-[24px] bg-white p-4 elev-card sm:p-5">
           <div className="mb-3 flex items-center justify-between gap-3">
             <h2 className="inline-flex items-center gap-2 text-base font-bold text-ink">
               <Building2 className="size-4 text-brand-600" />
@@ -265,7 +265,7 @@ export default async function ProspectingPage() {
           )}
         </section>
 
-        <aside className="flex h-full flex-col rounded-[24px] bg-white p-5 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] lg:pr-14">
+        <aside className="flex h-full flex-col rounded-[24px] bg-white p-5 elev-card lg:pr-14">
           <h2 className="mb-3 inline-flex items-center gap-2 text-base font-bold text-ink">
             <span className="flex size-8 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
               <Search className="size-4" />
@@ -277,14 +277,14 @@ export default async function ProspectingPage() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <section className="rounded-[24px] bg-white p-5 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)]">
+        <section className="rounded-[24px] bg-white p-5 elev-card">
           <h2 className="mb-4 text-sm font-bold uppercase tracking-wide text-ink-soft">
             {t("jobs")}
           </h2>
           <JobList jobs={jobViews} />
         </section>
 
-        <section className="rounded-[24px] bg-white p-5 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)]">
+        <section className="rounded-[24px] bg-white p-5 elev-card">
           <h2 className="mb-4 text-sm font-bold uppercase tracking-wide text-ink-soft">
             {t("map")}
           </h2>

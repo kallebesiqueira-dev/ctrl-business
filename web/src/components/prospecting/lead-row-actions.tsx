@@ -35,7 +35,7 @@ export function LeadRowActions({ leadId }: { leadId: string }) {
         <MoreHorizontal className="size-4" />
       </button>
       {open && (
-        <div className="absolute right-0 top-9 z-10 min-w-36 rounded-xl border border-brand-100 bg-white p-1 shadow-[0_12px_28px_-18px_rgb(76_29_149_/_0.45)]">
+        <div className="absolute right-0 top-9 z-10 min-w-36 rounded-xl border border-brand-100 bg-white p-1 elev-modal">
           <Link
             href={`/app/leads/${leadId}`}
             className="block rounded-lg px-3 py-2 text-xs font-semibold text-ink hover:bg-brand-50"

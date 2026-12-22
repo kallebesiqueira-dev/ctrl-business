@@ -138,9 +138,9 @@ export function ProspectingSearchForm() {
       <button
         type="submit"
         disabled={loading}
-        className="mt-auto inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7C3AED] to-[#9333EA] px-3 text-[13px] font-semibold text-white shadow-[0_12px_24px_-12px_rgb(124_58_237_/_0.85)] transition hover:brightness-110 disabled:opacity-60 sm:text-sm"
+        className="ui-lift ui-sheen mt-auto inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[#6d28d9] bg-gradient-to-r from-[#7C3AED] to-[#9333EA] px-3 text-[13px] font-semibold text-white disabled:opacity-60 sm:text-sm"
       >
-        <Search className="size-4" />
+        <Search className="ui-nudge size-4" />
         {loading ? t("starting") : t("start")}
       </button>
 

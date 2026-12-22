@@ -32,7 +32,7 @@ export async function PricingSection() {
                 <Card
                   className={cn(
                     "relative flex h-full flex-col p-7",
-                    highlighted && "gradient-brand text-white shadow-soft"
+                    highlighted && "gradient-brand text-white elev-card"
                   )}
                 >
                   {highlighted && (
@@ -69,7 +69,7 @@ export async function PricingSection() {
                     className={cn(
                       "mt-7 w-full",
                       highlighted
-                        ? "inline-flex h-10 items-center justify-center rounded-full bg-white px-5 text-sm font-semibold text-brand-700 transition-transform hover:scale-[1.02]"
+                        ? "ui-lift ui-sheen inline-flex h-10 items-center justify-center rounded-full border border-white bg-white px-5 text-sm font-semibold text-brand-700"
                         : buttonVariants({ variant: plan === "premium" ? "dark" : "outline" })
                     )}
                   >

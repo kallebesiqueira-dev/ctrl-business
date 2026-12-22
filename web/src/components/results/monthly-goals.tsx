@@ -64,7 +64,7 @@ export function MonthlyGoals({
   });
 
   return (
-    <section className="flex h-full min-w-0 flex-col rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
+    <section className="flex h-full min-w-0 flex-col rounded-[24px] bg-white p-4 elev-card sm:p-5">
       <div className="mb-4 flex items-center justify-between gap-3">
         <h2 className="inline-flex items-center gap-2 text-base font-bold text-ink">
           <Trophy className="size-4 text-brand-600" />

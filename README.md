@@ -24,7 +24,7 @@ ctrl_business/
 
 ## Stack
 
-Next.js 16 · TypeScript · Tailwind CSS 4 · Drizzle ORM · Neon PostgreSQL · Better Auth · next-intl · Framer Motion
+Next.js 16 · TypeScript · Tailwind CSS 4 · Drizzle ORM · Neon PostgreSQL · Better Auth · next-intl · Framer Motion · GSAP · React Bits LineWaves
 
 ## Setup
 
@@ -76,6 +76,12 @@ Il redesign copre le 10 schermate principali, con shell condiviso, dati reali e 
 10. **Risultati** — KPI, andamento, origine lead, performance campagne e obiettivi mensili.
 
 Shell condiviso: sidebar bianca con collasso persistente (`[|<]`), topbar con `⌘ K`, selettore IT/EN, avatar con anello viola e widget **Assistente CTRL IA** in basso a destra.
+
+### Movimento e sfondo
+
+- **Transizioni GSAP** — ogni visita a una sezione di `/app` (anche tornando indietro o riaprendo una tab già vista) fa entrare hero, KPI e card con una coreografia direzionale; al cambio sezione le stesse superfici escono in reverse-stagger prima di `router.push`. I link interni `/app/*` sono intercettati dallo shell; `prefers-reduced-motion: reduce` salta ritardo e tween. A riposo `clearProps: "transform"` lascia intatti `position: fixed`, modali, drag-and-drop della pipeline, tooltip e dropdown.
+- **Sfondo React Bits `LineWaves`** — canvas WebGL2 dietro login/registrazione (`variant="auth"`) e dietro lo shell `/app` (`variant="panel"`), nello stesso impianto di Agenda Easy: idle callback, supporto WebGL2, pausa in background, `prefers-reduced-motion`, tinta viola CTRL `#7c3aed`, glow basso (`0.18`) per linee editoriali.
+- **Niente neon** — niente aloni viola, orbs sfocati o `box-shadow` luminosi. Card, sidebar, hero e modali usano bordo hairline `1px` e ombra neutra. CTA, pillole auth, sidebar e card interattive rispondono con lift `translateY(-2px)`, press `scale(0.985)`, nudge dell'icona e sheen diagonale sul primario.
 
 ## Test
 

@@ -49,7 +49,7 @@ export default async function SegmentsPage() {
 
   return (
     <div className="space-y-3 overflow-x-hidden pb-16">
-      <section className="relative overflow-hidden rounded-3xl shadow-[0_18px_40px_-24px_rgb(76_29_149_/_0.7)] lg:min-h-[176px]">
+      <section className="relative overflow-hidden rounded-3xl elev-card lg:min-h-[176px]">
         <Image
           src="/images/prospezione-hero-bg.webp"
           alt=""
@@ -103,7 +103,7 @@ export default async function SegmentsPage() {
         {kpis.map(({ key, icon: Icon, value }) => (
           <article
             key={key}
-            className="flex items-center gap-3 rounded-[22px] border border-brand-100/70 bg-white px-3 py-2.5 shadow-[0_10px_24px_-20px_rgb(76_29_149_/_0.4)]"
+            className="flex items-center gap-3 ui-lift rounded-[22px] border border-brand-100/70 bg-white px-3 py-2.5 elev-card"
           >
             <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
               <Icon className="size-4" />

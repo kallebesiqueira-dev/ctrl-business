@@ -129,7 +129,7 @@ export default async function LeadsPage({
 
   return (
     <div className="space-y-4 pb-24">
-      <section className="relative overflow-hidden rounded-3xl shadow-[0_18px_40px_-24px_rgb(76_29_149_/_0.7)]">
+      <section className="relative overflow-hidden rounded-3xl elev-card">
         <Image
           src="/images/prospezione-hero-bg.webp"
           alt=""
@@ -183,7 +183,7 @@ export default async function LeadsPage({
         {kpis.map(({ key, icon: Icon, value, delta, showDelta }) => (
           <article
             key={key}
-            className="flex items-center gap-3 rounded-[22px] border border-brand-100/70 bg-white px-3 py-3 shadow-[0_10px_24px_-20px_rgb(76_29_149_/_0.4)]"
+            className="flex items-center gap-3 ui-lift rounded-[22px] border border-brand-100/70 bg-white px-3 py-3 elev-card"
           >
             <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
               <Icon className="size-4" />
@@ -219,7 +219,7 @@ export default async function LeadsPage({
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href={`/app/leads${buildQuery({ view: tableView ? undefined : "table", page: undefined })}`}
-            className="rounded-full bg-white px-4 py-2 text-xs font-semibold text-brand-700 shadow-card"
+            className="rounded-full bg-white px-4 py-2 text-xs font-semibold text-brand-700 elev-card"
           >
             {tableView ? t("viewPipeline") : t("viewTable")}
           </Link>
@@ -254,7 +254,7 @@ export default async function LeadsPage({
       )}
 
       {tableView ? (
-        <section className="overflow-x-auto rounded-[24px] bg-white shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)]">
+        <section className="overflow-x-auto rounded-[24px] bg-white elev-card">
           {table.rows.length === 0 ? (
             <p className="p-8 text-sm text-ink-faint">{t("empty")}</p>
           ) : (
@@ -295,7 +295,7 @@ export default async function LeadsPage({
           )}
         </section>
       ) : (
-        <section id="pipeline" className="rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
+        <section id="pipeline" className="rounded-[24px] bg-white p-4 elev-card sm:p-5">
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="inline-flex items-center gap-2 text-base font-bold text-ink">
               <CheckSquare className="size-4 text-brand-600" />
@@ -324,7 +324,7 @@ export default async function LeadsPage({
       )}
 
       <div className="grid items-stretch gap-4 lg:grid-cols-2">
-        <section className="flex h-full flex-col rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
+        <section className="flex h-full flex-col rounded-[24px] bg-white p-4 elev-card sm:p-5">
           <h2 className="mb-3 inline-flex items-center gap-2 text-base font-bold text-ink">
             <Clock className="size-4 text-brand-600" />
             {t("activities")}
@@ -358,7 +358,7 @@ export default async function LeadsPage({
           )}
         </section>
 
-        <section className="flex h-full flex-col rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
+        <section className="flex h-full flex-col rounded-[24px] bg-white p-4 elev-card sm:p-5">
           <h2 className="mb-3 inline-flex items-center gap-2 text-base font-bold text-ink">
             <CheckSquare className="size-4 text-brand-600" />
             {t("nextActions")}

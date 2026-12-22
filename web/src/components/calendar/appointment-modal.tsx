@@ -94,7 +94,7 @@ export function AppointmentModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="appointment-modal-title"
-        className="w-full max-w-lg rounded-[24px] bg-white p-5 shadow-[0_24px_60px_-28px_rgb(76_29_149_/_0.55)]"
+        className="w-full max-w-lg rounded-[24px] bg-white p-5 elev-modal"
       >
         <div className="mb-4 flex items-center justify-between">
           <h3 id="appointment-modal-title" className="text-sm font-bold text-ink">

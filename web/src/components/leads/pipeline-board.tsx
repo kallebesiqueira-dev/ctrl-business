@@ -94,7 +94,7 @@ export function PipelineBoard({ leads }: { leads: PipelineLead[] }) {
                     draggable
                     onDragStart={() => setDraggingId(lead.id)}
                     onDragEnd={() => setDraggingId(null)}
-                    className="block rounded-xl bg-white p-2.5 shadow-[0_8px_18px_-16px_rgb(76_29_149_/_0.45)]"
+                    className="block rounded-xl bg-white p-2.5 elev-card"
                   >
                     <span className="flex items-start gap-2">
                       <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600">

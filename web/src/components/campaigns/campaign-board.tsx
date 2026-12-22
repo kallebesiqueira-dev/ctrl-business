@@ -69,7 +69,7 @@ export function CampaignBoard({
   return (
     <>
       <div className="grid items-stretch gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(260px,1fr)]">
-        <section className="flex h-full flex-col rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
+        <section className="flex h-full flex-col rounded-[24px] bg-white p-4 elev-card sm:p-5">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <h2 className="inline-flex items-center gap-2 text-base font-bold text-ink">
               <Mail className="size-4 text-brand-600" />
@@ -212,7 +212,7 @@ export function CampaignBoard({
                           <MoreHorizontal className="size-4" />
                         </button>
                         {menuId === campaign.id && (
-                          <div className="absolute right-2 z-20 mt-1 w-40 rounded-2xl border border-brand-100 bg-white py-1 text-left shadow-[0_16px_32px_-18px_rgb(76_29_149_/_0.45)]">
+                          <div className="absolute right-2 z-20 mt-1 w-40 rounded-2xl border border-brand-100 bg-white py-1 text-left elev-modal">
                             <button
                               type="button"
                               className="block w-full px-3 py-2 text-left text-xs font-semibold text-ink hover:bg-brand-50"
@@ -276,7 +276,7 @@ export function CampaignBoard({
           )}
         </section>
 
-        <section className="flex h-full flex-col rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
+        <section className="flex h-full flex-col rounded-[24px] bg-white p-4 elev-card sm:p-5">
           <h2 className="inline-flex items-center gap-2 text-base font-bold text-ink">
             <Sparkles className="size-4 text-brand-600" />
             {t("createYours")}

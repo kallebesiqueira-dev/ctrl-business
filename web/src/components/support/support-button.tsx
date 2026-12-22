@@ -222,7 +222,7 @@ export function SupportButton() {
       {open && (
         <div
           data-testid="support-chat"
-          className="mb-3 flex h-[min(68vh,600px)] w-[min(92vw,380px)] flex-col overflow-hidden rounded-[24px] border border-white/50 bg-white shadow-[0_24px_60px_-24px_rgb(76_29_149_/_0.55)]"
+          className="mb-3 flex h-[min(68vh,600px)] w-[min(92vw,380px)] flex-col overflow-hidden rounded-[24px] border border-white/50 bg-white elev-modal"
         >
           <div className="flex items-center gap-3 bg-gradient-to-br from-[#1b1238] via-[#3b1d78] to-[#6d28d9] px-4 py-3 text-white">
             <span className="relative size-10 overflow-hidden rounded-full bg-white/10">
@@ -398,7 +398,7 @@ export function SupportButton() {
           if (!open && messages.length === 0) resetChat();
           setOpen((value) => !value);
         }}
-        className="snake-ring relative ml-auto flex size-11 items-center justify-center overflow-hidden rounded-full p-[2px] shadow-[0_12px_28px_-14px_rgb(76_29_149_/_0.85)] lg:size-12"
+        className="ui-lift snake-ring relative ml-auto flex size-11 items-center justify-center overflow-hidden rounded-full border border-[rgb(15_23_42_/_0.08)] bg-[#1a1033] p-[2px] lg:size-12"
         aria-label={t("chat.agentName")}
         aria-expanded={open}
       >

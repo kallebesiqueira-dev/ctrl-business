@@ -120,7 +120,7 @@ export function Composer({
             <Smile className="size-4" />
           </button>
           {emojiOpen && (
-            <div className="absolute bottom-11 right-0 z-20 flex gap-1 rounded-2xl border border-brand-100 bg-white p-2 shadow-[0_12px_28px_-16px_rgb(76_29_149_/_0.45)]">
+            <div className="absolute bottom-11 right-0 z-20 flex gap-1 rounded-2xl border border-brand-100 bg-white p-2 elev-modal">
               {EMOJIS.map((emoji) => (
                 <button
                   key={emoji}
@@ -137,7 +137,7 @@ export function Composer({
         <button
           type="submit"
           disabled={sending || !body.trim()}
-          className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#7C3AED] to-[#9333EA] text-white shadow-[0_10px_18px_-10px_rgb(124_58_237_/_0.9)] transition hover:brightness-110 disabled:opacity-50"
+          className="ui-lift flex size-10 shrink-0 items-center justify-center rounded-full border border-[#6d28d9] bg-gradient-to-br from-[#7C3AED] to-[#9333EA] text-white disabled:opacity-50"
           aria-label={sending ? t("sending") : t("send")}
         >
           <Send className="size-4" />

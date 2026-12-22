@@ -20,7 +20,7 @@ export function FaqSection() {
           {Array.from({ length: FAQ_COUNT }, (_, i) => {
             const isOpen = open === i;
             return (
-              <div key={i} className="overflow-hidden rounded-xl2 bg-card shadow-card">
+              <div key={i} className="overflow-hidden rounded-xl2 bg-card elev-card">
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}

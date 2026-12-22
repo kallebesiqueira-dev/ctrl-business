@@ -89,7 +89,7 @@ export function CampaignComposer({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#17141f]/40 p-3 sm:items-center">
-      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[24px] bg-white p-5 shadow-[0_24px_60px_-24px_rgb(76_29_149_/_0.55)]">
+      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[24px] bg-white p-5 elev-modal">
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-sm font-bold text-ink">
             {campaign ? t("editCampaign") : t("newCampaign")}

@@ -74,7 +74,7 @@ function JourneyConnector({ emerald, delay }: { emerald: boolean; delay: number 
         className="journey-wire-packet absolute top-1/2 size-2 -translate-y-1/2 rounded-full"
         style={{
           background: emerald ? "#34D399" : "#A78BFA",
-          boxShadow: emerald ? "0 0 8px #10B981" : "0 0 8px #7C3AED",
+          boxShadow: "none",
           animationDelay: `${delay}s`,
         }}
       />

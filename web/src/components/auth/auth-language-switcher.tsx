@@ -100,7 +100,7 @@ export function AuthLanguageSwitcher({ className }: { className?: string }) {
         aria-controls={menuId}
         aria-label={tc("language")}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex h-10 items-center gap-2 rounded-full border border-[#ece7f6] bg-white px-3 text-sm font-semibold text-ink shadow-[0_6px_18px_-12px_rgb(76_29_149_/_0.45)] transition hover:border-brand-200 hover:shadow-[0_10px_24px_-14px_rgb(124_58_237_/_0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+        className="ui-lift inline-flex h-10 items-center gap-2 rounded-full border border-[#ece7f6] bg-white px-3 text-sm font-semibold text-ink hover:border-[#cfc6e4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
       >
         <FlagIcon locale={locale} className="size-[18px] overflow-hidden rounded-full" />
         <span>{localeMeta[locale].code}</span>
@@ -114,7 +114,7 @@ export function AuthLanguageSwitcher({ className }: { className?: string }) {
           id={menuId}
           role="listbox"
           aria-label={tc("language")}
-          className="absolute right-0 z-30 mt-2 min-w-[168px] overflow-hidden rounded-2xl border border-[#efeaf8] bg-white py-1.5 shadow-[0_18px_40px_-18px_rgb(76_29_149_/_0.45)]"
+          className="elev-modal absolute right-0 z-30 mt-2 min-w-[168px] overflow-hidden rounded-2xl bg-white py-1.5"
         >
           {locales.map((item) => {
             const selected = item === locale;

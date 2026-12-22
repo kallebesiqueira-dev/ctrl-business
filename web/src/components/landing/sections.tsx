@@ -159,7 +159,7 @@ export async function AgentsSection() {
             const Icon = AGENT_ICONS[i];
             return (
               <FadeIn key={i} delay={i * 0.06}>
-                <Card className="h-full transition-shadow hover:shadow-soft">
+                <Card className="ui-lift h-full">
                   <div className="flex items-center gap-3">
                     <span className="relative flex size-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
                       <Icon className="size-5" strokeWidth={1.9} />
@@ -230,7 +230,7 @@ export async function FinalCta() {
           <p className="relative mt-3 text-white/85">{t("subtitle")}</p>
           <Link
             href="/register"
-            className="relative mt-7 inline-flex h-12 items-center rounded-full bg-white px-8 text-[15px] font-semibold text-brand-700 shadow-soft transition-transform hover:scale-[1.03]"
+            className="ui-lift ui-sheen relative mt-7 inline-flex h-12 items-center rounded-full border border-white bg-white px-8 text-[15px] font-semibold text-brand-700"
           >
             {t("cta")}
           </Link>

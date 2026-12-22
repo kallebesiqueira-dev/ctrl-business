@@ -142,7 +142,7 @@ export function InboxShell({
     <section className="grid min-h-[480px] min-w-0 gap-3 overflow-x-hidden max-lg:data-[pane=thread]:min-h-[calc(100vh-8.5rem)] max-lg:data-[pane=details]:min-h-[calc(100vh-8.5rem)] lg:h-[calc(100vh-26.5rem)] lg:min-h-[430px] lg:grid-cols-[minmax(240px,280px)_minmax(0,1fr)_minmax(240px,280px)]" data-pane={pane}>
       <div
         className={cn(
-          "flex min-h-0 flex-col rounded-[24px] bg-white p-3 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)]",
+          "flex min-h-0 flex-col rounded-[24px] bg-white p-3 elev-card",
           pane !== "list" && "hidden lg:flex"
         )}
       >
@@ -245,7 +245,7 @@ export function InboxShell({
 
       <div
         className={cn(
-          "flex min-h-0 min-w-0 flex-col rounded-[24px] bg-white shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)]",
+          "flex min-h-0 min-w-0 flex-col rounded-[24px] bg-white elev-card",
           pane !== "thread" && "hidden lg:flex"
         )}
       >
@@ -376,7 +376,7 @@ export function InboxShell({
             onClose={() => setPane("thread")}
           />
         ) : (
-          <div className="flex h-full items-center justify-center rounded-[24px] bg-white p-6 text-sm text-ink-faint shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)]">
+          <div className="flex h-full items-center justify-center rounded-[24px] bg-white p-6 text-sm text-ink-faint elev-card">
             {t("selectConversation")}
           </div>
         )}

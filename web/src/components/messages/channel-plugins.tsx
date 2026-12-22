@@ -40,7 +40,7 @@ export function ChannelPlugins({
   return (
     <section
       id="plugin-canali"
-      className="rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5 lg:pr-16"
+      className="rounded-[24px] bg-white p-4 elev-card sm:p-5 lg:pr-16"
     >
       <button
         type="button"
@@ -114,7 +114,7 @@ export function ChannelPlugins({
             role="dialog"
             aria-modal="true"
             aria-labelledby="channel-plugin-title"
-            className="w-full max-w-md rounded-[24px] bg-white p-5 shadow-[0_24px_60px_-24px_rgb(76_29_149_/_0.55)]"
+            className="w-full max-w-md rounded-[24px] bg-white p-5 elev-modal"
           >
             <div className="flex items-start justify-between gap-3">
               <div>

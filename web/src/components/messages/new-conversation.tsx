@@ -46,14 +46,14 @@ export function NewConversationButton({ leads }: { leads: LeadOption[] }) {
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-[#7C3AED] to-[#9333EA] text-white shadow-[0_10px_18px_-10px_rgb(124_58_237_/_0.9)]"
+        className="ui-lift flex size-9 items-center justify-center rounded-full border border-[#6d28d9] bg-gradient-to-br from-[#7C3AED] to-[#9333EA] text-white"
         aria-label={t("newConversation")}
         title={t("newConversation")}
       >
         <Plus className="size-4" />
       </button>
       {open && (
-        <div className="absolute right-0 z-30 mt-2 w-64 rounded-2xl border border-brand-100 bg-white p-3 shadow-[0_18px_40px_-18px_rgb(76_29_149_/_0.45)]">
+        <div className="absolute right-0 z-30 mt-2 w-64 rounded-2xl border border-brand-100 bg-white p-3 elev-modal">
           {leads.length === 0 ? (
             <p className="text-xs text-ink-soft">{t("noLeadsToContact")}</p>
           ) : (
