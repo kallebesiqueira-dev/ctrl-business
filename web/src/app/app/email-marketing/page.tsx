@@ -24,9 +24,14 @@ function formatRate(value: number, locale: string) {
   }).format(value)}%`;
 }
 
-export default async function EmailMarketingPage() {
+export default async function EmailMarketingPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ segment?: string }>;
+}) {
   const t = await getTranslations("campaigns");
   const locale = await getLocale();
+  const { segment } = await searchParams;
   const [dashboard, segments] = await Promise.all([
     getEmailMarketingDashboard(),
     listSegmentsWithCounts(),
@@ -150,7 +155,8 @@ export default async function EmailMarketingPage() {
 
       <CampaignBoard
         campaigns={dashboard.campaigns}
-        segments={segments.map((segment) => ({ id: segment.id, name: segment.name }))}
+        segments={segments.map((item) => ({ id: item.id, name: item.name }))}
+        initialSegmentId={segment}
       />
 
       <div className="grid items-stretch gap-4 lg:grid-cols-2">

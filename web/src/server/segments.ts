@@ -3,6 +3,7 @@
 import { and, count, desc, eq, gte, ilike, isNotNull, isNull, type SQL } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { getLocale } from "next-intl/server";
 import { getDb, schema } from "@/db";
 import { requireOrg } from "./context";
 import { segmentFilterSchema, type SegmentFilter } from "./segment-filter";
@@ -82,6 +83,52 @@ export async function createSegment(input: z.input<typeof createSegmentSchema>) 
     name: data.name,
     description: data.description || null,
     filter: data.filter,
+  });
+  revalidatePath("/app/segments");
+}
+
+export async function updateSegment(
+  segmentId: string,
+  input: z.input<typeof createSegmentSchema>
+) {
+  const ctx = await requireOrg();
+  const id = z.string().uuid().parse(segmentId);
+  const data = createSegmentSchema.parse(input);
+  const db = getDb();
+
+  await db
+    .update(schema.segments)
+    .set({
+      name: data.name,
+      description: data.description || null,
+      filter: data.filter,
+      updatedAt: new Date(),
+    })
+    .where(
+      and(eq(schema.segments.id, id), eq(schema.segments.organizationId, ctx.organizationId))
+    );
+  revalidatePath("/app/segments");
+}
+
+export async function duplicateSegment(segmentId: string) {
+  const ctx = await requireOrg();
+  const id = z.string().uuid().parse(segmentId);
+  const db = getDb();
+  const [segment] = await db
+    .select()
+    .from(schema.segments)
+    .where(
+      and(eq(schema.segments.id, id), eq(schema.segments.organizationId, ctx.organizationId))
+    )
+    .limit(1);
+  if (!segment) throw new Error("NOT_FOUND");
+
+  const locale = await getLocale();
+  await db.insert(schema.segments).values({
+    organizationId: ctx.organizationId,
+    name: `${segment.name}${locale === "en" ? " (copy)" : " (copia)"}`,
+    description: segment.description,
+    filter: segment.filter,
   });
   revalidatePath("/app/segments");
 }

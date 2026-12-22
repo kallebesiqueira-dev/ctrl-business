@@ -40,13 +40,17 @@ export type CampaignRow = {
 export function CampaignBoard({
   campaigns,
   segments,
+  initialSegmentId,
 }: {
   campaigns: CampaignRow[];
   segments: Array<{ id: string; name: string }>;
+  initialSegmentId?: string;
 }) {
   const t = useTranslations("campaigns");
   const router = useRouter();
-  const [composer, setComposer] = useState<CampaignDraft | null | "new">(null);
+  const [composer, setComposer] = useState<CampaignDraft | null | "new">(
+    initialSegmentId ? "new" : null
+  );
   const [menuId, setMenuId] = useState<string | null>(null);
   const [preview, setPreview] = useState<CampaignRow | null>(null);
   const [busy, setBusy] = useState(false);
@@ -318,6 +322,7 @@ export function CampaignBoard({
         <CampaignComposer
           segments={segments}
           campaign={composer === "new" ? null : composer}
+          initialSegmentId={composer === "new" ? initialSegmentId : undefined}
           onClose={() => setComposer(null)}
         />
       )}

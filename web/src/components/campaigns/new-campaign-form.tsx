@@ -23,10 +23,12 @@ export type CampaignDraft = {
 export function CampaignComposer({
   segments,
   campaign,
+  initialSegmentId,
   onClose,
 }: {
   segments: Array<{ id: string; name: string }>;
   campaign?: CampaignDraft | null;
+  initialSegmentId?: string;
   onClose: () => void;
 }) {
   const t = useTranslations("campaigns");
@@ -38,7 +40,7 @@ export function CampaignComposer({
   const [name, setName] = useState(campaign?.name ?? "");
   const [subject, setSubject] = useState(campaign?.subject ?? "");
   const [body, setBody] = useState(campaign?.body ?? "");
-  const [segmentId, setSegmentId] = useState(campaign?.segmentId ?? "");
+  const [segmentId, setSegmentId] = useState(campaign?.segmentId ?? initialSegmentId ?? "");
   const [preview, setPreview] = useState(false);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -169,7 +171,7 @@ export function CampaignComposer({
                 onChange={(e) => setBody(e.target.value)}
                 className="w-full rounded-xl border border-brand-100 bg-card p-4 text-sm text-ink placeholder:text-ink-faint focus:border-brand-400 focus:outline-2 focus:outline-brand-200"
               />
-              <p className="mt-1 text-xs text-ink-faint">{t("bodyHint")}</p>
+              <p className="mt-1 text-xs text-ink-faint">{t("bodyHint", { token: "{{azienda}}" })}</p>
             </div>
             {error && (
               <p role="alert" className="text-sm text-red-600 sm:col-span-2">
