@@ -47,13 +47,13 @@ export default async function AuthLayout({
           <AuthHeroVisual alt={t("heroAlt")} />
         </div>
 
-        <ul className="relative z-10 mt-2 grid grid-cols-5 gap-2.5">
+        <ul className="relative z-10 mt-2 grid grid-cols-5 gap-3">
           {features.map((label, index) => {
             const Icon = featureIcons[index];
             return (
               <li
                 key={label}
-                className="auth-feature-pill group flex min-h-[92px] flex-col items-center justify-center gap-2 rounded-[18px] border border-[#c4b5fd]/40 bg-white/[0.07] px-2 py-3 text-center"
+                className="auth-feature-pill group flex flex-col items-center justify-center gap-2 px-1 py-2 text-center"
               >
                 <Icon
                   className="auth-feature-icon size-[22px] text-white"
@@ -71,16 +71,16 @@ export default async function AuthLayout({
       </aside>
 
       <main className="relative z-[1] flex min-h-screen flex-1 flex-col border-l border-[rgb(15_23_42_/_0.08)] bg-white/94 lg:-ml-8 lg:rounded-l-[32px]">
-        <div className="flex items-center justify-between px-5 pt-5 sm:px-8 lg:justify-end lg:px-10 lg:pt-7">
+        <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-5 pt-5 sm:px-8 lg:justify-end lg:px-10 lg:pt-7">
           <Link href="/" className="lg:hidden">
             <AuthBrand />
           </Link>
           <AuthLanguageSwitcher />
         </div>
 
-        <div className="flex flex-1 items-start justify-center px-5 pb-10 pt-8 sm:px-8 lg:items-center lg:py-8">
+        <div className="flex w-full flex-1 items-center justify-center px-8 py-16 sm:px-12 lg:px-16">
           <AuthMotion>
-            <div className="w-full max-w-[408px]">{children}</div>
+            <div className="mx-auto w-full max-w-[400px]">{children}</div>
           </AuthMotion>
         </div>
       </main>

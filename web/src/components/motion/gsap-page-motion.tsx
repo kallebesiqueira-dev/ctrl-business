@@ -286,7 +286,7 @@ export function AuthMotion({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div ref={root} className="auth-motion w-full">
+    <div ref={root} className="auth-motion mx-auto w-full max-w-[400px]">
       {children}
     </div>
   );
