@@ -218,7 +218,7 @@ export function SupportButton() {
   }
 
   return (
-    <div ref={rootRef} className="fixed bottom-5 right-5 z-50">
+    <div ref={rootRef} className="fixed bottom-2.5 right-1 z-50 lg:bottom-3 lg:right-2.5">
       {open && (
         <div
           data-testid="support-chat"
@@ -398,13 +398,13 @@ export function SupportButton() {
           if (!open && messages.length === 0) resetChat();
           setOpen((value) => !value);
         }}
-        className="snake-ring relative ml-auto flex size-12 items-center justify-center overflow-hidden rounded-full p-[2px] shadow-[0_12px_28px_-14px_rgb(76_29_149_/_0.85)]"
+        className="snake-ring relative ml-auto flex size-11 items-center justify-center overflow-hidden rounded-full p-[2px] shadow-[0_12px_28px_-14px_rgb(76_29_149_/_0.85)] lg:size-12"
         aria-label={t("chat.agentName")}
         aria-expanded={open}
       >
         <span className="snake-ring-trail" aria-hidden />
-        <span className="relative flex size-[44px] items-center justify-center rounded-full bg-[#1a1033] text-white">
-          {open ? <X className="size-6" strokeWidth={2.4} /> : <HelpCircle className="size-6" strokeWidth={2.4} />}
+        <span className="relative flex size-10 items-center justify-center rounded-full bg-[#1a1033] text-white lg:size-[44px]">
+          {open ? <X className="size-5 lg:size-6" strokeWidth={2.4} /> : <HelpCircle className="size-5 lg:size-6" strokeWidth={2.4} />}
         </span>
       </button>
     </div>
