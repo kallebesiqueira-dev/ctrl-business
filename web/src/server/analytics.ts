@@ -1,6 +1,8 @@
-import { and, count, desc, eq, gte, sql, sum } from "drizzle-orm";
+import { and, count, desc, eq, gte, sql } from "drizzle-orm";
 import { getDb, schema } from "@/db";
 import { requireOrg } from "./context";
+import { segmentFilterSchema, type SegmentFilter } from "./segment-filter";
+import { filterConditions } from "./segment-query";
 
 /*
   Risultati (spec §17): essential, real metrics only. Every query is
@@ -8,147 +10,142 @@ import { requireOrg } from "./context";
 */
 
 export interface ResultsData {
+  segmentName: string | null;
   kpi: {
     leadsTotal: number;
-    leadsQualified: number;
     customers: number;
-    conversionRate: number; // 0-100
-    creditsConsumed: number;
+    conversionRate: number;
+    revenue: number;
   };
-  monthlyLeads: Array<{ month: string; count: number }>; // last 6 months
+  monthlyLeads: Array<{ month: string; count: number }>;
   sources: Array<{ kind: string; count: number }>;
   campaigns: Array<{
     name: string;
-    status: string;
-    sent: number;
-    failed: number;
-    unsubscribed: number;
+    leads: number;
+    conversionRate: number;
+    result: number;
   }>;
-  agents: Array<{ name: string; executions: number; credits: number }>;
+  monthlyCustomers: number;
 }
 
-export async function getResultsData(): Promise<ResultsData> {
+function rate(part: number, total: number) {
+  if (total <= 0) return 0;
+  return Math.round((part / total) * 1000) / 10;
+}
+
+export async function getResultsData(segmentId?: string): Promise<ResultsData> {
   const ctx = await requireOrg();
   const db = getDb();
   const orgId = ctx.organizationId;
 
+  let filter: SegmentFilter = {};
+  let segmentName: string | null = null;
+  if (segmentId) {
+    const [segment] = await db
+      .select()
+      .from(schema.segments)
+      .where(and(eq(schema.segments.id, segmentId), eq(schema.segments.organizationId, orgId)))
+      .limit(1);
+    if (segment) {
+      const parsed = segmentFilterSchema.safeParse(segment.filter ?? {});
+      filter = parsed.success ? parsed.data : {};
+      segmentName = segment.name;
+    }
+  }
+
+  const leadWhere = and(...filterConditions(orgId, filter));
   const sixMonthsAgo = new Date();
   sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 5);
   sixMonthsAgo.setDate(1);
   sixMonthsAgo.setHours(0, 0, 0, 0);
+  const monthStart = new Date();
+  monthStart.setDate(1);
+  monthStart.setHours(0, 0, 0, 0);
 
-  const [
-    [leadsTotal],
-    [leadsQualified],
-    [customers],
-    [credits],
-    monthlyRaw,
-    sourcesRaw,
-    campaignsRaw,
-    agentsRaw,
-  ] = await Promise.all([
-    db.select({ v: count() }).from(schema.leads).where(eq(schema.leads.organizationId, orgId)),
-    db
-      .select({ v: count() })
-      .from(schema.leads)
-      .where(and(eq(schema.leads.organizationId, orgId), eq(schema.leads.status, "qualified"))),
-    db
-      .select({ v: count() })
-      .from(schema.leads)
-      .where(and(eq(schema.leads.organizationId, orgId), eq(schema.leads.status, "customer"))),
-    db
-      .select({ v: sum(schema.creditTransactions.amount) })
-      .from(schema.creditTransactions)
-      .where(
-        and(
-          eq(schema.creditTransactions.organizationId, orgId),
-          eq(schema.creditTransactions.type, "consume")
+  const campaignWhere = segmentId
+    ? and(eq(schema.campaigns.organizationId, orgId), eq(schema.campaigns.segmentId, segmentId))
+    : eq(schema.campaigns.organizationId, orgId);
+
+  const [[leadsTotal], [customers], [monthlyCustomers], monthlyRaw, sourcesRaw, campaignsRaw] =
+    await Promise.all([
+      db.select({ v: count() }).from(schema.leads).where(leadWhere),
+      db
+        .select({ v: count() })
+        .from(schema.leads)
+        .where(and(leadWhere, eq(schema.leads.status, "customer"))),
+      db
+        .select({ v: count() })
+        .from(schema.leads)
+        .where(
+          and(leadWhere, eq(schema.leads.status, "customer"), gte(schema.leads.updatedAt, monthStart))
+        ),
+      db
+        .select({
+          month: sql<string>`to_char(date_trunc('month', ${schema.leads.createdAt}), 'YYYY-MM')`,
+          count: count(),
+        })
+        .from(schema.leads)
+        .where(and(leadWhere, gte(schema.leads.createdAt, sixMonthsAgo)))
+        .groupBy(sql`date_trunc('month', ${schema.leads.createdAt})`)
+        .orderBy(sql`date_trunc('month', ${schema.leads.createdAt})`),
+      db
+        .select({
+          kind: sql<string>`coalesce(${schema.leadSources.kind}, 'manual')`,
+          count: count(),
+        })
+        .from(schema.leads)
+        .leftJoin(schema.leadSources, eq(schema.leads.sourceId, schema.leadSources.id))
+        .where(leadWhere)
+        .groupBy(sql`coalesce(${schema.leadSources.kind}, 'manual')`),
+      db
+        .select({
+          name: schema.campaigns.name,
+          leads: sql<number>`count(${schema.campaignRecipients.id})`,
+          opened: sql<number>`count(${schema.campaignRecipients.openedAt})`,
+        })
+        .from(schema.campaigns)
+        .leftJoin(
+          schema.campaignRecipients,
+          eq(schema.campaignRecipients.campaignId, schema.campaigns.id)
         )
-      ),
-    db
-      .select({
-        month: sql<string>`to_char(date_trunc('month', ${schema.leads.createdAt}), 'YYYY-MM')`,
-        count: count(),
-      })
-      .from(schema.leads)
-      .where(
-        and(eq(schema.leads.organizationId, orgId), gte(schema.leads.createdAt, sixMonthsAgo))
-      )
-      .groupBy(sql`date_trunc('month', ${schema.leads.createdAt})`)
-      .orderBy(sql`date_trunc('month', ${schema.leads.createdAt})`),
-    db
-      .select({
-        kind: sql<string>`coalesce(${schema.leadSources.kind}, 'manual')`,
-        count: count(),
-      })
-      .from(schema.leads)
-      .leftJoin(schema.leadSources, eq(schema.leads.sourceId, schema.leadSources.id))
-      .where(eq(schema.leads.organizationId, orgId))
-      .groupBy(sql`coalesce(${schema.leadSources.kind}, 'manual')`),
-    db
-      .select({
-        name: schema.campaigns.name,
-        status: schema.campaigns.status,
-        sent: sql<number>`count(*) filter (where ${schema.campaignRecipients.status} = 'sent')`,
-        failed: sql<number>`count(*) filter (where ${schema.campaignRecipients.status} = 'failed')`,
-        unsubscribed: sql<number>`count(${schema.campaignRecipients.unsubscribedAt})`,
-      })
-      .from(schema.campaigns)
-      .leftJoin(
-        schema.campaignRecipients,
-        eq(schema.campaignRecipients.campaignId, schema.campaigns.id)
-      )
-      .where(eq(schema.campaigns.organizationId, orgId))
-      .groupBy(schema.campaigns.id)
-      .orderBy(desc(schema.campaigns.createdAt))
-      .limit(10),
-    db
-      .select({
-        name: schema.aiAgents.name,
-        executions: count(),
-        credits: sql<number>`coalesce(sum(${schema.aiExecutions.creditsConsumed}), 0)`,
-      })
-      .from(schema.aiExecutions)
-      .innerJoin(schema.aiAgents, eq(schema.aiExecutions.agentId, schema.aiAgents.id))
-      .where(eq(schema.aiExecutions.organizationId, orgId))
-      .groupBy(schema.aiAgents.id)
-      .orderBy(desc(count())),
-  ]);
+        .where(campaignWhere)
+        .groupBy(schema.campaigns.id)
+        .orderBy(desc(schema.campaigns.createdAt))
+        .limit(10),
+    ]);
 
-  // Fill months with zero so the chart always shows a 6-month axis.
   const months: Array<{ month: string; count: number }> = [];
   const cursor = new Date(sixMonthsAgo);
   for (let i = 0; i < 6; i++) {
     const key = `${cursor.getFullYear()}-${String(cursor.getMonth() + 1).padStart(2, "0")}`;
     months.push({
       month: key,
-      count: Number(monthlyRaw.find((r) => r.month === key)?.count ?? 0),
+      count: Number(monthlyRaw.find((row) => row.month === key)?.count ?? 0),
     });
     cursor.setMonth(cursor.getMonth() + 1);
   }
 
   const total = leadsTotal.v;
   return {
+    segmentName,
     kpi: {
       leadsTotal: total,
-      leadsQualified: leadsQualified.v,
       customers: customers.v,
-      conversionRate: total > 0 ? Math.round((customers.v / total) * 100) : 0,
-      creditsConsumed: Math.abs(Number(credits.v ?? 0)),
+      conversionRate: rate(customers.v, total),
+      revenue: 0,
     },
     monthlyLeads: months,
-    sources: sourcesRaw.map((s) => ({ kind: s.kind, count: Number(s.count) })),
-    campaigns: campaignsRaw.map((c) => ({
-      name: c.name,
-      status: c.status,
-      sent: Number(c.sent),
-      failed: Number(c.failed),
-      unsubscribed: Number(c.unsubscribed),
-    })),
-    agents: agentsRaw.map((a) => ({
-      name: a.name,
-      executions: Number(a.executions),
-      credits: Number(a.credits),
-    })),
+    sources: sourcesRaw.map((source) => ({ kind: source.kind, count: Number(source.count) })),
+    campaigns: campaignsRaw.map((campaign) => {
+      const leads = Number(campaign.leads ?? 0);
+      const opened = Number(campaign.opened ?? 0);
+      return {
+        name: campaign.name,
+        leads,
+        conversionRate: rate(opened, leads),
+        result: 0,
+      };
+    }),
+    monthlyCustomers: monthlyCustomers.v,
   };
 }
