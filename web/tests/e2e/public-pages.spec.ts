@@ -23,7 +23,7 @@ test("language switcher changes the landing to English", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "EN", exact: true }).first().click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Find new customers",
+    "Find new clients",
     { timeout: 10_000 }
   );
 });

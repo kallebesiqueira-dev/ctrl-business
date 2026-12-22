@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import gsap from "gsap";
 
 export type ShowcaseTab = {
   id: string;
@@ -12,7 +13,30 @@ export type ShowcaseTab = {
 
 export function FeatureShowcase({ tabs }: { tabs: ShowcaseTab[] }) {
   const [active, setActive] = useState(tabs[0]?.id ?? "");
+  const panel = useRef<HTMLDivElement>(null);
   const current = tabs.find((tab) => tab.id === active) ?? tabs[0];
+
+  const choose = (id: string) => {
+    if (id === active) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const node = panel.current;
+    if (!node || reduce) {
+      setActive(id);
+      return;
+    }
+    gsap.to(node, {
+      opacity: 0,
+      y: 12,
+      duration: 0.22,
+      ease: "power2.in",
+      onComplete: () => {
+        setActive(id);
+        requestAnimationFrame(() => {
+          gsap.fromTo(node, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" });
+        });
+      },
+    });
+  };
 
   return (
     <div>
@@ -24,19 +48,19 @@ export function FeatureShowcase({ tabs }: { tabs: ShowcaseTab[] }) {
             role="tab"
             aria-selected={tab.id === active}
             className={tab.id === active ? "is-on" : undefined}
-            onClick={() => setActive(tab.id)}
+            onClick={() => choose(tab.id)}
           >
             {tab.label}
           </button>
         ))}
       </div>
       {current ? (
-        <div className="lp-showcase-panel">
+        <div className="lp-showcase-panel" ref={panel}>
           <div className="lp-showcase-copy">
             <h3>{current.title}</h3>
             <p className="lp-lead">{current.text}</p>
           </div>
-          <div className="lp-tilt lp-frame" data-reveal="">
+          <div className="lp-tilt lp-frame" data-reveal="" data-speed="0.35">
             <div className="lp-frame-bar">
               <span />
               <span />

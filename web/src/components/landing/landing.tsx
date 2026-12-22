@@ -127,41 +127,10 @@ export async function Landing() {
           </header>
 
           <div className="lp-hero-inner" id="contenuto">
-            <div className="lp-hero-copy">
-              <p className="lp-hero-kicker">
-                <span className="lp-dot" /> {t("hero.kicker")}
-              </p>
-              <h1 id="lp-hero-title">
-                <span className="lp-line">
-                  <span>{t("hero.line1")}</span>
-                </span>{" "}
-                <span className="lp-line">
-                  <span className="lp-serif">{t("hero.line2")}</span>
-                </span>
-              </h1>
-              <p className="lp-hero-sub">{t("hero.subtitle")}</p>
-              <div className="lp-hero-actions">
-                <Link href="/register" className="lp-btn lp-btn-violet" data-lp-leave="">
-                  <span>{tc("getStarted")}</span>
-                  <span className="lp-btn-icon" aria-hidden="true">
-                    <ArrowUpRight size={18} strokeWidth={2.4} />
-                  </span>
-                </Link>
-                <a href="#come-funziona" className="lp-btn lp-btn-ghost">
-                  {tc("seeHow")}
-                </a>
-              </div>
-              <ul className="lp-hero-proof">
-                {(t.raw("hero.proof") as string[]).map((item) => (
-                  <li key={item}>
-                    <Check size={15} strokeWidth={3} /> {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
             <div className="lp-hero-stage">
               <div className="lp-float lp-float-shot" data-depth="1">
                 <div className="lp-tilt lp-frame">
+                  <div className="lp-frame-sheen" aria-hidden="true" />
                   <div className="lp-frame-bar">
                     <span />
                     <span />
@@ -194,6 +163,49 @@ export async function Landing() {
                   </div>
                 </div>
               </div>
+              <div className="lp-float lp-float-score" data-depth="1.5">
+                <div className="lp-toast">
+                  <span className="lp-toast-ico">
+                    <Check size={16} strokeWidth={3} />
+                  </span>
+                  <div>
+                    <p>Score IA</p>
+                    <span>Qualificazione live</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="lp-hero-copy">
+              <p className="lp-hero-kicker">
+                <span className="lp-dot" /> {t("hero.kicker")}
+              </p>
+              <h1 id="lp-hero-title">
+                <span className="lp-line">
+                  <span>{t("hero.line1")}</span>
+                </span>{" "}
+                <span className="lp-line">
+                  <span className="lp-serif">{t("hero.line2")}</span>
+                </span>
+              </h1>
+              <p className="lp-hero-sub">{t("hero.subtitle")}</p>
+              <div className="lp-hero-actions">
+                <Link href="/register" className="lp-btn lp-btn-violet" data-lp-leave="">
+                  <span>{tc("getStarted")}</span>
+                  <span className="lp-btn-icon" aria-hidden="true">
+                    <ArrowUpRight size={18} strokeWidth={2.4} />
+                  </span>
+                </Link>
+                <a href="#come-funziona" className="lp-btn lp-btn-ghost">
+                  {tc("seeHow")}
+                </a>
+              </div>
+              <ul className="lp-hero-proof">
+                {(t.raw("hero.proof") as string[]).map((item) => (
+                  <li key={item}>
+                    <Check size={15} strokeWidth={3} /> {item}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
@@ -204,7 +216,7 @@ export async function Landing() {
         </div>
 
         <section className="lp-manifesto" aria-label={t("manifesto.eyebrow")}>
-          <div className="lp-wrap">
+          <div className="lp-wrap is-center">
             <p className="lp-eyebrow">
               <span>01</span> {t("manifesto.eyebrow")}
             </p>
@@ -227,7 +239,8 @@ export async function Landing() {
 
         <section className="lp-features" id="funzionalita" aria-labelledby="lp-feat-title">
           <div className="lp-wrap">
-            <div className="lp-section-head">
+            <div className="lp-section-head is-row">
+              <div>
               <p className="lp-eyebrow">
                 <span>02</span> {t("showcase.eyebrow")}
               </p>
@@ -241,13 +254,15 @@ export async function Landing() {
                   ]}
                 />
               </h2>
+              </div>
+              <p className="lp-lead">{t("hero.subtitle")}</p>
             </div>
             <div className="lp-bento">
               <article className="lp-tile is-dark is-wide" data-reveal="">
                 <p className="lp-tile-tag">{t("maps.title")}</p>
                 <h3>{t("qualification.title")}</h3>
                 <p>{t("maps.text")}</p>
-                <div className="lp-tile-shot">
+                <div className="lp-tile-shot" data-speed="0.28">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={SHOTS.prospecting} alt="" width={1440} height={900} />
                 </div>
@@ -292,7 +307,7 @@ export async function Landing() {
 
         <section className="lp-engineering" id="architettura" aria-labelledby="lp-eng-title">
           <div className="lp-wrap">
-            <div className="lp-section-head">
+            <div className="lp-section-head is-center">
               <p className="lp-eyebrow">
                 <span>04</span> {t("engineering.eyebrow")}
               </p>
@@ -306,7 +321,7 @@ export async function Landing() {
                   ]}
                 />
               </h2>
-              <p className="lp-lead">{t("engineering.lead")}</p>
+              <p className="lp-lead" style={{ marginInline: "auto" }}>{t("engineering.lead")}</p>
             </div>
             <EngineeringFlow
               nodes={t.raw("engineering.nodes") as Array<{ id: string; tag: string; title: string; summary: string; detail: string }>}
@@ -319,7 +334,7 @@ export async function Landing() {
 
         <section className="lp-steps" id="come-funziona" aria-labelledby="lp-steps-title">
           <div className="lp-wrap">
-            <div className="lp-section-head">
+            <div className="lp-section-head is-end">
               <p className="lp-eyebrow">
                 <span>05</span> {t("howEditorial.eyebrow")}
               </p>
@@ -364,7 +379,8 @@ export async function Landing() {
         </section>
 
         <section className="lp-faq" id="faq" aria-labelledby="lp-faq-title">
-          <div className="lp-wrap lp-faq-grid">
+          <div className="lp-wrap lp-faq-grid is-flip">
+            <Faq items={t.raw("faq.items") as Array<{ q: string; a: string }>} />
             <div>
               <p className="lp-eyebrow">
                 <span>07</span> {t("faqEditorial.eyebrow")}
@@ -383,12 +399,11 @@ export async function Landing() {
                 {t("faqEditorial.lead")} <a href="mailto:vendite@ctrlagency.dev">vendite@ctrlagency.dev</a>.
               </p>
             </div>
-            <Faq items={t.raw("faq.items") as Array<{ q: string; a: string }>} />
           </div>
         </section>
 
         <section className="lp-final" aria-labelledby="lp-final-title">
-          <div className="lp-wrap lp-final-inner">
+          <div className="lp-wrap lp-final-inner is-center">
             <span className="lp-sticker">{t("finalEditorial.sticker")}</span>
             <h2 id="lp-final-title" className="lp-display is-xl" data-split="">
               <Lines

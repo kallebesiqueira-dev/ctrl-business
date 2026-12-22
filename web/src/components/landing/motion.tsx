@@ -46,9 +46,16 @@ export function LandingMotion({ children }: { children: ReactNode }) {
       };
       window.addEventListener("pageshow", onShow);
 
-      if (reduce) {
+      const settle = () => {
         html.classList.remove("lp-motion");
-        gsap.set(q("[data-reveal], .lp-line > span, .lp-word"), { clearProps: "all", opacity: 1, y: 0 });
+        gsap.set(q("[data-reveal], .lp-line > span, .lp-word, .lp-float, .lp-hero-copy"), {
+          clearProps: "opacity,transform,visibility",
+          opacity: 1,
+        });
+      };
+
+      if (reduce) {
+        settle();
         return () => {
           el.removeEventListener("click", onLeave);
           window.removeEventListener("pageshow", onShow);
@@ -81,9 +88,25 @@ export function LandingMotion({ children }: { children: ReactNode }) {
       intro
         .from(q(".lp-nav"), { y: -40, opacity: 0, duration: 0.9 }, 0)
         .from(q(".lp-hero-kicker"), { y: 20, opacity: 0, duration: 0.8 }, 0.1)
-        .from(q(".lp-hero h1 .lp-line > span"), { yPercent: 110, duration: 1.1, stagger: 0.08 }, 0.12)
-        .from(q(".lp-hero-sub, .lp-hero-actions, .lp-hero-proof"), { y: 24, opacity: 0, duration: 0.9, stagger: 0.07 }, 0.45)
-        .from(q(".lp-float"), { y: 80, opacity: 0, rotate: (i) => (i % 2 ? 8 : -8), duration: 1.2, stagger: 0.09 }, 0.3);
+        .from(q(".lp-hero h1 .lp-line > span"), { yPercent: 110, duration: 1.15, stagger: 0.1 }, 0.12)
+        .from(q(".lp-hero h1 .lp-serif"), { scale: 0.86, rotate: -6, opacity: 0, duration: 0.9, ease: "back.out(1.8)" }, 0.42)
+        .from(q(".lp-hero-sub"), { y: 24, opacity: 0, duration: 0.85 }, 0.48)
+        .from(q(".lp-hero-actions"), { y: 22, opacity: 0, duration: 0.8 }, 0.56)
+        .from(q(".lp-hero-proof li"), { y: 14, opacity: 0, duration: 0.7, stagger: 0.06 }, 0.64)
+        .from(q(".lp-float-shot"), { y: 90, opacity: 0, rotate: -4, duration: 1.25 }, 0.28)
+        .from(q(".lp-float-chip, .lp-float-kpi, .lp-float-score"), { scale: 0.7, opacity: 0, y: 18, duration: 0.75, stagger: 0.1, ease: "back.out(2)" }, 0.72);
+
+      const chips = q<HTMLElement>(".lp-float-chip, .lp-float-kpi, .lp-float-score");
+      chips.forEach((chip, index) => {
+        gsap.to(chip, {
+          y: index % 2 ? 10 : -10,
+          duration: 2.4 + index * 0.25,
+          ease: "sine.inOut",
+          yoyo: true,
+          repeat: -1,
+          delay: 1.1,
+        });
+      });
 
       const mm = gsap.matchMedia();
       mm.add("(min-width: 900px)", () => {
@@ -98,42 +121,49 @@ export function LandingMotion({ children }: { children: ReactNode }) {
         });
         const hero = el.querySelector<HTMLElement>(".lp-hero");
         const tilt = el.querySelector<HTMLElement>(".lp-hero-stage .lp-tilt");
+        const sheen = el.querySelector<HTMLElement>(".lp-hero-stage .lp-frame-sheen");
         const onMove = (e: PointerEvent) => {
           const nx = e.clientX / window.innerWidth - 0.5;
           const ny = e.clientY / window.innerHeight - 0.5;
           movers.forEach((m) => {
-            m.x(nx * 26 * m.depth);
-            m.y(ny * 20 * m.depth);
+            m.x(nx * 22 * m.depth);
+            m.y(ny * 16 * m.depth);
           });
           if (tilt) {
             gsap.to(tilt, {
-              rotateY: nx * 10,
-              rotateX: ny * -8,
+              rotateY: nx * 12,
+              rotateX: ny * -9,
               transformPerspective: 1400,
-              duration: 0.6,
+              duration: 0.55,
               ease: "power3",
               overwrite: "auto",
             });
           }
+          if (sheen) {
+            gsap.to(sheen, { xPercent: nx * 40, yPercent: ny * 30, duration: 0.5, ease: "power3" });
+          }
+        };
+        const onLeaveHero = () => {
+          if (tilt) gsap.to(tilt, { rotateX: 0, rotateY: 0, duration: 0.6, ease: "power3" });
         };
         hero?.addEventListener("pointermove", onMove);
+        hero?.addEventListener("pointerleave", onLeaveHero);
 
         gsap.to(q(".lp-hero-copy"), {
-          yPercent: 16,
-          opacity: 0.25,
+          yPercent: 14,
+          opacity: 0.28,
           ease: "none",
           scrollTrigger: { trigger: ".lp-hero", start: "top top", end: "bottom top", scrub: true },
         });
         gsap.to(q(".lp-hero-stage"), {
-          yPercent: -8,
+          yPercent: -10,
           ease: "none",
           scrollTrigger: { trigger: ".lp-hero", start: "top top", end: "bottom top", scrub: true },
         });
 
         const cards = q<HTMLElement>(".lp-showcase .lp-tilt");
         const onCardMove = (event: PointerEvent) => {
-          const card = (event.currentTarget as HTMLElement) ?? null;
-          if (!card) return;
+          const card = event.currentTarget as HTMLElement;
           const rect = card.getBoundingClientRect();
           const nx = (event.clientX - rect.left) / rect.width - 0.5;
           const ny = (event.clientY - rect.top) / rect.height - 0.5;
@@ -149,6 +179,7 @@ export function LandingMotion({ children }: { children: ReactNode }) {
 
         return () => {
           hero?.removeEventListener("pointermove", onMove);
+          hero?.removeEventListener("pointerleave", onLeaveHero);
           cards.forEach((card) => {
             card.removeEventListener("pointermove", onCardMove);
             card.removeEventListener("pointerleave", onCardLeave);
@@ -191,10 +222,22 @@ export function LandingMotion({ children }: { children: ReactNode }) {
       q<HTMLElement>("[data-speed]").forEach((node) => {
         const speed = Number(node.dataset.speed);
         gsap.to(node, {
-          yPercent: speed * -30,
+          yPercent: speed * -28,
           ease: "none",
           scrollTrigger: { trigger: node.parentElement ?? node, start: "top bottom", end: "bottom top", scrub: true },
         });
+      });
+
+      q<HTMLElement>(".lp-features, .lp-showcase, .lp-engineering, .lp-steps, .lp-pricing").forEach((section) => {
+        gsap.fromTo(
+          section,
+          { scale: 0.985 },
+          {
+            scale: 1,
+            ease: "none",
+            scrollTrigger: { trigger: section, start: "top 92%", end: "top 55%", scrub: true },
+          },
+        );
       });
 
       const bands = q<HTMLElement>(".lp-band-track");
@@ -208,16 +251,13 @@ export function LandingMotion({ children }: { children: ReactNode }) {
         gsap.fromTo(
           pulse,
           { attr: { cx: 12 } },
-          { attr: { cx: 60 }, duration: 2.2, repeat: -1, ease: "none", delay: index * 0.28 },
+          { attr: { cx: 60 }, duration: 1.8, repeat: -1, ease: "none", delay: index * 0.22 },
         );
       });
 
       requestAnimationFrame(() => ScrollTrigger.refresh());
 
-      const failsafe = window.setTimeout(() => {
-        html.classList.remove("lp-motion");
-        gsap.set(q("[data-reveal]"), { opacity: 1, y: 0 });
-      }, 4000);
+      const failsafe = window.setTimeout(settle, 4000);
 
       return () => {
         window.clearTimeout(failsafe);

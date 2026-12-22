@@ -42,7 +42,7 @@ export function PricingPlans({
           <Link href="/register" className={`lp-btn ${plan.id === "pro" ? "lp-btn-violet" : "lp-btn-dark"} lp-btn-block`} data-lp-leave="">
             <span>{plan.cta}</span>
             <span className="lp-btn-icon" aria-hidden="true">
-              →
+              ↗
             </span>
           </Link>
         </article>

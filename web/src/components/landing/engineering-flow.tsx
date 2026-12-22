@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 export type EngineeringNode = {
   id: string;
@@ -9,6 +9,8 @@ export type EngineeringNode = {
   summary: string;
   detail: string;
 };
+
+const CYCLE_MS = 3500;
 
 export function EngineeringFlow({
   nodes,
@@ -22,14 +24,32 @@ export function EngineeringFlow({
   output: string;
 }) {
   const [active, setActive] = useState(nodes[0]?.id ?? "");
+  const [paused, setPaused] = useState(false);
   const current = useMemo(() => nodes.find((node) => node.id === active) ?? nodes[0], [active, nodes]);
   const activeIndex = Math.max(
     0,
     nodes.findIndex((node) => node.id === active),
   );
 
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || paused || nodes.length < 2) return;
+    const timer = window.setTimeout(() => {
+      setActive((id) => {
+        const index = nodes.findIndex((node) => node.id === id);
+        return nodes[(index + 1) % nodes.length]?.id ?? id;
+      });
+    }, CYCLE_MS);
+    return () => window.clearTimeout(timer);
+  }, [active, nodes, paused]);
+
+  const focus = (id: string) => {
+    setPaused(true);
+    setActive(id);
+  };
+
   return (
-    <div className="lp-uml">
+    <div className="lp-uml" onMouseLeave={() => setPaused(false)}>
       <div className="lp-uml-board">
         <div className="lp-uml-nodes">
           {nodes.map((node, index) => (
@@ -37,9 +57,9 @@ export function EngineeringFlow({
               <button
                 type="button"
                 className={`lp-uml-node${node.id === active ? " is-on" : ""}`}
-                onMouseEnter={() => setActive(node.id)}
-                onFocus={() => setActive(node.id)}
-                onClick={() => setActive(node.id)}
+                onMouseEnter={() => focus(node.id)}
+                onFocus={() => focus(node.id)}
+                onClick={() => focus(node.id)}
               >
                 <header>
                   <span className="lp-uml-tag">{node.tag}</span>
@@ -62,7 +82,7 @@ export function EngineeringFlow({
                     className={`lp-uml-flow${index === activeIndex || index === activeIndex - 1 ? " is-on" : ""}`}
                     d="M 12 14 H 60"
                   />
-                  <circle className="lp-uml-pulse" cx="12" cy="14" r="3.2" />
+                  <circle className="lp-uml-pulse" cx="12" cy="14" r="3.4" />
                   <circle cx="66" cy="14" r="3.2" fill="#fff" stroke={index === activeIndex || index === activeIndex - 1 ? "#7c3aed" : "#c4b5fd"} strokeWidth="1.6" />
                 </svg>
               ) : null}
@@ -72,6 +92,9 @@ export function EngineeringFlow({
       </div>
       {current ? (
         <div className="lp-uml-detail" data-reveal="">
+          <div className="lp-uml-progress" aria-hidden="true">
+            <span key={`${active}-${paused ? "pause" : "run"}`} className={paused ? "is-paused" : undefined} />
+          </div>
           <p className="lp-uml-tag">{current.tag}</p>
           <h3>{current.title}</h3>
           <p>{current.detail}</p>

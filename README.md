@@ -62,14 +62,16 @@ I limiti per piano sono nella tabella `plans` (colonna `limits`, JSONB) e sono m
 
 ## Landing page
 
-La home pubblica (`/`) adotta il ritmo editoriale di CTRL® Quotes, adattato a CTRL Business: header flottante con logo ufficiale, hero tipografico, showcase 3D della dashboard reale, sezioni narrative, prezzi, FAQ, CTA e wordmark finale `CTRL BUSINESS`.
+La home pubblica (`/`) adotta il ritmo editoriale di CTRL® Quotes, adattato a CTRL Business: header flottante con logo ufficiale, hero tipografico, showcase 3D della dashboard reale, sezioni narrative, prezzi, FAQ, CTA e wordmark finale `CTRL® BUSINESS`.
 
-- **Palette** — viola `#7c3aed` / `#6d28d9`, inchiostro `#111827`, bianco e carta `#f8f7fc`. Niente fondi a griglia o quadratini; lo sfondo usa React Bits `LineWaves` (`AmbientWaves` `variant="landing"`, glow basso).
+- **Palette** — viola `#7c3aed` / `#6d28d9`, inchiostro `#111827`, bianco e carta `#f8f7fc`. Niente fondi a griglia o quadratini; l'hero scuro usa React Bits `LineWaves` (`AmbientWaves` `variant="landing"`, glow basso).
 - **Niente neon** — bordi hairline `1px`, ombre neutre, hover tattile sulle CTA.
 - **Screenshot reali** — Home, Prospezione IA, Lead e Clienti, Messaggi e Risultati in `web/public/images/landing/*.webp`, inseriti nell'hero 3D e nelle tab della vetrina.
-- **Movimento GSAP** — Lenis, ScrollTrigger, tilt 3D, parallax, reveal a stagger, marquee e cleanup con `gsap.context()`. `prefers-reduced-motion: reduce` salta tween e Lenis; un failsafe toglie `html.lp-motion` se il JS non parte.
-- **Architettura UML** — sezione `#architettura` con cinque nodi (Prospezione IA → CRM & Segmenti → Motore Automazioni → Omnichannel & Calendar → Risultati & ROI), linee SVG ortogonali, impulsi in movimento e dettaglio tecnico al hover/click.
-- **i18n** — italiano predefinito, inglese dal selettore IT/EN.
+- **Movimento GSAP** — Lenis, ScrollTrigger, tilt 3D con sheen, bobbing dei chip, parallax, reveal a stagger, marquee e cleanup con `gsap.context()`. `prefers-reduced-motion: reduce` salta tween e Lenis; un failsafe toglie `html.lp-motion` se il JS non parte.
+- **Architettura UML** — sezione `#architettura` con cinque nodi (Prospezione IA → CRM & Segmenti → Motore Automazioni → Omnichannel & Calendar → Risultati & ROI), linee SVG tratteggiate, impulsi in movimento, ciclo automatico del modulo attivo ogni 3,5s e dettaglio tecnico al hover/click.
+- **Wordmark** — knockout SVG `CTRL® BUSINESS` con riempimento liquido viola (gradiente CSS + shader WebGL2), nello stesso impianto di CTRL Quotes.
+- **Ritmo editoriale** — hero con showcase 3D a sinistra e copy a destra; manifesto e UML centrati; bento e vetrina dashboard in split; passi allineati a destra; prezzi e CTA centrati; FAQ a due colonne invertite.
+- **i18n** — italiano predefinito, inglese dal selettore IT/EN. Titolo hero: `TROVA` / `nuovi clienti` (EN: `FIND` / `new clients`).
 
 ## Redesign visivo
 

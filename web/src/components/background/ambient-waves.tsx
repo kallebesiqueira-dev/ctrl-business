@@ -83,28 +83,28 @@ export function AmbientWaves({ variant = "auth" }: { variant?: "auth" | "panel" 
   return (
     <div className="ambient-waves" aria-hidden>
       <LineWaves
-        color1={tint(BRAND, landing ? 0.42 : 0.55)}
-        color2={tint(BRAND, landing ? 0.22 : 0.3)}
-        color3={tint(BRAND, landing ? 0.58 : 0.75)}
-        speed={panel || landing ? 0.2 : 0.3}
-        lineCount={panel || landing ? (env.mobile ? 16 : 42) : env.mobile ? 22 : 72}
+        color1={landing ? "#c4b5fd" : tint(BRAND, 0.55)}
+        color2={landing ? "#7c3aed" : tint(BRAND, 0.3)}
+        color3={landing ? "#a855f7" : tint(BRAND, 0.75)}
+        speed={landing ? 0.28 : panel ? 0.22 : 0.3}
+        lineCount={landing ? (env.mobile ? 22 : 64) : panel ? (env.mobile ? 16 : 48) : env.mobile ? 22 : 72}
         maxDevicePixelRatio={panel || landing ? 1.25 : 1.5}
-        lineWidth={1.3}
+        lineWidth={landing ? 1.45 : 1.3}
         highlight={1}
         warpIntensity={1}
         rotation={-33}
         enableMouseInteraction={!panel && !landing}
         colorCycleSpeed={1}
         glow={0.18}
-        brightness={1}
+        brightness={landing ? 1.15 : 1}
         highlightWidth={1}
         warpScale={1}
         edgeFade={0}
         mouseInfluence={panel || landing ? 0 : 2}
         clickRipple={!panel && !landing}
         intro
-        lightMode
-        opacity={landing ? 0.2 : panel ? 0.22 : 0.45}
+        lightMode={!landing}
+        opacity={landing ? 0.46 : panel ? 0.22 : 0.45}
       />
     </div>
   );
