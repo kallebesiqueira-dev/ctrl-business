@@ -86,7 +86,10 @@ export function DonutChart({
   const cy = 75;
   const strokeW = 26;
   const circumference = 2 * Math.PI * r;
-  let offset = 0;
+  const dashes = segments.map((s) => (s.value / total) * circumference);
+  const offsets = dashes.map((_, i) =>
+    dashes.slice(0, i).reduce((a, b) => a + b, 0)
+  );
 
   return (
     <div className="flex flex-wrap items-center gap-6">
@@ -96,26 +99,20 @@ export function DonutChart({
         role="img"
         aria-label={segments.map((s) => `${s.label}: ${s.value}`).join(", ")}
       >
-        {segments.map((s, i) => {
-          const frac = s.value / total;
-          const dash = frac * circumference;
-          const el = (
-            <circle
-              key={s.label}
-              cx={cx}
-              cy={cy}
-              r={r}
-              fill="none"
-              stroke={DONUT_COLORS[i % DONUT_COLORS.length]}
-              strokeWidth={strokeW}
-              strokeDasharray={`${dash} ${circumference - dash}`}
-              strokeDashoffset={-offset}
-              transform={`rotate(-90 ${cx} ${cy})`}
-            />
-          );
-          offset += dash;
-          return el;
-        })}
+        {segments.map((s, i) => (
+          <circle
+            key={s.label}
+            cx={cx}
+            cy={cy}
+            r={r}
+            fill="none"
+            stroke={DONUT_COLORS[i % DONUT_COLORS.length]}
+            strokeWidth={strokeW}
+            strokeDasharray={`${dashes[i]} ${circumference - dashes[i]}`}
+            strokeDashoffset={-offsets[i]}
+            transform={`rotate(-90 ${cx} ${cy})`}
+          />
+        ))}
         <text
           x={cx}
           y={cy + 5}
