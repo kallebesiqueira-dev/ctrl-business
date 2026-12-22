@@ -347,10 +347,18 @@ html.lp-motion .lp-page {
 }
 
 .lp-nav-shell.is-collapsed .lp-nav-cluster {
+  position: absolute;
+  width: 0;
   max-width: 0;
   opacity: 0;
   margin: 0;
   pointer-events: none;
+}
+
+.lp-nav-logo,
+.lp-logo-chip {
+  flex: 0 0 auto;
+  flex-shrink: 0;
 }
 
 .lp-logo-chip {
@@ -365,7 +373,9 @@ html.lp-motion .lp-page {
 .lp-nav-logo img,
 .lp-logo-chip img {
   width: auto;
+  max-width: none;
   height: 32px;
+  flex-shrink: 0;
 }
 
 .lp-nav nav {
@@ -393,6 +403,7 @@ html.lp-motion .lp-page {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex: 0 0 auto;
 }
 
 .lp-nav-login {

@@ -62,7 +62,7 @@ export function LandingNav({
       shell?.classList.remove("is-collapsed");
       nav.style.width = "max-content";
       cluster.style.display = "none";
-      const closed = Math.ceil(nav.getBoundingClientRect().width);
+      const closed = Math.ceil(Math.max(nav.getBoundingClientRect().width, nav.scrollWidth));
       cluster.style.display = "";
       nav.style.width = "100%";
       const open = Math.ceil(nav.getBoundingClientRect().width);
