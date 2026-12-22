@@ -329,14 +329,6 @@ a:hover .ui-nudge {
   transform: translateY(0) scale(0.985);
 }
 
-.home-stat-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: linear-gradient(90deg, #7c3aed, #c4b5fd 55%, transparent);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .journey-wire-flow,
   .journey-wire-pulse,
