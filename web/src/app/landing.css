@@ -583,7 +583,42 @@ html.lp-motion .lp-page {
 .lp-bands {
   position: relative;
   z-index: 2;
-  margin-top: -18px;
+  margin-top: -28px;
+  overflow: hidden;
+}
+
+.lp-wave {
+  width: 100%;
+  line-height: 0;
+}
+
+.lp-wave svg {
+  display: block;
+  width: 100%;
+  height: 118px;
+}
+
+.lp-wave-band {
+  fill: none;
+  stroke: #111827;
+  stroke-width: 58;
+  stroke-linecap: round;
+}
+
+.lp-wave.is-violet .lp-wave-band {
+  stroke: #7c3aed;
+}
+
+.lp-wave-text {
+  fill: #fff;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lp-wave.is-plain .lp-wave-text {
+  fill: #f8f7fc;
 }
 
 .lp-band {
@@ -756,10 +791,183 @@ html.lp-motion .lp-page {
   line-height: 1.55;
 }
 
+.lp-flagship {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 18px;
+  padding: 28px 12px 8px;
+}
+
+.lp-flagship-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 420px;
+}
+
+.lp-flagship-copy h3 {
+  margin: 0 0 10px;
+  font-size: clamp(32px, 3.4vw, 48px);
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.lp-flagship-copy p {
+  margin: 0;
+  color: var(--lp-muted);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.lp-flagship-stat {
+  display: inline-flex;
+  margin-top: 16px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #efeafc;
+  color: #5b21b6;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.lp-flagship-copy img {
+  width: min(100%, 340px);
+  height: auto;
+  margin-top: 8px;
+  object-fit: contain;
+}
+
+.lp-phone3d {
+  --phone-x: 0deg;
+  --phone-y: 0deg;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  min-height: 560px;
+  display: grid;
+  place-items: center;
+}
+
+.lp-phone3d-orbit {
+  position: relative;
+  transform-style: preserve-3d;
+  animation: lp-phone-orbit 7.5s ease-in-out infinite;
+}
+
+.lp-phone3d.is-hot .lp-phone3d-orbit {
+  animation: none;
+  transform: rotateX(var(--phone-x)) rotateY(var(--phone-y));
+}
+
+.lp-phone3d-body {
+  position: relative;
+  width: 248px;
+  padding: 12px 10px 14px;
+  border-radius: 38px;
+  background: #111827;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  transform-style: preserve-3d;
+  box-shadow: 10px 18px 0 #0b0d12, 0 24px 40px rgb(17 24 39 / 0.18);
+}
+
+.lp-phone3d-edge {
+  position: absolute;
+  inset: 10px -7px 10px auto;
+  width: 8px;
+  border-radius: 0 8px 8px 0;
+  background: #1f2937;
+  transform: translateZ(-8px);
+}
+
+.lp-phone3d-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+}
+
+.lp-phone-pill {
+  position: absolute;
+  z-index: 2;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--lp-line);
+  color: #111827;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 10px 24px rgb(17 24 39 / 0.08);
+  transform: translateZ(32px);
+}
+
+.lp-phone-pill.is-1 { top: 42px; left: -28px; }
+.lp-phone-pill.is-2 { top: 46%; right: -36px; }
+.lp-phone-pill.is-3 { bottom: 54px; left: -18px; }
+
+@keyframes lp-phone-orbit {
+  0%, 100% { transform: rotateY(-16deg) rotateX(7deg) translateY(0); }
+  50% { transform: rotateY(14deg) rotateX(-5deg) translateY(-16px); }
+}
+
+.lp-tilt3d {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --sheen-x: 50%;
+  --sheen-y: 50%;
+  position: relative;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  height: 100%;
+  overflow: visible;
+}
+
+.lp-tilt3d-inner {
+  height: 100%;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out;
+}
+
+.lp-tilt3d-sheen {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  background: linear-gradient(115deg, transparent 32%, rgb(255 255 255 / 0.28) 50%, transparent 68%);
+  background-position: var(--sheen-x) var(--sheen-y);
+  transition: opacity 0.2s ease;
+}
+
+.lp-tilt3d.is-tilting .lp-tilt3d-sheen {
+  opacity: 1;
+}
+
+.lp-tilt3d .lp-num,
+.lp-tilt3d .lp-tilt-pill,
+.lp-tilt3d h3,
+.lp-tilt3d .lp-uml-icon,
+.lp-tilt3d .lp-plan-name {
+  transform: translateZ(24px);
+}
+
 .lp-bento {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 16px;
+}
+
+.lp-bento .lp-tilt3d {
+  grid-column: span 4;
+}
+
+.lp-step-slot {
+  list-style: none;
+}
+
+.lp-step-grid .lp-step-slot {
+  min-width: 0;
 }
 
 .lp-tile {
@@ -1063,6 +1271,28 @@ html.lp-motion .lp-page {
   stroke: #7c3aed;
 }
 
+.lp-uml-tilt {
+  flex: 1 1 0;
+  min-width: 0;
+  align-self: stretch;
+}
+
+.lp-uml-tilt .lp-tilt3d-inner,
+.lp-uml-node {
+  height: 100%;
+}
+
+.lp-uml-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin: 0 0 10px;
+  border-radius: 12px;
+  background: #efeafc;
+  color: #6d28d9;
+}
+
 .lp-uml-node {
   display: flex;
   flex-direction: column;
@@ -1072,7 +1302,7 @@ html.lp-motion .lp-page {
   border-radius: 18px;
   padding: 14px 12px 16px;
   cursor: pointer;
-  min-height: 228px;
+  min-height: 268px;
   height: auto;
   align-self: stretch;
   flex: 1 1 0;
@@ -1712,8 +1942,13 @@ html.lenis body {
   .lp-showcase-panel,
   .lp-faq-grid,
   .lp-plans,
-  .lp-step-grid {
+  .lp-step-grid,
+  .lp-flagship {
     grid-template-columns: 1fr;
+  }
+
+  .lp-bento .lp-tilt3d {
+    grid-column: span 12;
   }
 
   .lp-hero-copy {
@@ -1734,6 +1969,7 @@ html.lenis body {
     gap: 10px;
   }
 
+  .lp-uml-tilt,
   .lp-uml-node {
     flex: 0 0 auto;
     width: 100%;
@@ -1824,8 +2060,8 @@ html.lenis body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lp-band-inner,
-  .lp-band-row span,
+  .lp-wave,
+  .lp-phone3d-orbit,
   .lp-badge-ring,
   .lp-uml-flow,
   .lp-uml-progress span,

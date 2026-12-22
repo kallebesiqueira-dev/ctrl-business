@@ -11,6 +11,9 @@ import { EngineeringFlow } from "./engineering-flow";
 import { PricingPlans } from "./pricing";
 import { Faq } from "./faq";
 import { FooterWordmark } from "./footer-wordmark";
+import { Phone3D } from "./phone-3d";
+import { Tilt3D } from "./tilt-3d";
+import { WaveMarquee } from "./wave-marquee";
 
 function Lines({ lines }: { lines: ReactNode[] }) {
   return (
@@ -35,8 +38,6 @@ function Words({ text }: { text: string }) {
     </>
   );
 }
-
-const BAND_COPIES = 8;
 
 function Squiggle() {
   return (
@@ -64,28 +65,6 @@ function FaqStamp({ text }: { text: string }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/images/ctrl-business-icon.png" alt="" width={72} height={72} />
       </span>
-    </div>
-  );
-}
-
-function Band({ items, tone, reverse = false }: { items: string[]; tone: "plain" | "violet"; reverse?: boolean }) {
-  const row = (hidden: boolean, copy: number) => (
-    <div className="lp-band-row" aria-hidden={hidden || undefined}>
-      {items.map((item, index) => (
-        <span key={`${copy}-${item}`} className={`is-wave-${index % 6}`}>
-          {item}
-          <i>✺</i>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <div className={`lp-band is-${tone}${reverse ? " is-reverse" : ""}`}>
-      <div className="lp-band-track">
-        <div className="lp-band-inner">
-          {Array.from({ length: BAND_COPIES }, (_, copy) => row(copy > 0, copy))}
-        </div>
-      </div>
     </div>
   );
 }
@@ -160,8 +139,7 @@ export async function Landing() {
           <div className="lp-hero-inner" id="contenuto">
             <div className="lp-hero-stage">
               <div className="lp-float lp-float-shot" data-depth="1">
-                <div className="lp-tilt lp-frame">
-                  <div className="lp-frame-sheen" aria-hidden="true" />
+                <Tilt3D className="lp-tilt lp-frame" max={12}>
                   <div className="lp-frame-bar">
                     <span />
                     <span />
@@ -170,7 +148,7 @@ export async function Landing() {
                   </div>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={SHOTS.home} alt="" width={1440} height={900} />
-                </div>
+                </Tilt3D>
               </div>
               <div className="lp-float lp-float-chip" data-depth="1.8">
                 <div className="lp-toast">
@@ -242,8 +220,8 @@ export async function Landing() {
         </section>
 
         <div className="lp-bands" aria-hidden="true">
-          <Band items={t.raw("bands.a") as string[]} tone="plain" />
-          <Band items={t.raw("bands.b") as string[]} tone="violet" reverse />
+          <WaveMarquee items={t.raw("bands.a") as string[]} tone="plain" />
+          <WaveMarquee items={t.raw("bands.b") as string[]} tone="violet" reverse />
         </div>
 
         <section className="lp-manifesto" aria-label={t("manifesto.eyebrow")}>
@@ -288,26 +266,18 @@ export async function Landing() {
               </div>
               <p className="lp-lead">{t("hero.subtitle")}</p>
             </div>
+            <div className="lp-flagship" data-reveal="">
+              <Phone3D src="/images/landing-mobile-app.png" pills={t.raw("bentoShowcase.pills") as string[]} />
+              <div className="lp-flagship-copy">
+                <p className="lp-tile-tag">{t("bentoShowcase.kicker")}</p>
+                <h3>{t("bentoShowcase.title")}</h3>
+                <p>{t("bentoShowcase.text")}</p>
+                <span className="lp-flagship-stat">{t("bentoShowcase.stat")}</span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/landing-bento-woman.webp" alt="" width={1278} height={1231} />
+              </div>
+            </div>
             <div className="lp-bento">
-              <article className="lp-tile is-dark is-wide is-phone" data-reveal="">
-                <p className="lp-tile-tag">{t("maps.title")}</p>
-                <h3>{t("qualification.title")}</h3>
-                <p>{t("maps.text")}</p>
-                <div className="lp-phone" aria-hidden="true">
-                  <span className="lp-phone-island" />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/images/landing-mobile-app.png" alt="" width={390} height={844} />
-                </div>
-              </article>
-              <article className="lp-tile is-violet is-narrow is-portrait" data-reveal="">
-                <p className="lp-tile-tag">{t("communication.title")}</p>
-                <h3>{t("segments.title")}</h3>
-                <p>{t("communication.text")}</p>
-                <div className="lp-tile-portrait">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/images/landing-bento-woman.webp" alt="" width={1278} height={1231} />
-                </div>
-              </article>
               {(
                 [
                   { title: t("results.title"), text: t("results.text") },
@@ -315,17 +285,19 @@ export async function Landing() {
                   { title: t("flow.title"), text: t("flow.subtitle") },
                 ] as const
               ).map((card, index) => (
-                <article key={card.title} className="lp-tile is-third lp-feature-card" data-reveal="">
-                  <div className="lp-feature-top">
-                    <span className={`lp-num is-${index + 1}`}>{String(index + 1).padStart(2, "0")}</span>
-                    <span className="lp-tilt-pill">
-                      <i />
-                      {(t.raw("bentoCards") as Array<{ tag: string }>)[index]?.tag}
-                    </span>
-                  </div>
-                  <h3>{card.title}</h3>
-                  <p>{card.text}</p>
-                </article>
+                <Tilt3D key={card.title} className="lp-tile is-third lp-feature-card" >
+                  <article data-reveal="">
+                    <div className="lp-feature-top">
+                      <span className={`lp-num is-${index + 1}`}>{String(index + 1).padStart(2, "0")}</span>
+                      <span className="lp-tilt-pill">
+                        <i />
+                        {(t.raw("bentoCards") as Array<{ tag: string }>)[index]?.tag}
+                      </span>
+                    </div>
+                    <h3>{card.title}</h3>
+                    <p>{card.text}</p>
+                  </article>
+                </Tilt3D>
               ))}
             </div>
           </div>
@@ -394,16 +366,20 @@ export async function Landing() {
             </div>
             <ol className="lp-step-grid">
               {[0, 1, 2].map((i) => (
-                <li key={i} className="lp-step" data-reveal="">
-                  <div className="lp-feature-top">
-                    <span className={`lp-num is-${i + 1}`}>{String(i + 1).padStart(2, "0")}</span>
-                    <span className="lp-tilt-pill">
-                      <i />
-                      {(t.raw("howEditorial.tags") as string[])[i]}
-                    </span>
-                  </div>
-                  <h3>{t(`how.steps.${i}.title`)}</h3>
-                  <p>{t(`how.steps.${i}.text`)}</p>
+                <li key={i} className="lp-step-slot">
+                  <Tilt3D className="lp-step">
+                    <div data-reveal="">
+                      <div className="lp-feature-top">
+                        <span className={`lp-num is-${i + 1}`}>{String(i + 1).padStart(2, "0")}</span>
+                        <span className="lp-tilt-pill">
+                          <i />
+                          {(t.raw("howEditorial.tags") as string[])[i]}
+                        </span>
+                      </div>
+                      <h3>{t(`how.steps.${i}.title`)}</h3>
+                      <p>{t(`how.steps.${i}.text`)}</p>
+                    </div>
+                  </Tilt3D>
                 </li>
               ))}
             </ol>

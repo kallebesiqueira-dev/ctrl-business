@@ -278,37 +278,37 @@
         {
           "id": "prospect",
           "tag": "01 · Prospezione",
-          "title": "Google Maps + enrichment",
-          "summary": "Ricerca geografica, fonti pubbliche e scoring IA.",
-          "detail": "Il job di scraping interroga Google Maps, normalizza anagrafiche, arricchisce sito/recensioni/contatti e passa il payload al Qualification Agent. Output: lead grezzi con score 0–100."
+          "title": "Ricerca e Scoring IA",
+          "summary": "Trova aziende su Google Maps, arricchisce i contatti e calcola lo score 0–100.",
+          "detail": "Il motore cerca aziende reali su Google Maps per zona e settore, normalizza le anagrafiche, arricchisce sito, recensioni e contatti e assegna uno score 0–100 prima di passare il lead al CRM."
         },
         {
           "id": "crm",
           "tag": "02 · CRM & Segmenti",
-          "title": "Dedup, Kanban, segmenti",
-          "summary": "Pipeline commerciale e gruppi dinamici.",
-          "detail": "I lead vengono deduplicati per organizzazione, instradati negli stati Kanban e indicizzati per città, settore e punteggio. I segmenti sono filtri persistenti riusati da campagne e automazioni."
+          "title": "Pipeline e Segmenti",
+          "summary": "Organizza ogni lead in Kanban senza duplicati e crea segmenti dinamici.",
+          "detail": "Ogni lead entra una sola volta: il CRM deduplica per organizzazione, lo sposta negli stati Kanban e lo indicizza per città, settore e punteggio. I segmenti restano filtri vivi, riusati da campagne e automazioni."
         },
         {
           "id": "auto",
           "tag": "03 · Automazioni",
-          "title": "Trigger → azione + IA",
-          "summary": "Workflow e Assistente CTRL IA.",
-          "detail": "Ogni evento (lead creato, stato cambiato, messaggio ricevuto) può attivare un workflow. L'Assistente CTRL IA propone testi e prossime azioni; l'esecuzione esterna resta gated dalle autorizzazioni."
+          "title": "Workflow Intelligenti",
+          "summary": "Attiva sequenze automatiche e risposte guidate dall'Assistente CTRL IA.",
+          "detail": "Un lead creato, uno stato cambiato o un messaggio ricevuto può avviare un workflow. L'Assistente CTRL IA propone testi e prossime azioni; ogni invio esterno resta bloccato finché non dai l'autorizzazione."
         },
         {
           "id": "omni",
           "tag": "04 · Omnichannel",
-          "title": "WhatsApp, e-mail, agenda",
-          "summary": "Inbox unica e sync Google Calendar.",
-          "detail": "Le conversazioni WhatsApp ed e-mail convergono nella stessa inbox. Gli appuntamenti si sincronizzano con Google Calendar. I token OAuth restano cifrati lato server."
+          "title": "Contatto Multicanale",
+          "summary": "Gestisci WhatsApp, e-mail e appuntamenti Google Calendar in un'unica inbox.",
+          "detail": "WhatsApp ed e-mail arrivano nella stessa inbox, con suggerimenti IA che aspetti di approvare. Gli appuntamenti si sincronizzano con Google Calendar e i token OAuth restano cifrati sul server."
         },
         {
           "id": "roi",
           "tag": "05 · Risultati & ROI",
-          "title": "Attribuzione e obiettivi",
-          "summary": "Conversione, velocity, target mensili.",
-          "detail": "I risultati aggregano lead generati, qualificati e convertiti, origine, performance campagne e obiettivi mensili. Ogni KPI è calcolato sui dati tenant, non su mock."
+          "title": "Metriche e Conversioni",
+          "summary": "Misura tassi di risposta, velocità della pipeline e ROI reale in tempo reale.",
+          "detail": "La dashboard aggrega lead generati, qualificati e convertiti, origine, performance delle campagne e obiettivi mensili. Ogni KPI è calcolato sui dati reali del tenant, aggiornato in tempo reale."
         }
       ]
     },
@@ -318,6 +318,13 @@
       "title2": "poi",
       "titleAccent": "cresci",
       "tags": ["Una volta sola", "Ricerca IA inclusa", "Score in tempo reale"]
+    },
+    "bentoShowcase": {
+      "kicker": "In tasca",
+      "title": "Il motore, sul telefono.",
+      "text": "Cerca, qualifica e rispondi anche fuori dalla scrivania.",
+      "stat": "App mobile · live",
+      "pills": ["Score 0–100", "Inbox unica", "Pipeline live"]
     },
     "bentoCards": [
       { "tag": "In tempo reale" },

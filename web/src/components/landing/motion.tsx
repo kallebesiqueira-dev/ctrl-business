@@ -188,11 +188,21 @@ export function LandingMotion({ children }: { children: ReactNode }) {
       });
 
       const reveals = q<HTMLElement>("[data-reveal]");
-      gsap.set(reveals, { y: 48, opacity: 0 });
+      gsap.set(reveals, { y: 44, opacity: 0, rotateX: 12, scale: 0.96, transformPerspective: 1200 });
       ScrollTrigger.batch(reveals, {
         start: "top 88%",
         once: true,
-        onEnter: (batch) => gsap.to(batch, { y: 0, opacity: 1, duration: 1, ease: "expo.out", stagger: 0.08, overwrite: true }),
+        onEnter: (batch) =>
+          gsap.to(batch, {
+            y: 0,
+            opacity: 1,
+            rotateX: 0,
+            scale: 1,
+            duration: 1,
+            ease: "expo.out",
+            stagger: 0.08,
+            overwrite: true,
+          }),
       });
 
       q<HTMLElement>("[data-split]").forEach((heading) => {
@@ -240,10 +250,15 @@ export function LandingMotion({ children }: { children: ReactNode }) {
         );
       });
 
-      const bands = q<HTMLElement>(".lp-band-track");
-      const skew = gsap.quickTo(bands, "skewX", { duration: 0.5, ease: "power3" });
-      ScrollTrigger.create({
-        onUpdate: (self) => skew(gsap.utils.clamp(-8, 8, self.getVelocity() / -260)),
+      const waves = q<HTMLElement>(".lp-wave");
+      waves.forEach((wave, index) => {
+        gsap.to(wave, {
+          y: index % 2 ? 8 : -8,
+          duration: 3.2,
+          ease: "sine.inOut",
+          yoyo: true,
+          repeat: -1,
+        });
       });
 
       const pulses = q<SVGCircleElement>(".lp-uml-pulse");

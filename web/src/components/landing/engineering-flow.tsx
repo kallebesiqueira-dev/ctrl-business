@@ -1,6 +1,16 @@
 "use client";
 
 import { Fragment, useEffect, useMemo, useState } from "react";
+import { Layers, MessageSquare, Radar, TrendingUp, Workflow, type LucideIcon } from "lucide-react";
+import { Tilt3D } from "./tilt-3d";
+
+const NODE_ICONS: Record<string, LucideIcon> = {
+  prospect: Radar,
+  crm: Layers,
+  auto: Workflow,
+  omni: MessageSquare,
+  roi: TrendingUp,
+};
 
 export type EngineeringNode = {
   id: string;
@@ -52,8 +62,11 @@ export function EngineeringFlow({
     <div className="lp-uml" onMouseLeave={() => setPaused(false)}>
       <div className="lp-uml-board">
         <div className="lp-uml-nodes">
-          {nodes.map((node, index) => (
+          {nodes.map((node, index) => {
+            const Icon = NODE_ICONS[node.id] ?? Radar;
+            return (
             <Fragment key={node.id}>
+              <Tilt3D className="lp-uml-tilt" max={10}>
               <button
                 type="button"
                 className={`lp-uml-node${node.id === active ? " is-on" : ""}`}
@@ -68,6 +81,9 @@ export function EngineeringFlow({
                     {live}
                   </span>
                 </header>
+                <span className="lp-uml-icon" aria-hidden="true">
+                  <Icon size={18} strokeWidth={2.2} />
+                </span>
                 <div className="lp-uml-copy">
                   <h3>{node.title}</h3>
                   <p>{node.summary}</p>
@@ -77,6 +93,7 @@ export function EngineeringFlow({
                   <span>{output}</span>
                 </div>
               </button>
+              </Tilt3D>
               {index < nodes.length - 1 ? (
                 <svg className="lp-uml-wire" viewBox="0 0 72 28" aria-hidden="true">
                   <circle cx="6" cy="14" r="3.2" fill="#fff" stroke={index === activeIndex || index === activeIndex - 1 ? "#7c3aed" : "#c4b5fd"} strokeWidth="1.6" />
@@ -89,7 +106,8 @@ export function EngineeringFlow({
                 </svg>
               ) : null}
             </Fragment>
-          ))}
+            );
+          })}
         </div>
       </div>
       {current ? (

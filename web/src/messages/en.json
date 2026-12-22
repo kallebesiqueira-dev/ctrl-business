@@ -278,37 +278,37 @@
         {
           "id": "prospect",
           "tag": "01 · Prospecting",
-          "title": "Google Maps + enrichment",
-          "summary": "Geo search, public sources and AI scoring.",
-          "detail": "The scraping job queries Google Maps, normalizes records, enriches website/reviews/contacts and hands the payload to the Qualification Agent. Output: raw leads with a 0–100 score."
+          "title": "Search and AI scoring",
+          "summary": "Finds companies on Google Maps, enriches contacts and calculates a 0–100 score.",
+          "detail": "The engine searches real companies on Google Maps by area and industry, normalizes records, enriches website, reviews and contacts, and assigns a 0–100 score before the lead reaches the CRM."
         },
         {
           "id": "crm",
           "tag": "02 · CRM & Segments",
-          "title": "Dedup, Kanban, segments",
-          "summary": "Sales pipeline and dynamic groups.",
-          "detail": "Leads are deduplicated per organization, routed through Kanban statuses and indexed by city, industry and score. Segments are persistent filters reused by campaigns and automations."
+          "title": "Pipeline and segments",
+          "summary": "Places every lead on a Kanban board without duplicates and builds dynamic segments.",
+          "detail": "Each lead enters once: the CRM deduplicates by organization, moves it through Kanban stages and indexes it by city, industry and score. Segments stay live filters reused by campaigns and automations."
         },
         {
           "id": "auto",
           "tag": "03 · Automations",
-          "title": "Trigger → action + AI",
-          "summary": "Workflows and CTRL AI Assistant.",
-          "detail": "Each event (lead created, status changed, message received) can fire a workflow. The CTRL AI Assistant proposes copy and next actions; external execution stays gated by your authorizations."
+          "title": "Smart workflows",
+          "summary": "Starts automatic sequences and replies guided by the CTRL AI Assistant.",
+          "detail": "A created lead, a status change or an incoming message can start a workflow. The CTRL AI Assistant proposes copy and next actions; every external send stays blocked until you authorize it."
         },
         {
           "id": "omni",
           "tag": "04 · Omnichannel",
-          "title": "WhatsApp, email, calendar",
-          "summary": "Unified inbox and Google Calendar sync.",
-          "detail": "WhatsApp and email conversations land in the same inbox. Appointments sync with Google Calendar. OAuth tokens stay encrypted on the server."
+          "title": "Multichannel outreach",
+          "summary": "Handles WhatsApp, email and Google Calendar appointments in one inbox.",
+          "detail": "WhatsApp and email land in the same inbox, with AI suggestions that wait for your approval. Appointments sync with Google Calendar, and OAuth tokens stay encrypted on the server."
         },
         {
           "id": "roi",
           "tag": "05 · Results & ROI",
-          "title": "Attribution and goals",
-          "summary": "Conversion, velocity, monthly targets.",
-          "detail": "Results aggregate generated, qualified and converted leads, source, campaign performance and monthly goals. Every KPI is computed from tenant data."
+          "title": "Metrics and conversions",
+          "summary": "Tracks reply rates, pipeline speed and real ROI in real time.",
+          "detail": "The dashboard aggregates generated, qualified and converted leads, source, campaign performance and monthly goals. Every KPI is computed from live tenant data."
         }
       ]
     },
@@ -318,6 +318,13 @@
       "title2": "then",
       "titleAccent": "grow",
       "tags": ["One-time setup", "AI search included", "Real-time score"]
+    },
+    "bentoShowcase": {
+      "kicker": "In your pocket",
+      "title": "The engine, on your phone.",
+      "text": "Search, qualify and reply even away from your desk.",
+      "stat": "Mobile app · live",
+      "pills": ["Score 0–100", "One inbox", "Live pipeline"]
     },
     "bentoCards": [
       { "tag": "Real-time" },

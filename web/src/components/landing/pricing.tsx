@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
+import { Tilt3D } from "./tilt-3d";
 
 export type LandingPlan = {
   id: "free" | "pro" | "premium";
@@ -22,7 +23,8 @@ export function PricingPlans({
   return (
     <div className="lp-plans">
       {plans.map((plan) => (
-        <article key={plan.id} className={`lp-plan${plan.id === "pro" ? " is-pro" : ""}`} data-reveal="">
+        <Tilt3D key={plan.id} className={`lp-plan${plan.id === "pro" ? " is-pro" : ""}`}>
+        <article data-reveal="">
           <p className="lp-plan-name">
             {plan.name}
             {plan.id === "pro" ? <span className="lp-plan-tag">{popular}</span> : null}
@@ -46,6 +48,7 @@ export function PricingPlans({
             </span>
           </Link>
         </article>
+        </Tilt3D>
       ))}
     </div>
   );

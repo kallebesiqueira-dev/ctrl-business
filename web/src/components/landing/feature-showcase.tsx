@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import gsap from "gsap";
+import { Tilt3D } from "./tilt-3d";
 
 export type ShowcaseTab = {
   id: string;
@@ -60,16 +61,18 @@ export function FeatureShowcase({ tabs }: { tabs: ShowcaseTab[] }) {
             <h3>{current.title}</h3>
             <p className="lp-lead">{current.text}</p>
           </div>
-          <div className="lp-tilt lp-frame" data-reveal="" data-speed="0.35">
-            <div className="lp-frame-bar">
-              <span />
-              <span />
-              <span />
-              <p>business.ctrl / {current.label}</p>
+          <Tilt3D className="lp-tilt lp-frame" max={12}>
+            <div data-reveal="" data-speed="0.35">
+              <div className="lp-frame-bar">
+                <span />
+                <span />
+                <span />
+                <p>business.ctrl / {current.label}</p>
+              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={current.src} alt={current.title} width={1440} height={900} />
             </div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={current.src} alt={current.title} width={1440} height={900} />
-          </div>
+          </Tilt3D>
         </div>
       ) : null}
     </div>
