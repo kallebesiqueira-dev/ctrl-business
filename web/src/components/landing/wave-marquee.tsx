@@ -2,8 +2,10 @@
 
 import { useEffect, useRef } from "react";
 
-const WAVE =
-  "M-80 78 C 80 18, 200 138, 360 78 S 640 18, 800 78 S 1080 138, 1240 78 S 1520 18, 1680 78";
+const WAVE_RISE =
+  "M-80 100 C 80 42, 200 158, 360 100 S 640 42, 800 100 S 1080 158, 1240 100 S 1520 42, 1680 100";
+const WAVE_FALL =
+  "M-80 100 C 80 158, 200 42, 360 100 S 640 158, 800 100 S 1080 42, 1240 100 S 1520 158, 1680 100";
 
 export function WaveMarquee({
   items,
@@ -17,6 +19,7 @@ export function WaveMarquee({
   const phrase = `${items.join("   ✺   ")}   ✺   `;
   const text = phrase.repeat(8);
   const pathId = `lp-wave-${tone}`;
+  const wave = tone === "violet" ? WAVE_FALL : WAVE_RISE;
   const ref = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
@@ -26,11 +29,11 @@ export function WaveMarquee({
 
   return (
     <div className={`lp-wave is-${tone}${reverse ? " is-reverse" : ""}`}>
-      <svg ref={ref} viewBox="0 0 1600 156" preserveAspectRatio="none" aria-hidden="true">
+      <svg ref={ref} viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true">
         <defs>
-          <path id={pathId} d={WAVE} />
+          <path id={pathId} d={wave} />
         </defs>
-        <path className="lp-wave-band" d={WAVE} />
+        <path className="lp-wave-band" d={wave} />
         <text className="lp-wave-text">
           <textPath href={`#${pathId}`} startOffset={reverse ? "-40%" : "0%"}>
             {text}

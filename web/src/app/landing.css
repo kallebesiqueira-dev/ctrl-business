@@ -583,25 +583,38 @@ html.lp-motion .lp-page {
 .lp-bands {
   position: relative;
   z-index: 2;
-  margin-top: -28px;
-  overflow: hidden;
+  height: 196px;
+  margin-top: -36px;
+  overflow: visible;
 }
 
 .lp-wave {
+  position: absolute;
+  inset: 0;
   width: 100%;
   line-height: 0;
+}
+
+.lp-wave.is-plain {
+  z-index: 1;
+}
+
+.lp-wave.is-violet {
+  z-index: 2;
+  filter: drop-shadow(0 5px 0 rgb(17 24 39 / 0.28));
 }
 
 .lp-wave svg {
   display: block;
   width: 100%;
-  height: 118px;
+  height: 196px;
+  overflow: visible;
 }
 
 .lp-wave-band {
   fill: none;
   stroke: #111827;
-  stroke-width: 58;
+  stroke-width: 54;
   stroke-linecap: round;
 }
 
