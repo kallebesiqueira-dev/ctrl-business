@@ -5,7 +5,7 @@ import { ArrowUpRight, BellRing, Check, Mail, Smartphone, Zap, type LucideIcon }
 import { AmbientWaves } from "@/components/background/ambient-waves";
 import { Logo } from "@/components/brand/logo";
 import { LandingMotion, landingBootScript } from "./motion";
-import { LandingLangSwitch } from "./lang-switch";
+import { LandingNav } from "./landing-nav";
 import { FeatureShowcase } from "./feature-showcase";
 import { EngineeringFlow } from "./engineering-flow";
 import { PricingPlans } from "./pricing";
@@ -14,7 +14,6 @@ import { FooterWordmark } from "./footer-wordmark";
 import { Phone3D } from "./phone-3d";
 import { Tilt3D } from "./tilt-3d";
 import { WaveMarquee } from "./wave-marquee";
-import { LandingMobileNav } from "./mobile-nav";
 
 const FLAGSHIP_ICONS: Record<string, LucideIcon> = {
   zap: Zap,
@@ -136,49 +135,23 @@ export async function Landing() {
         {t("skip")}
       </a>
       <div className="lp-page" id="top">
+        <LandingNav
+          links={[
+            { href: "#funzionalita", label: t("nav.features") },
+            { href: "#architettura", label: t("nav.engineering") },
+            { href: "#come-funziona", label: t("nav.how") },
+            { href: "#pricing", label: t("nav.pricing") },
+            { href: "#faq", label: t("nav.faq") },
+          ]}
+          login={tc("login")}
+          cta={tc("getStarted")}
+          menuLabel={t("nav.menu")}
+          closeLabel={t("nav.close")}
+        />
         <section className="lp-hero" aria-labelledby="lp-hero-title">
           <div className="lp-hero-waves">
             <AmbientWaves variant="landing" />
           </div>
-          <header className="lp-nav">
-            <Link href="#top" className="lp-nav-logo" aria-label="CTRL Business">
-              <span className="lp-logo-chip">
-                <Logo />
-              </span>
-            </Link>
-            <nav aria-label="Sezioni">
-              <a href="#funzionalita">{t("nav.features")}</a>
-              <a href="#architettura">{t("nav.engineering")}</a>
-              <a href="#come-funziona">{t("nav.how")}</a>
-              <a href="#pricing">{t("nav.pricing")}</a>
-              <a href="#faq">{t("nav.faq")}</a>
-            </nav>
-            <div className="lp-nav-actions">
-              <LandingLangSwitch />
-              <Link href="/login" className="lp-nav-login" data-lp-leave="">
-                {tc("login")}
-              </Link>
-              <Link href="/register" className="lp-btn lp-btn-violet lp-btn-sm" data-lp-leave="">
-                <span>{tc("getStarted")}</span>
-                <span className="lp-btn-icon" aria-hidden="true">
-                  <ArrowUpRight size={16} strokeWidth={2.4} />
-                </span>
-              </Link>
-            </div>
-            <LandingMobileNav
-              links={[
-                { href: "#funzionalita", label: t("nav.features") },
-                { href: "#architettura", label: t("nav.engineering") },
-                { href: "#come-funziona", label: t("nav.how") },
-                { href: "#pricing", label: t("nav.pricing") },
-                { href: "#faq", label: t("nav.faq") },
-              ]}
-              login={tc("login")}
-              cta={tc("getStarted")}
-              menuLabel={t("nav.menu")}
-              closeLabel={t("nav.close")}
-            />
-          </header>
 
           <div className="lp-hero-inner" id="contenuto">
             <div className="lp-hero-stage">

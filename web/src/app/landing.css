@@ -42,6 +42,14 @@ html.lp-motion .lp-page {
   position: relative;
 }
 
+#funzionalita,
+#architettura,
+#come-funziona,
+#pricing,
+#faq {
+  scroll-margin-top: 96px;
+}
+
 .lp-display,
 .lp-hero h1 {
   margin: 0;
@@ -262,6 +270,7 @@ html.lp-motion .lp-page {
     radial-gradient(80% 70% at 78% 18%, rgb(109 40 217 / 0.38) 0%, transparent 58%),
     linear-gradient(165deg, #07060f 0%, #12081f 42%, #1a0b33 72%, #0b0714 100%);
   min-height: calc(max(680px, 100svh) + 132px);
+  padding-top: 92px;
   padding-bottom: 196px;
   color: #fff;
   isolation: isolate;
@@ -283,21 +292,65 @@ html.lp-motion .lp-page {
   inset: 0;
 }
 
+.lp-nav-shell {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  z-index: 60;
+  width: var(--lp-wrap);
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  transition: opacity 0.35s var(--lp-ease), transform 0.35s var(--lp-ease);
+}
+
+.lp-nav-shell.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, -18px);
+  pointer-events: none;
+}
+
 .lp-nav {
   z-index: 10;
-  width: var(--lp-wrap);
-  backdrop-filter: blur(16px) saturate(140%);
-  background: rgb(255 255 255 / 0.08);
+  width: 100%;
+  backdrop-filter: blur(18px) saturate(140%);
+  background: rgb(16 10 32 / 0.78);
   border: 1px solid rgb(255 255 255 / 0.16);
   border-radius: 999px;
+  box-shadow: 0 12px 32px rgb(8 6 18 / 0.18);
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
   min-height: 64px;
-  margin: 18px auto 0;
   padding: 8px 10px 8px 18px;
   position: relative;
+  pointer-events: auto;
+  color: #fff;
+  transition: width 0.48s var(--lp-ease), padding 0.48s var(--lp-ease), gap 0.48s var(--lp-ease);
+}
+
+.lp-nav-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  transition: opacity 0.28s var(--lp-ease), max-width 0.48s var(--lp-ease), margin 0.48s var(--lp-ease);
+  max-width: 860px;
+}
+
+.lp-nav-shell.is-collapsed .lp-nav {
+  gap: 10px;
+  padding-inline: 10px 8px;
+}
+
+.lp-nav-shell.is-collapsed .lp-nav-cluster {
+  max-width: 0;
+  opacity: 0;
+  margin: 0;
+  pointer-events: none;
 }
 
 .lp-logo-chip {
@@ -344,6 +397,7 @@ html.lp-motion .lp-page {
   padding: 10px 14px;
   font-size: 15px;
   font-weight: 700;
+  color: #fff;
 }
 
 .lp-nav-login:hover {
@@ -1523,7 +1577,12 @@ html.lp-motion .lp-page {
 .lp-mobile-menu {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: 80;
+}
+
+.lp-mobile-panel a {
+  color: inherit;
+  text-decoration: none;
 }
 
 .lp-mobile-backdrop {
@@ -2449,9 +2508,10 @@ html.lenis body {
     flex-wrap: nowrap;
     gap: 8px;
     padding: 8px 8px 8px 10px;
+    width: 100% !important;
   }
 
-  .lp-nav > nav,
+  .lp-nav-cluster,
   .lp-nav-actions {
     display: none;
   }
@@ -2662,6 +2722,7 @@ html.lenis body {
 
   .lp-hero {
     min-height: auto;
+    padding-top: 84px;
     padding-bottom: 168px;
   }
 
@@ -2774,7 +2835,10 @@ html.lenis body {
   .lp-btn::after,
   .lp-tile,
   .lp-uml-node,
-  .lp-plan {
+  .lp-plan,
+  .lp-nav,
+  .lp-nav-shell,
+  .lp-nav-cluster {
     animation: none !important;
     transition: none !important;
   }

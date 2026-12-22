@@ -76,7 +76,7 @@ export function LandingMotion({ children }: { children: ReactNode }) {
         const node = document.querySelector(target);
         if (!node) return;
         event.preventDefault();
-        lenis.scrollTo(node as HTMLElement, { offset: -12, duration: 1.2 });
+        lenis.scrollTo(node as HTMLElement, { offset: -96, duration: 1.2 });
         history.replaceState(null, "", target);
       };
       el.addEventListener("click", onAnchor);
@@ -86,7 +86,7 @@ export function LandingMotion({ children }: { children: ReactNode }) {
         onStart: () => html.classList.remove("lp-motion"),
       });
       intro
-        .from(q(".lp-nav"), { y: -40, opacity: 0, duration: 0.9 }, 0)
+        .from(q(".lp-nav"), { y: -40, opacity: 0, duration: 0.9, clearProps: "transform" }, 0)
         .from(q(".lp-hero-kicker"), { y: 20, opacity: 0, duration: 0.8 }, 0.1)
         .from(q(".lp-hero h1 .lp-line > span"), { yPercent: 110, duration: 1.15, stagger: 0.1 }, 0.12)
         .from(q(".lp-hero h1 .lp-serif"), { scale: 0.86, rotate: -6, opacity: 0, duration: 0.9, ease: "back.out(1.8)" }, 0.42)
