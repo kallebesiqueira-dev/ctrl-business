@@ -334,6 +334,10 @@
       "title1": "Your next",
       "title2": "customer",
       "titleAccent": "is found"
+    },
+    "footer": {
+      "terms": "Terms",
+      "privacy": "Privacy"
     }
   },
   "auth": {
@@ -1215,5 +1219,22 @@
       "INSUFFICIENT_CREDITS": "Insufficient AI credits.",
       "AGENT_FAILED": "The agent could not write the campaign. No credits charged."
     }
+  },
+  "legal": {
+    "back": "Back to home",
+    "privacyTitle": "Privacy",
+    "privacyLead": "CTRL Business processes account data and the business data needed to run the service, in line with GDPR and data minimization.",
+    "privacyBody": [
+      "Controller: CTRL® Agency, Aosta, Aosta Valley, Italy. Contacts: vendite@ctrlagency.dev and amministrazione@ctrlagency.dev.",
+      "We collect registration data, business leads from public sources such as Google Maps, and the content you add in the platform. We do not sell this data.",
+      "You can export account data from Settings and request deletion from the Privacy Center. For requests write to vendite@ctrlagency.dev."
+    ],
+    "termsTitle": "Terms",
+    "termsLead": "These terms describe the use of CTRL Business, a CTRL® Agency product.",
+    "termsBody": [
+      "The account is personal. You are responsible for credentials and for the content you upload or send through the platform.",
+      "Artificial intelligence prepares searches, scores and message drafts. External sends stay subject to the authorizations you configure.",
+      "Free, Pro and Premium plans and their limits are those shown on the pricing section. You can stop using the service and delete the account from settings."
+    ]
   }
 }

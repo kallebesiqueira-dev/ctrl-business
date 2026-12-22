@@ -433,28 +433,22 @@ export async function Landing() {
               <span className="lp-logo-chip">
                 <Logo />
               </span>
-              <p>{tc("footerTagline")}</p>
-              <p>CTRL® — Dall&apos;identità al prodotto. Aosta, Valle d&apos;Aosta, Italia.</p>
               <a className="lp-footer-mail" href="mailto:vendite@ctrlagency.dev">
                 <Mail size={16} /> vendite@ctrlagency.dev
               </a>
             </div>
-            <nav aria-label="CTRL Agency" className="lp-footer-links">
-              <a href="https://ctrlagency.dev" target="_blank" rel="noopener noreferrer">
-                CTRL Agency
-              </a>
+            <nav aria-label="Footer" className="lp-footer-links">
               <a href="/login" data-lp-leave="">
                 {tc("login")}
               </a>
+              <a href="/termini">{t("footer.terms")}</a>
+              <a href="/privacy">{t("footer.privacy")}</a>
             </nav>
           </div>
           <div className="lp-wrap lp-footer-bottom">
             <span>
-              © {year} CTRL® Agency. {tc("allRightsReserved")}
+              © {year} CTRL® Business. {tc("allRightsReserved")}
             </span>
-            <a href="https://www.ctrlagency.dev" target="_blank" rel="noopener noreferrer">
-              by CTRL® Agency
-            </a>
           </div>
           <FooterWordmark />
         </footer>

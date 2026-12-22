@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
 const VERT = `#version 300 es
 const vec2 corners[3] = vec2[3](vec2(-1.0,-1.0), vec2(3.0,-1.0), vec2(-1.0,3.0));
@@ -12,6 +12,9 @@ precision highp float;
 uniform vec2 uRes;
 uniform float uTime;
 uniform vec2 uMouse;
+uniform float uHover;
+uniform float uClick;
+uniform vec2 uClickPos;
 out vec4 fragColor;
 
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -37,7 +40,8 @@ float fbm(vec2 p){
 void main(){
   vec2 uv = gl_FragCoord.xy / uRes;
   vec2 p = uv * vec2(uRes.x / uRes.y, 1.0);
-  float t = uTime * 0.18;
+  float speed = 0.18 + uHover * 0.42;
+  float t = uTime * speed;
   vec2 flow = vec2(fbm(p * 2.4 + t), fbm(p * 2.4 - t + 4.2));
   float n = fbm(p * 3.1 + flow * 1.6 + vec2(t * 0.7, -t));
   float ridge = smoothstep(0.35, 0.85, n);
@@ -51,8 +55,14 @@ void main(){
   col = mix(col, lilac, smoothstep(0.62, 0.92, n) * 0.7);
   float shine = pow(smoothstep(0.72, 0.98, n + 0.08 * sin(t * 3.0 + p.x * 6.0)), 2.0);
   col = mix(col, spec, shine * 0.55);
-  float md = length((uv - uMouse) * vec2(uRes.x / uRes.y, 1.0));
-  col += spec * 0.08 * smoothstep(0.28, 0.0, md);
+  vec2 aspect = vec2(uRes.x / uRes.y, 1.0);
+  float md = length((uv - uMouse) * aspect);
+  float hoverGlow = smoothstep(0.34, 0.0, md) * (0.12 + uHover * 0.55);
+  col += spec * hoverGlow;
+  col += lilac * smoothstep(0.18, 0.0, md) * uHover * 0.35;
+  float cd = length((uv - uClickPos) * aspect);
+  float ring = smoothstep(0.08, 0.0, abs(cd - uClick * 0.42)) * (1.0 - uClick);
+  col += spec * ring * 0.85;
   fragColor = vec4(col, 1.0);
 }
 `;
@@ -69,12 +79,13 @@ function compile(gl: WebGL2RenderingContext, type: number, source: string) {
   return shader;
 }
 
-export default function MoltenPurple() {
+export default function MoltenPurple({ hostRef }: { hostRef: RefObject<HTMLDivElement | null> }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = ref.current;
-    if (!canvas) return;
+    const host = hostRef.current;
+    if (!canvas || !host) return;
     const gl = canvas.getContext("webgl2", { antialias: false, alpha: false });
     if (!gl) return;
     const vs = compile(gl, gl.VERTEX_SHADER, VERT);
@@ -90,17 +101,48 @@ export default function MoltenPurple() {
     const uRes = gl.getUniformLocation(program, "uRes");
     const uTime = gl.getUniformLocation(program, "uTime");
     const uMouse = gl.getUniformLocation(program, "uMouse");
+    const uHover = gl.getUniformLocation(program, "uHover");
+    const uClick = gl.getUniformLocation(program, "uClick");
+    const uClickPos = gl.getUniformLocation(program, "uClickPos");
     const mouse = { x: 0.5, y: 0.5 };
-    const onMove = (event: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
+    const click = { x: 0.5, y: 0.5, age: 1 };
+    let hover = 0;
+    let hoverTarget = 0;
+
+    const setPointer = (event: PointerEvent) => {
+      const rect = host.getBoundingClientRect();
       mouse.x = (event.clientX - rect.left) / Math.max(rect.width, 1);
       mouse.y = 1 - (event.clientY - rect.top) / Math.max(rect.height, 1);
+      host.style.setProperty("--lp-mx", `${mouse.x * 100}%`);
+      host.style.setProperty("--lp-my", `${(1 - mouse.y) * 100}%`);
     };
-    canvas.addEventListener("pointermove", onMove);
+    const onMove = (event: PointerEvent) => {
+      hoverTarget = 1;
+      setPointer(event);
+    };
+    const onEnter = (event: PointerEvent) => {
+      hoverTarget = 1;
+      setPointer(event);
+    };
+    const onLeave = () => {
+      hoverTarget = 0;
+    };
+    const onClick = (event: PointerEvent) => {
+      setPointer(event);
+      click.x = mouse.x;
+      click.y = mouse.y;
+      click.age = 0;
+    };
+    host.addEventListener("pointermove", onMove);
+    host.addEventListener("pointerenter", onEnter);
+    host.addEventListener("pointerleave", onLeave);
+    host.addEventListener("pointerdown", onClick);
 
     let raf = 0;
     const start = performance.now();
     const draw = (now: number) => {
+      hover += (hoverTarget - hover) * 0.12;
+      click.age = Math.min(1, click.age + 0.035);
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const width = Math.max(1, Math.floor(canvas.clientWidth * dpr));
       const height = Math.max(1, Math.floor(canvas.clientHeight * dpr));
@@ -112,18 +154,24 @@ export default function MoltenPurple() {
       gl.uniform2f(uRes, width, height);
       gl.uniform1f(uTime, (now - start) / 1000);
       gl.uniform2f(uMouse, mouse.x, mouse.y);
+      gl.uniform1f(uHover, hover);
+      gl.uniform1f(uClick, click.age);
+      gl.uniform2f(uClickPos, click.x, click.y);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);
     return () => {
       cancelAnimationFrame(raf);
-      canvas.removeEventListener("pointermove", onMove);
+      host.removeEventListener("pointermove", onMove);
+      host.removeEventListener("pointerenter", onEnter);
+      host.removeEventListener("pointerleave", onLeave);
+      host.removeEventListener("pointerdown", onClick);
       gl.deleteProgram(program);
       gl.deleteShader(vs);
       gl.deleteShader(fs);
     };
-  }, []);
+  }, [hostRef]);
 
   return <canvas ref={ref} className="lp-footer-word-canvas" />;
 }

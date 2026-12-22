@@ -1288,10 +1288,19 @@ html.lp-motion .lp-page {
   align-items: flex-start;
 }
 
-.lp-footer-brand p,
 .lp-footer-links,
 .lp-footer-bottom {
   color: rgb(255 255 255 / 0.7);
+}
+
+.lp-footer-inner {
+  align-items: center;
+}
+
+.lp-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
 .lp-footer-links {
@@ -1299,11 +1308,15 @@ html.lp-motion .lp-page {
   gap: 18px;
 }
 
+.lp-footer-links a:hover,
+.lp-footer-mail:hover {
+  color: #fff;
+}
+
 .lp-footer-mail {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 12px;
 }
 
 .lp-footer-bottom {
@@ -1314,11 +1327,14 @@ html.lp-motion .lp-page {
 }
 
 .lp-footer-word {
+  --lp-mx: 50%;
+  --lp-my: 50%;
   aspect-ratio: 1000 / 118;
   width: calc(100% - 2.4vw);
   margin: 40px auto 0;
   position: relative;
   overflow: hidden;
+  cursor: pointer;
 }
 
 .lp-footer-word-fill {
@@ -1331,10 +1347,25 @@ html.lp-motion .lp-page {
   animation: lp-liquid 9s ease-in-out infinite alternate;
 }
 
+.lp-footer-word-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(180px 90px at var(--lp-mx) var(--lp-my), rgb(243 232 255 / 0.42), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.lp-footer-word.is-hot .lp-footer-word-fill::after {
+  opacity: 1;
+}
+
 .lp-footer-word-canvas {
   display: block;
   width: 100%;
   height: 100%;
+  pointer-events: none;
 }
 
 .lp-footer-word-mask {
@@ -1351,6 +1382,12 @@ html.lp-motion .lp-page {
   letter-spacing: -0.02em;
   font-size: 138px;
   font-weight: 900;
+}
+
+.lp-footer-word-mask .lp-footer-reg {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 0;
 }
 
 @keyframes lp-liquid {

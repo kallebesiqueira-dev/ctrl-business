@@ -15,7 +15,9 @@ test("landing renders in Italian with hero, pricing and CTRL Agency footer", asy
   ).toContainText("Trova nuovi clienti");
   await expect(page.locator("#pricing")).toContainText("27 €");
   await expect(page.locator("#pricing")).toContainText("47 €");
-  await expect(page.locator("footer")).toContainText("CTRL Agency");
+  await expect(page.locator("footer")).toContainText("Accedi");
+  await expect(page.locator("footer")).toContainText("Termini");
+  await expect(page.locator("footer")).toContainText("Privacy");
   await expect(page.locator("footer")).toContainText("vendite@ctrlagency.dev");
 });
 

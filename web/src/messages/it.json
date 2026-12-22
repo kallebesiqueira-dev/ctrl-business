@@ -334,6 +334,10 @@
       "title1": "Il prossimo",
       "title2": "cliente",
       "titleAccent": "si trova"
+    },
+    "footer": {
+      "terms": "Termini",
+      "privacy": "Privacy"
     }
   },
   "auth": {
@@ -1215,5 +1219,22 @@
       "INSUFFICIENT_CREDITS": "Crediti IA insufficienti.",
       "AGENT_FAILED": "L'agente non è riuscito a scrivere la campagna. Nessun credito addebitato."
     }
+  },
+  "legal": {
+    "back": "Torna alla home",
+    "privacyTitle": "Privacy",
+    "privacyLead": "CTRL Business tratta i dati dell'account e i dati aziendali necessari al servizio, nel rispetto del GDPR e del principio di minimizzazione.",
+    "privacyBody": [
+      "Titolare del trattamento: CTRL® Agency, Aosta, Valle d'Aosta, Italia. Contatti: vendite@ctrlagency.dev e amministrazione@ctrlagency.dev.",
+      "Raccogliamo i dati di registrazione, i lead aziendali provenienti da fonti pubbliche come Google Maps e i contenuti che inserisci nella piattaforma. Non vendiamo questi dati.",
+      "Puoi esportare i dati dell'account da Impostazioni e chiedere la cancellazione dal Privacy Center. Per richieste scrivi a vendite@ctrlagency.dev."
+    ],
+    "termsTitle": "Termini",
+    "termsLead": "Questi termini descrivono l'uso di CTRL Business, prodotto CTRL® Agency.",
+    "termsBody": [
+      "L'account è personale. Sei responsabile delle credenziali e dei contenuti che carichi o invii tramite la piattaforma.",
+      "L'intelligenza artificiale prepara ricerche, punteggi e bozze di messaggio. Gli invii esterni restano soggetti alle autorizzazioni che configuri.",
+      "I piani Free, Pro e Premium e i relativi limiti sono quelli mostrati nella pagina prezzi. Puoi smettere di usare il servizio e cancellare l'account dalle impostazioni."
+    ]
   }
 }
