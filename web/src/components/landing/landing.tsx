@@ -4,7 +4,8 @@ import { getTranslations } from "next-intl/server";
 import { ArrowUpRight, BellRing, Check, Mail, Smartphone, Zap, type LucideIcon } from "lucide-react";
 import { AmbientWaves } from "@/components/background/ambient-waves";
 import { Logo } from "@/components/brand/logo";
-import { LandingMotion, landingBootScript } from "./motion";
+import { LandingBoot } from "./landing-boot";
+import { LandingMotion } from "./motion";
 import { LandingNav } from "./landing-nav";
 import { FeatureShowcase } from "./feature-showcase";
 import { EngineeringFlow } from "./engineering-flow";
@@ -130,7 +131,7 @@ export async function Landing() {
 
   return (
     <LandingMotion>
-      <script dangerouslySetInnerHTML={{ __html: landingBootScript }} />
+      <LandingBoot />
       <a className="skip-link visually-hidden" href="#contenuto">
         {t("skip")}
       </a>
