@@ -475,6 +475,12 @@ html.lp-motion .lp-page {
   box-shadow: 0 22px 48px -28px rgb(0 0 0 / 0.55);
 }
 
+.lp-frame .lp-tilt3d-inner {
+  overflow: hidden;
+  border-radius: inherit;
+  background: #0b1220;
+}
+
 .lp-frame-sheen {
   pointer-events: none;
   position: absolute;
@@ -584,8 +590,20 @@ html.lp-motion .lp-page {
   position: relative;
   z-index: 2;
   height: 196px;
-  margin-top: -36px;
+  margin-top: -64px;
   overflow: visible;
+}
+
+.lp-bands::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 72%;
+  background: #140927;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .lp-wave {
@@ -929,17 +947,16 @@ html.lp-motion .lp-page {
   --sheen-x: 50%;
   --sheen-y: 50%;
   position: relative;
-  perspective: 1000px;
+  transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
   transform-style: preserve-3d;
   height: 100%;
   overflow: visible;
+  transition: transform 0.18s ease-out;
 }
 
 .lp-tilt3d-inner {
   height: 100%;
-  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
   transform-style: preserve-3d;
-  transition: transform 0.18s ease-out;
 }
 
 .lp-tilt3d-sheen {

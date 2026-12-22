@@ -120,8 +120,6 @@ export function LandingMotion({ children }: { children: ReactNode }) {
           };
         });
         const hero = el.querySelector<HTMLElement>(".lp-hero");
-        const tilt = el.querySelector<HTMLElement>(".lp-hero-stage .lp-tilt");
-        const sheen = el.querySelector<HTMLElement>(".lp-hero-stage .lp-frame-sheen");
         const onMove = (e: PointerEvent) => {
           const nx = e.clientX / window.innerWidth - 0.5;
           const ny = e.clientY / window.innerHeight - 0.5;
@@ -129,25 +127,8 @@ export function LandingMotion({ children }: { children: ReactNode }) {
             m.x(nx * 22 * m.depth);
             m.y(ny * 16 * m.depth);
           });
-          if (tilt) {
-            gsap.to(tilt, {
-              rotateY: nx * 12,
-              rotateX: ny * -9,
-              transformPerspective: 1400,
-              duration: 0.55,
-              ease: "power3",
-              overwrite: "auto",
-            });
-          }
-          if (sheen) {
-            gsap.to(sheen, { xPercent: nx * 40, yPercent: ny * 30, duration: 0.5, ease: "power3" });
-          }
-        };
-        const onLeaveHero = () => {
-          if (tilt) gsap.to(tilt, { rotateX: 0, rotateY: 0, duration: 0.6, ease: "power3" });
         };
         hero?.addEventListener("pointermove", onMove);
-        hero?.addEventListener("pointerleave", onLeaveHero);
 
         gsap.to(q(".lp-hero-copy"), {
           yPercent: 14,
@@ -161,29 +142,8 @@ export function LandingMotion({ children }: { children: ReactNode }) {
           scrollTrigger: { trigger: ".lp-hero", start: "top top", end: "bottom top", scrub: true },
         });
 
-        const cards = q<HTMLElement>(".lp-showcase .lp-tilt");
-        const onCardMove = (event: PointerEvent) => {
-          const card = event.currentTarget as HTMLElement;
-          const rect = card.getBoundingClientRect();
-          const nx = (event.clientX - rect.left) / rect.width - 0.5;
-          const ny = (event.clientY - rect.top) / rect.height - 0.5;
-          gsap.to(card, { rotateY: nx * 8, rotateX: ny * -6, transformPerspective: 1200, duration: 0.45, ease: "power3" });
-        };
-        const onCardLeave = (event: PointerEvent) => {
-          gsap.to(event.currentTarget as HTMLElement, { rotateY: 0, rotateX: 0, duration: 0.5, ease: "power3" });
-        };
-        cards.forEach((card) => {
-          card.addEventListener("pointermove", onCardMove);
-          card.addEventListener("pointerleave", onCardLeave);
-        });
-
         return () => {
           hero?.removeEventListener("pointermove", onMove);
-          hero?.removeEventListener("pointerleave", onLeaveHero);
-          cards.forEach((card) => {
-            card.removeEventListener("pointermove", onCardMove);
-            card.removeEventListener("pointerleave", onCardLeave);
-          });
         };
       });
 
