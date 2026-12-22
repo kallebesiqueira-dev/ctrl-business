@@ -2543,6 +2543,52 @@ html.lenis body {
   }
 }
 
+@media (max-width: 767px) {
+  .lp-uml-nodes {
+    gap: 4px;
+  }
+
+  .lp-uml-wire.is-down {
+    height: 28px;
+    flex-basis: 28px;
+    margin: 0 auto;
+  }
+
+  .lp-uml-node {
+    padding: 10px 12px 11px;
+    border-radius: 16px;
+  }
+
+  .lp-uml-node header {
+    margin-bottom: 6px;
+    min-height: 16px;
+  }
+
+  .lp-uml-icon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+  }
+
+  .lp-uml-copy {
+    gap: 4px;
+  }
+
+  .lp-uml-node h3 {
+    font-size: 15px;
+  }
+
+  .lp-uml-node p {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .lp-uml-ports {
+    padding-top: 8px;
+  }
+}
+
 @media (max-width: 640px) {
   .lp {
     --lp-wrap: min(1320px, calc(100vw - 28px));
