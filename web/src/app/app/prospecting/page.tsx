@@ -5,13 +5,11 @@ import {
   Building2,
   CalendarCheck,
   Crosshair,
-  Layers,
   MapPin,
   Search,
   Send,
   Sparkles,
   Target,
-  UserRoundSearch,
   Users,
 } from "lucide-react";
 import { ProspectingSearchForm } from "@/components/prospecting/search-form";
@@ -95,50 +93,46 @@ export default async function ProspectingPage() {
     },
   ] as const;
 
-  const steps = [
-    { key: "target" as const, icon: Search },
-    { key: "find" as const, icon: Layers },
-    { key: "collect" as const, icon: UserRoundSearch },
-    { key: "qualify" as const, icon: Sparkles },
-    { key: "campaign" as const, icon: Send },
-  ];
-
   return (
-    <div className="space-y-4">
-      <section className="prospecting-hero-glow relative overflow-hidden rounded-[28px] shadow-[0_12px_32px_-22px_rgb(76_29_149_/_0.35)]">
-        <div className="prospecting-hero-visual pointer-events-none absolute inset-y-0 right-0 hidden w-[52%] lg:block">
+    <div className="space-y-4 pb-24">
+      <section className="prospecting-hero-glow relative overflow-hidden rounded-[28px]">
+        <div className="prospecting-hero-visual pointer-events-none absolute inset-y-0 right-0 hidden w-[50%] lg:block">
+          <div className="absolute inset-6 rounded-full bg-[radial-gradient(circle,rgb(233_213_255_/_0.38),transparent_68%)]" />
           <Image
-            src="/prospecting/hero.webp"
+            src="/prospecting/hero-cutout.webp"
             alt={t("heroAlt")}
             fill
             priority
-            className="object-contain object-right"
-            sizes="(min-width: 1024px) 52vw, 100vw"
+            unoptimized
+            className="object-contain object-right p-3"
+            sizes="(min-width: 1024px) 50vw, 100vw"
           />
         </div>
 
         <div className="relative grid items-center gap-4 p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,46%)] lg:px-7 lg:py-6">
           <div className="relative z-10 min-w-0 py-1 lg:py-2">
-            <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">
+            <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#f3e8ff]">
               <Sparkles className="size-4" />
               {t("eyebrow")}
             </p>
-            <h1 className="mt-3 max-w-xl text-[1.75rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-ink xl:text-[2.15rem]">
+            <h1 className="mt-3 max-w-xl text-[1.75rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-white xl:text-[2.15rem]">
               {t("titleLead")}
               <br />
-              <span className="bg-gradient-to-r from-[#7C3AED] to-[#9333EA] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-white via-[#f5f3ff] to-[#ddd6fe] bg-clip-text text-transparent">
                 {t("titleHighlight")}
               </span>
             </h1>
-            <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-ink-soft">
+            <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-white/80">
               {t("subtitle")}
             </p>
           </div>
-          <div className="relative mx-auto h-40 w-full max-w-md overflow-hidden rounded-[22px] bg-[#f6f2ff] lg:hidden">
+          <div className="relative mx-auto h-40 w-full max-w-md lg:hidden">
+            <div className="absolute inset-4 rounded-full bg-[radial-gradient(circle,rgb(233_213_255_/_0.32),transparent_70%)]" />
             <Image
-              src="/prospecting/hero.webp"
+              src="/prospecting/hero-cutout.webp"
               alt={t("heroAlt")}
               fill
+              unoptimized
               className="object-contain object-center"
               sizes="100vw"
               priority
@@ -173,123 +167,97 @@ export default async function ProspectingPage() {
         ))}
       </section>
 
-      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
-        <div className="space-y-4">
-          <section className="rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
-            <h2 className="text-base font-bold text-ink">{t("howItWorks")}</h2>
-            <ol className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-              {steps.map((step, index) => {
-                const Icon = step.icon;
-                return (
-                  <li key={step.key} className="contents">
-                    <div className="flex items-center gap-3 sm:flex-1 sm:flex-col sm:text-center">
-                      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600 shadow-[inset_0_0_0_1px_rgb(124_58_237_/_0.12)]">
-                        <Icon className="size-4" />
-                      </span>
-                      <span className="max-w-[7.5rem] text-[12px] font-semibold leading-tight text-ink">
-                        {t(`steps.${step.key}`)}
-                      </span>
-                    </div>
-                    {index < steps.length - 1 && (
-                      <span className="hidden px-1 pt-2 text-lg font-semibold text-brand-400 sm:block" aria-hidden>
-                        →
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
-          </section>
+      <div className="grid items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <section className="flex h-full flex-col rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
+          <div className="mb-2 flex items-center justify-between gap-3">
+            <h2 className="inline-flex items-center gap-2 text-base font-bold text-ink">
+              <Building2 className="size-4 text-brand-600" />
+              {t("latestLeads")}
+            </h2>
+            <Link
+              href="/app/leads"
+              className="text-sm font-semibold text-brand-700 hover:text-brand-800"
+            >
+              {t("viewAll")} →
+            </Link>
+          </div>
 
-          <section className="rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
-            <div className="mb-2 flex items-center justify-between gap-3">
-              <h2 className="inline-flex items-center gap-2 text-base font-bold text-ink">
-                <Building2 className="size-4 text-brand-600" />
-                {t("latestLeads")}
-              </h2>
-              <Link
-                href="/app/leads"
-                className="text-sm font-semibold text-brand-700 hover:text-brand-800"
-              >
-                {t("viewAll")} →
-              </Link>
-            </div>
-
-            {dashboard.latestLeads.length === 0 ? (
-              <div className="rounded-2xl bg-[#f8f6fd] px-4 py-8 text-center">
+          {dashboard.latestLeads.length === 0 ? (
+            <div className="flex flex-1 items-center justify-center rounded-2xl bg-[#f8f6fd] px-4 py-8 text-center">
+              <div>
                 <Crosshair className="mx-auto size-6 text-brand-400" />
                 <p className="mt-2 text-sm text-ink-soft">{t("noLeads")}</p>
               </div>
-            ) : (
-              <ul className="divide-y divide-brand-50">
-                {dashboard.latestLeads.map((lead, index) => {
-                  const location = locationLabel(lead.city, lead.country);
-                  return (
-                    <li
-                      key={lead.id}
-                      className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center"
-                    >
-                      <div className="flex min-w-0 flex-1 items-center gap-3">
-                        <span
-                          className={cn(
-                            "flex size-10 shrink-0 items-center justify-center rounded-2xl text-sm font-bold",
-                            AVATAR_TONES[index % AVATAR_TONES.length]
-                          )}
+            </div>
+          ) : (
+            <ul className="flex flex-1 flex-col justify-center divide-y divide-brand-50">
+              {dashboard.latestLeads.map((lead, index) => {
+                const location = locationLabel(lead.city, lead.country);
+                return (
+                  <li
+                    key={lead.id}
+                    className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center"
+                  >
+                    <div className="flex min-w-0 flex-1 items-center gap-3">
+                      <span
+                        className={cn(
+                          "flex size-10 shrink-0 items-center justify-center rounded-2xl text-sm font-bold",
+                          AVATAR_TONES[index % AVATAR_TONES.length]
+                        )}
+                      >
+                        {lead.companyName.slice(0, 1).toUpperCase()}
+                      </span>
+                      <div className="min-w-0">
+                        <Link
+                          href={`/app/leads/${lead.id}`}
+                          className="block truncate text-sm font-semibold text-ink hover:text-brand-700"
                         >
-                          {lead.companyName.slice(0, 1).toUpperCase()}
-                        </span>
-                        <div className="min-w-0">
-                          <Link
-                            href={`/app/leads/${lead.id}`}
-                            className="block truncate text-sm font-semibold text-ink hover:text-brand-700"
-                          >
-                            {lead.companyName}
-                          </Link>
-                          <p className="truncate text-xs text-ink-faint">
-                            {lead.industry ?? "—"}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="flex items-center justify-between gap-3 sm:justify-end">
-                        <p className="inline-flex min-w-0 items-center gap-1 text-xs text-ink-soft">
-                          <MapPin className="size-3.5 shrink-0 text-ink-faint" />
-                          <span className="truncate">{location || "—"}</span>
+                          {lead.companyName}
+                        </Link>
+                        <p className="truncate text-xs text-ink-faint">
+                          {lead.industry ?? "—"}
                         </p>
-                        <div className="flex items-center gap-1.5">
-                          {lead.score !== null && (
-                            <span
-                              className={cn(
-                                "rounded-full px-2 py-1 text-[11px] font-bold",
-                                lead.score >= 70
-                                  ? "bg-positive-soft text-positive"
-                                  : lead.score >= 40
-                                    ? "bg-amber-50 text-amber-700"
-                                    : "bg-surface text-ink-faint"
-                              )}
-                            >
-                              {lead.score}
-                            </span>
-                          )}
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between gap-3 sm:justify-end">
+                      <p className="inline-flex min-w-0 items-center gap-1 text-xs text-ink-soft">
+                        <MapPin className="size-3.5 shrink-0 text-ink-faint" />
+                        <span className="truncate">{location || "—"}</span>
+                      </p>
+                      <div className="flex items-center gap-1.5">
+                        {lead.score !== null && (
                           <span
                             className={cn(
-                              "rounded-full px-2.5 py-1 text-[11px] font-semibold",
-                              STATUS_PILL[lead.status] ?? "bg-surface text-ink-soft"
+                              "rounded-full px-2 py-1 text-[11px] font-bold",
+                              lead.score >= 70
+                                ? "bg-positive-soft text-positive"
+                                : lead.score >= 40
+                                  ? "bg-amber-50 text-amber-700"
+                                  : "bg-surface text-ink-faint"
                             )}
                           >
-                            {tLeads(`status.${lead.status}`)}
+                            {lead.score}
                           </span>
-                          <LeadRowActions leadId={lead.id} />
-                        </div>
+                        )}
+                        <span
+                          className={cn(
+                            "rounded-full px-2.5 py-1 text-[11px] font-semibold",
+                            STATUS_PILL[lead.status] ?? "bg-surface text-ink-soft"
+                          )}
+                        >
+                          {tLeads(`status.${lead.status}`)}
+                        </span>
+                        <LeadRowActions leadId={lead.id} />
                       </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </section>
-        </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
 
-        <aside className="rounded-[24px] bg-white p-5 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] xl:sticky xl:top-4">
+        <aside className="flex h-full flex-col rounded-[24px] bg-white p-5 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] lg:pr-14">
           <h2 className="mb-3 inline-flex items-center gap-2 text-base font-bold text-ink">
             <span className="flex size-8 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
               <Search className="size-4" />

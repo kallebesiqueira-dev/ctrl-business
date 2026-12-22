@@ -94,7 +94,7 @@ export function ProspectingSearchForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-3">
+    <form onSubmit={onSubmit} className="flex h-full flex-1 flex-col gap-3">
       <label className="block">
         <span className="mb-1 block text-[12px] font-semibold text-ink-soft">
           {t("queryLabel")}
@@ -105,7 +105,7 @@ export function ProspectingSearchForm() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t("placeholder")}
-            className="h-10 w-full rounded-2xl border border-brand-100 bg-[#fbfaff] pl-10 pr-3 text-sm text-ink placeholder:text-ink-faint focus:border-brand-400 focus:outline-2 focus:outline-brand-200"
+            className="h-11 w-full rounded-2xl border border-brand-100 bg-[#fbfaff] px-3 pl-10 text-sm text-ink placeholder:text-ink-faint focus:border-brand-400 focus:outline-2 focus:outline-brand-200"
           />
         </span>
       </label>
@@ -138,7 +138,7 @@ export function ProspectingSearchForm() {
       <button
         type="submit"
         disabled={loading}
-        className="mt-1 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7C3AED] to-[#9333EA] text-sm font-semibold text-white shadow-[0_12px_24px_-12px_rgb(124_58_237_/_0.85)] transition hover:brightness-110 disabled:opacity-60"
+        className="mt-auto inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7C3AED] to-[#9333EA] px-3 text-[13px] font-semibold text-white shadow-[0_12px_24px_-12px_rgb(124_58_237_/_0.85)] transition hover:brightness-110 disabled:opacity-60 sm:text-sm"
       >
         <Search className="size-4" />
         {loading ? t("starting") : t("start")}
@@ -183,7 +183,7 @@ function FilterSelect({
         <select
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="h-10 w-full appearance-none rounded-2xl border border-brand-100 bg-[#fbfaff] pl-10 pr-10 text-sm text-ink focus:border-brand-400 focus:outline-2 focus:outline-brand-200"
+          className="h-11 w-full appearance-none rounded-2xl border border-brand-100 bg-[#fbfaff] px-3 pl-10 pr-10 text-sm text-ink focus:border-brand-400 focus:outline-2 focus:outline-brand-200"
         >
           <option value="">{placeholder}</option>
           {options.map((option) => (
