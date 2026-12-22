@@ -140,6 +140,28 @@ body {
   fill: #c4b5fd;
 }
 
+.journey-wire-packet {
+  left: 8%;
+  animation: journey-packet 6s linear infinite;
+}
+
+@keyframes journey-packet {
+  0% {
+    left: 8%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    left: 88%;
+    opacity: 0;
+  }
+}
+
 @keyframes journey-dash {
   to {
     stroke-dashoffset: -20;
@@ -194,6 +216,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .journey-wire-flow,
   .journey-wire-pulse,
+  .journey-wire-packet,
   .snake-ring-trail {
     animation: none;
   }

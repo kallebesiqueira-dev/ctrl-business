@@ -221,8 +221,8 @@ export function SupportButton() {
         aria-expanded={open}
       >
         <span className="snake-ring-trail" aria-hidden />
-        <span className="relative flex size-11 items-center justify-center rounded-full bg-[#1a1033] text-white">
-          {open ? <X className="size-5" /> : <HelpCircle className="size-5" />}
+        <span className="relative flex size-[44px] items-center justify-center rounded-full bg-[#1a1033] text-white">
+          {open ? <X className="size-6" strokeWidth={2.4} /> : <HelpCircle className="size-6" strokeWidth={2.4} />}
         </span>
       </button>
     </div>
