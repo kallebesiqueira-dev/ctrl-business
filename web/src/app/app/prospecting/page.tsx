@@ -118,24 +118,24 @@ export default async function ProspectingPage() {
           />
         </div>
 
-        <div className="relative grid items-center gap-4 p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,46%)] lg:px-7 lg:py-6">
-          <div className="relative z-10 min-w-0 py-1 lg:py-2">
+        <div className="relative grid items-center gap-2 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(280px,46%)] lg:gap-4 lg:px-7 lg:py-6">
+          <div className="relative z-10 min-w-0 lg:py-2">
             <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-white">
               <Sparkles className="size-4" />
               {t("eyebrow")}
             </p>
-            <h1 className="mt-3 max-w-xl text-[1.75rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-white xl:text-[2.15rem]">
+            <h1 className="mt-2 max-w-xl text-[1.75rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-white lg:mt-3 xl:text-[2.15rem]">
               {t("titleLead")}
               <br />
               <span className="text-[#f5f3ff]">
                 {t("titleHighlight")}
               </span>
             </h1>
-            <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-white/90">
+            <p className="mt-2 max-w-lg text-[15px] leading-relaxed text-white/90 lg:mt-3">
               {t("subtitle")}
             </p>
           </div>
-          <div className="relative mx-auto h-40 w-full max-w-md lg:hidden">
+          <div className="relative mx-auto h-32 w-full max-w-md lg:hidden">
             <Image
               src="/prospecting/hero-cutout.webp"
               alt={t("heroAlt")}
