@@ -53,7 +53,7 @@ export function Sidebar({
   return (
     <aside
       className={cn(
-        "flex h-full flex-col rounded-[24px] bg-white p-3 shadow-[0_10px_30px_-18px_rgb(76_29_149_/_0.28)]",
+        "elev-card flex h-full flex-col rounded-[24px] bg-white p-3",
         collapsed ? "w-[84px]" : "w-[248px]"
       )}
     >
@@ -85,11 +85,11 @@ export function Sidebar({
               onClick={onNavigate}
               title={collapsed ? t(key) : undefined}
               className={cn(
-                "flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium transition-colors",
+                "ui-lift flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium",
                 collapsed && "justify-center px-0",
                 active
-                  ? "bg-gradient-to-r from-[#7C3AED] to-[#9333EA] text-white shadow-[0_10px_20px_-12px_rgb(124_58_237_/_0.9)]"
-                  : "text-ink-soft hover:bg-[#f6f3fc] hover:text-ink"
+                  ? "border border-[#6d28d9] bg-gradient-to-r from-[#7C3AED] to-[#9333EA] text-white"
+                  : "border border-transparent text-ink-soft hover:bg-[#f6f3fc] hover:text-ink"
               )}
             >
               <Icon className="size-[18px] shrink-0" strokeWidth={active ? 2.2 : 1.8} />
@@ -113,7 +113,7 @@ export function Sidebar({
       </nav>
 
       {!collapsed && (
-        <div className="mt-4 rounded-[22px] bg-gradient-to-br from-[#7C3AED] via-[#6D28D9] to-[#4C1D95] p-4 text-white shadow-[0_16px_30px_-18px_rgb(76_29_149_/_0.9)]">
+        <div className="mt-4 rounded-[22px] border border-[#6d28d9] bg-gradient-to-br from-[#7C3AED] via-[#6D28D9] to-[#4C1D95] p-4 text-white">
           <div className="flex items-center gap-2">
             <Crown className="size-4" />
             <p className="text-sm font-bold">{t("planPro")}</p>
@@ -122,10 +122,10 @@ export function Sidebar({
           <Link
             href="/app/settings/plan"
             onClick={onNavigate}
-            className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-brand-700 transition hover:scale-[1.03]"
+            className="ui-lift ui-sheen mt-3 inline-flex items-center gap-1.5 rounded-full border border-white bg-white px-3.5 py-1.5 text-xs font-semibold text-brand-700"
           >
             {t("managePlan")}
-            <ArrowRight className="size-3.5" />
+            <ArrowRight className="ui-nudge size-3.5" />
           </Link>
         </div>
       )}

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { ArrowRight } from "lucide-react";
 import {
   AuthEmailField,
   AuthPasswordField,
@@ -85,9 +86,10 @@ export default function RegisterPage() {
         <button
           type="submit"
           disabled={loading}
-          className="auth-cta mt-1 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl text-[15px] font-semibold text-white shadow-[0_14px_30px_-12px_rgb(109_40_217_/_0.85)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-60"
+          className="auth-cta ui-sheen ui-lift mt-1 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-[#6d28d9] text-[15px] font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:pointer-events-none disabled:opacity-60"
         >
           {loading ? tc("loading") : tc("register")}
+          {!loading && <ArrowRight className="ui-nudge size-4" />}
         </button>
       </form>
 
@@ -99,7 +101,7 @@ export default function RegisterPage() {
 
       <button
         type="button"
-        className="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-2xl border border-[#e4def0] bg-white text-sm font-semibold text-ink shadow-[0_8px_20px_-16px_rgb(76_29_149_/_0.45)] transition hover:border-brand-200 hover:bg-[#fcfbff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+        className="ui-lift inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-2xl border border-[#e4def0] bg-white text-sm font-semibold text-ink hover:border-[#cfc6e4] hover:bg-[#fcfbff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
         onClick={() => authClient.signIn.social({ provider: "google", callbackURL: "/app" })}
       >
         <GoogleIcon className="size-[18px]" />

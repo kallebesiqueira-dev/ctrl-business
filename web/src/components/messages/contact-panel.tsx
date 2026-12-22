@@ -36,7 +36,7 @@ export function ContactPanel({
   );
 
   return (
-    <aside className="flex h-full min-h-0 flex-col rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)]">
+    <aside className="flex h-full min-h-0 flex-col rounded-[24px] bg-white p-4 elev-card">
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 items-center gap-3">
           <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#1e3a5f] text-sm font-bold text-white">

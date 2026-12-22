@@ -10,7 +10,7 @@ export function AuthBrand({
   return (
     <span className={cn("flex items-center gap-3", className)}>
       <span
-        className="flex size-12 shrink-0 items-center justify-center rounded-[15px] bg-ink text-white shadow-[0_10px_24px_-12px_rgb(0_0_0_/_0.7)]"
+        className="flex size-12 shrink-0 items-center justify-center rounded-[15px] bg-ink text-white border border-[rgb(15_23_42_/_0.12)]"
         aria-hidden
       >
         <svg

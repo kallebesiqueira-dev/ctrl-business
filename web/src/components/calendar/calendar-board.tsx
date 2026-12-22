@@ -106,7 +106,7 @@ export function CalendarBoard({
   return (
     <>
       <div className="grid items-stretch gap-3 lg:grid-cols-[minmax(0,1.38fr)_minmax(280px,1fr)]">
-        <section className="flex h-full min-w-0 flex-col rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
+        <section className="flex h-full min-w-0 flex-col rounded-[24px] bg-white p-4 elev-card sm:p-5">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <button
@@ -184,7 +184,7 @@ export function CalendarBoard({
           </div>
         </section>
 
-        <section className="flex h-full min-w-0 flex-col rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
+        <section className="flex h-full min-w-0 flex-col rounded-[24px] bg-white p-4 elev-card sm:p-5">
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="inline-flex items-center gap-2 text-base font-bold text-ink">
               <CalendarDays className="size-4 text-brand-600" />

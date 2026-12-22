@@ -103,7 +103,7 @@ export function AppLanguageSwitcher({ className }: { className?: string }) {
           id={menuId}
           role="listbox"
           aria-label={tc("language")}
-          className="absolute right-0 z-40 mt-2 min-w-[168px] overflow-hidden rounded-2xl border border-[#efeaf8] bg-white py-1.5 shadow-[0_18px_40px_-18px_rgb(76_29_149_/_0.45)]"
+          className="absolute right-0 z-40 mt-2 min-w-[168px] overflow-hidden rounded-2xl border border-[#efeaf8] bg-white py-1.5 elev-modal"
         >
           {locales.map((item) => {
             const selected = item === locale;

@@ -133,7 +133,7 @@ export function SegmentsBoard({
   return (
     <>
       <div className="grid items-stretch gap-3 xl:grid-cols-[minmax(240px,0.9fr)_minmax(280px,1.15fr)_minmax(200px,0.7fr)]">
-        <section className="flex h-full min-w-0 flex-col rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
+        <section className="flex h-full min-w-0 flex-col rounded-[24px] bg-white p-4 elev-card sm:p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 className="inline-flex items-center gap-2 text-base font-bold text-ink">
               <Users className="size-4 text-brand-600" />
@@ -234,7 +234,7 @@ export function SegmentsBoard({
         </section>
 
         <div className="flex min-w-0 flex-col gap-3">
-          <section className="rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
+          <section className="rounded-[24px] bg-white p-4 elev-card sm:p-5">
             {selected ? (
               <>
                 <div className="mb-4 flex items-center justify-between gap-3">
@@ -286,7 +286,7 @@ export function SegmentsBoard({
             )}
           </section>
 
-          <section className="flex-1 rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
+          <section className="flex-1 rounded-[24px] bg-white p-4 elev-card sm:p-5">
             <h2 className="mb-3 inline-flex items-center gap-2 text-base font-bold text-ink">
               <Filter className="size-4 text-brand-600" />
               {t("criteria")}
@@ -317,7 +317,7 @@ export function SegmentsBoard({
           </section>
         </div>
 
-        <section className="flex h-full min-w-0 flex-col rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
+        <section className="flex h-full min-w-0 flex-col rounded-[24px] bg-white p-4 elev-card sm:p-5">
           <h2 className="mb-3 inline-flex items-center gap-2 text-base font-bold text-ink">
             <Zap className="size-4 text-brand-600" />
             {t("segmentActions")}

@@ -71,7 +71,7 @@ export default async function PlanPage() {
                   href={`mailto:vendite@ctrlagency.dev?subject=${encodeURIComponent(
                     `CTRL Business — Upgrade ${t(`${plan}.name`)}`
                   )}`}
-                  className="gradient-brand mt-7 inline-flex h-10 w-full items-center justify-center rounded-full text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
+                  className="ui-lift ui-sheen gradient-brand mt-7 inline-flex h-10 w-full items-center justify-center rounded-full border border-[#6d28d9] text-sm font-semibold text-white"
                 >
                   {ts("contactSales")}
                 </a>

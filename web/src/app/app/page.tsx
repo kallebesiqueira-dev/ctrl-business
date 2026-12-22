@@ -51,7 +51,7 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-4">
-      <section className="relative overflow-hidden rounded-[28px] bg-[#f7f4ff] shadow-[0_12px_32px_-22px_rgb(76_29_149_/_0.35)]">
+      <section className="relative overflow-hidden rounded-[28px] bg-[#f7f4ff] elev-card">
         <div className="pointer-events-none absolute inset-0 hidden lg:block">
           <Image
             src="/home/hero-lake.webp"
@@ -82,9 +82,9 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <aside className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#8B5CF6] via-[#7C3AED] to-[#5B21B6] p-4 text-white shadow-[0_18px_36px_-18px_rgb(91_33_182_/_0.85)]">
+          <aside className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#8B5CF6] via-[#7C3AED] to-[#5B21B6] p-4 text-white border border-[#6d28d9]">
             <div className="flex items-start gap-3">
-              <span className="flex size-14 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-[0_8px_18px_-10px_rgb(15_8_40_/_0.45)]">
+              <span className="flex size-14 items-center justify-center overflow-hidden rounded-2xl bg-white border border-[rgb(15_23_42_/_0.08)]">
                 <Image
                   src="/home/robot-avatar.webp"
                   alt=""
@@ -103,7 +103,7 @@ export default async function HomePage() {
                 <Link
                   key={href}
                   href={href}
-                  className="flex items-center gap-2 rounded-full bg-white/95 px-3 py-2 text-[12px] font-semibold text-ink shadow-sm transition hover:bg-white"
+                  className="ui-lift group flex items-center gap-2 rounded-full border border-white/80 bg-white/95 px-3 py-2 text-[12px] font-semibold text-ink hover:bg-white"
                 >
                   <Icon className="size-3.5 text-brand-600" />
                   <span className="truncate">{label}</span>
@@ -114,7 +114,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="rounded-[24px] bg-white p-5 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)]">
+      <section className="rounded-[24px] bg-white p-5 elev-card">
         <h2 className="text-base font-bold text-ink">{t("journey.title")}</h2>
         <p className="mt-1 text-sm text-ink-soft">{t("journey.subtitle")}</p>
         <JourneyWire steps={journey} />
@@ -142,7 +142,7 @@ export default async function HomePage() {
           </div>
           <Link
             href="/app/settings"
-            className="mt-auto inline-flex w-fit items-center gap-1.5 rounded-full border border-brand-100 bg-white px-3 py-1.5 text-xs font-semibold text-brand-700 shadow-[0_6px_14px_-12px_rgb(76_29_149_/_0.6)]"
+            className="mt-auto inline-flex w-fit items-center gap-1.5 rounded-full border border-brand-100 bg-white px-3 py-1.5 text-xs font-semibold text-brand-700 elev-card"
           >
             <Settings className="size-3.5" />
             {t("cards.customize")}

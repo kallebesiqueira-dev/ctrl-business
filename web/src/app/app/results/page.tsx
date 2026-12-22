@@ -47,7 +47,7 @@ export default async function ResultsPage({
 
   return (
     <div className="space-y-3 overflow-x-hidden pb-16">
-      <section className="relative overflow-hidden rounded-3xl shadow-[0_18px_40px_-24px_rgb(76_29_149_/_0.7)] lg:min-h-[176px]">
+      <section className="relative overflow-hidden rounded-3xl elev-card lg:min-h-[176px]">
         <Image
           src="/images/prospezione-hero-bg.webp"
           alt=""
@@ -106,7 +106,7 @@ export default async function ResultsPage({
         {kpis.map(({ key, icon: Icon, value }) => (
           <article
             key={key}
-            className="flex items-center gap-3 rounded-[22px] border border-brand-100/70 bg-white px-3 py-2.5 shadow-[0_10px_24px_-20px_rgb(76_29_149_/_0.4)]"
+            className="flex items-center gap-3 ui-lift rounded-[22px] border border-brand-100/70 bg-white px-3 py-2.5 elev-card"
           >
             <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
               <Icon className="size-4" />
@@ -122,7 +122,7 @@ export default async function ResultsPage({
       </section>
 
       <div className="grid items-stretch gap-3 lg:grid-cols-2">
-        <section className="flex flex-col rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
+        <section className="flex flex-col rounded-[24px] bg-white p-4 elev-card sm:p-5">
           <h2 className="mb-3 inline-flex items-center gap-2 text-base font-bold text-ink">
             <BarChart3 className="size-4 text-brand-600" />
             {t("trend")}
@@ -134,7 +134,7 @@ export default async function ResultsPage({
           />
         </section>
 
-        <section className="flex flex-col rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
+        <section className="flex flex-col rounded-[24px] bg-white p-4 elev-card sm:p-5">
           <h2 className="mb-3 inline-flex items-center gap-2 text-base font-bold text-ink">
             <Target className="size-4 text-brand-600" />
             {t("sources")}
@@ -159,7 +159,7 @@ export default async function ResultsPage({
       </div>
 
       <div className="grid items-stretch gap-3 lg:grid-cols-[minmax(0,1.2fr)_minmax(260px,0.8fr)]">
-        <section className="rounded-[24px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)] sm:p-5">
+        <section className="rounded-[24px] bg-white p-4 elev-card sm:p-5">
           <h2 className="mb-3 inline-flex items-center gap-2 text-base font-bold text-ink">
             <BarChart3 className="size-4 text-brand-600" />
             {t("campaigns")}

@@ -63,7 +63,7 @@ export function AppHeader({
   }
 
   return (
-    <header className="flex items-center gap-2 rounded-[22px] bg-white px-3 py-2.5 shadow-[0_8px_24px_-18px_rgb(76_29_149_/_0.3)] sm:gap-3 sm:px-4">
+    <header className="flex items-center gap-2 rounded-[22px] bg-white px-3 py-2.5 elev-card sm:gap-3 sm:px-4">
       <button
         type="button"
         onClick={onOpenMobileNav}
@@ -106,7 +106,7 @@ export function AppHeader({
           )}
         </button>
         {notesOpen && (
-          <div className="absolute right-0 z-40 mt-2 w-64 rounded-2xl border border-[#efeaf8] bg-white p-3 shadow-[0_18px_40px_-18px_rgb(76_29_149_/_0.45)]">
+          <div className="absolute right-0 z-40 mt-2 w-64 rounded-2xl border border-[#efeaf8] bg-white p-3 elev-modal">
             {unreadMessages > 0 ? (
               <Link
                 href="/app/messages"
@@ -126,7 +126,7 @@ export function AppHeader({
         <button
           type="button"
           onClick={() => setMenuOpen((value) => !value)}
-          className="snake-ring relative flex size-10 items-center justify-center overflow-hidden rounded-full p-[2px]"
+          className="ui-lift snake-ring relative flex size-10 items-center justify-center overflow-hidden rounded-full p-[2px]"
           aria-expanded={menuOpen}
           aria-haspopup="menu"
           aria-label={userName}
@@ -144,7 +144,7 @@ export function AppHeader({
         {menuOpen && (
           <div
             role="menu"
-            className="absolute right-0 z-40 mt-2 w-56 overflow-hidden rounded-2xl border border-[#efeaf8] bg-white py-1.5 shadow-[0_18px_40px_-18px_rgb(76_29_149_/_0.45)]"
+            className="absolute right-0 z-40 mt-2 w-56 overflow-hidden rounded-2xl border border-[#efeaf8] bg-white py-1.5 elev-modal"
           >
             <div className="border-b border-[#f1edfa] px-3 py-2">
               <p className="truncate text-sm font-semibold text-ink">{userName}</p>

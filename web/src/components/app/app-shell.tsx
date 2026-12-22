@@ -4,6 +4,9 @@ import { useCallback, useState, useSyncExternalStore } from "react";
 import { Sidebar } from "@/components/app/sidebar";
 import { AppHeader } from "@/components/app/header";
 import { SupportButton } from "@/components/support/support-button";
+import { AmbientWaves } from "@/components/background/ambient-waves";
+import { GsapPageMotion } from "@/components/motion/gsap-page-motion";
+import { SectionTransitionProvider } from "@/components/motion/section-transition";
 
 const SIDEBAR_COLLAPSED_KEY = "ctrl-sidebar-collapsed";
 const SIDEBAR_EVENT = "ctrl-sidebar-collapsed-change";
@@ -52,45 +55,52 @@ export function AppShell({
   }, []);
 
   return (
-    <div className="flex min-h-screen gap-3 bg-[#F4F2FA] p-3 lg:gap-4 lg:p-4">
-      <div className="sticky top-4 hidden h-[calc(100vh-2rem)] shrink-0 lg:block">
-        <Sidebar
-          collapsed={collapsed}
-          unreadMessages={unreadMessages}
-          onToggleCollapsed={toggleCollapsed}
-        />
-      </div>
-
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <button
-            type="button"
-            className="absolute inset-0 bg-[#17141f]/40"
-            aria-label="Close menu"
-            onClick={() => setMobileOpen(false)}
-          />
-          <div className="absolute inset-y-3 left-3 w-[min(84vw,280px)]">
+    <SectionTransitionProvider interceptLinks>
+      <div className="relative min-h-screen">
+        <AmbientWaves variant="panel" />
+        <div className="relative z-[1] flex min-h-screen gap-3 p-3 lg:gap-4 lg:p-4">
+          <div className="sticky top-4 hidden h-[calc(100vh-2rem)] shrink-0 lg:block">
             <Sidebar
-              collapsed={false}
+              collapsed={collapsed}
               unreadMessages={unreadMessages}
-              onToggleCollapsed={() => setMobileOpen(false)}
-              onNavigate={() => setMobileOpen(false)}
+              onToggleCollapsed={toggleCollapsed}
             />
           </div>
-        </div>
-      )}
 
-      <div className="flex min-w-0 flex-1 flex-col gap-3 lg:gap-4">
-        <AppHeader
-          userName={userName}
-          userEmail={userEmail}
-          userImage={userImage}
-          unreadMessages={unreadMessages}
-          onOpenMobileNav={() => setMobileOpen(true)}
-        />
-        <main className="min-w-0 flex-1">{children}</main>
+          {mobileOpen && (
+            <div className="fixed inset-0 z-50 lg:hidden">
+              <button
+                type="button"
+                className="absolute inset-0 bg-[#17141f]/40"
+                aria-label="Close menu"
+                onClick={() => setMobileOpen(false)}
+              />
+              <div className="absolute inset-y-3 left-3 w-[min(84vw,280px)]">
+                <Sidebar
+                  collapsed={false}
+                  unreadMessages={unreadMessages}
+                  onToggleCollapsed={() => setMobileOpen(false)}
+                  onNavigate={() => setMobileOpen(false)}
+                />
+              </div>
+            </div>
+          )}
+
+          <div className="flex min-w-0 flex-1 flex-col gap-3 lg:gap-4">
+            <AppHeader
+              userName={userName}
+              userEmail={userEmail}
+              userImage={userImage}
+              unreadMessages={unreadMessages}
+              onOpenMobileNav={() => setMobileOpen(true)}
+            />
+            <main className="relative z-[1] min-w-0 flex-1">
+              <GsapPageMotion>{children}</GsapPageMotion>
+            </main>
+          </div>
+          <SupportButton />
+        </div>
       </div>
-      <SupportButton />
-    </div>
+    </SectionTransitionProvider>
   );
 }
