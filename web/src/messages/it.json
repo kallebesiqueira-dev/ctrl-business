@@ -255,9 +255,14 @@
     }
   },
   "prospecting": {
+    "eyebrow": "Prospezione con IA",
     "title": "Trova nuovi clienti con l'Intelligenza Artificiale",
-    "subtitle": "Descrivi il cliente ideale: l'IA interpreta la richiesta, cerca le aziende su Google Maps e le salva nei tuoi lead.",
+    "titleLead": "Trova nuovi clienti con",
+    "titleHighlight": "l'Intelligenza Artificiale",
+    "subtitle": "Individua aziende in target, raccogli contatti verificati, qualifica i lead e avvia automaticamente le prime interazioni.",
+    "heroAlt": "Mascotte CTRL con laptop che mostra la mappa dei lead",
     "placeholder": "Es. studi commercialisti a Milano",
+    "queryLabel": "Descrivi il cliente ideale",
     "start": "Avvia la prospezione con IA",
     "starting": "Avvio in corso…",
     "interpretedByAi": "Richiesta interpretata dall'IA",
@@ -267,6 +272,57 @@
     "results": "{count} risultati",
     "map": "Mappa dei lead",
     "noMapData": "Nessun lead con coordinate da mostrare sulla mappa.",
+    "kpis": {
+      "found": "Aziende trovate",
+      "qualified": "Lead qualificati",
+      "contacted": "Contatti avviati",
+      "replies": "Risposte ricevute"
+    },
+    "howItWorks": "Come funziona la prospezione con IA",
+    "steps": {
+      "target": "Definisci il target",
+      "find": "Trova aziende",
+      "collect": "Raccogli i contatti",
+      "qualify": "Qualifica con l'IA",
+      "campaign": "Avvia la campagna"
+    },
+    "latestLeads": "Ultimi lead trovati",
+    "viewAll": "Vedi tutti",
+    "noLeads": "Nessun lead ancora. Configura la ricerca e avvia la prima prospezione.",
+    "openLead": "Apri lead",
+    "contactLead": "Contatta",
+    "moreActions": "Altre azioni",
+    "configure": "Configura la ricerca",
+    "sector": "Settore",
+    "sectorPlaceholder": "Seleziona il settore",
+    "area": "Area geografica",
+    "areaPlaceholder": "Seleziona l'area",
+    "size": "Dimensione azienda",
+    "sizePlaceholder": "Seleziona la dimensione",
+    "sectors": {
+      "restaurants": "Ristorazione",
+      "construction": "Edilizia e ristrutturazioni",
+      "health": "Servizi sanitari",
+      "accounting": "Studi commercialisti",
+      "legal": "Studi legali",
+      "retail": "Commercio al dettaglio",
+      "hospitality": "Hotel e ospitalità",
+      "services": "Servizi alle imprese"
+    },
+    "areas": {
+      "chItLombardy": "Svizzera, Italia (Lombardia)",
+      "lugano": "Lugano, CH",
+      "zurich": "Zurigo, CH",
+      "milan": "Milano, IT",
+      "como": "Como, IT",
+      "ticino": "Ticino, CH",
+      "lombardy": "Lombardia, IT"
+    },
+    "sizes": {
+      "under50": "Meno di 50 dipendenti",
+      "from50to200": "50–200 dipendenti",
+      "over200": "Oltre 200 dipendenti"
+    },
     "status": {
       "pending": "In attesa",
       "running": "In esecuzione",
@@ -278,7 +334,7 @@
     "errors": {
       "SCRAPER_NOT_CONFIGURED": "Il worker di scraping non è configurato. Imposta SCRAPER_API_URL e avvia il servizio Google Maps Scraper.",
       "WORKER_ERROR": "Il worker di scraping non risponde. Verifica che il servizio sia attivo.",
-      "INVALID_QUERY": "Inserisci una descrizione di almeno 3 caratteri."
+      "INVALID_QUERY": "Inserisci una descrizione di almeno 3 caratteri oppure seleziona un settore."
     }
   },
   "leads": {

@@ -255,9 +255,14 @@
     }
   },
   "prospecting": {
+    "eyebrow": "AI Prospecting",
     "title": "Find new customers with Artificial Intelligence",
-    "subtitle": "Describe your ideal customer: the AI interprets the request, searches companies on Google Maps and saves them to your leads.",
+    "titleLead": "Find new customers with",
+    "titleHighlight": "Artificial Intelligence",
+    "subtitle": "Identify target companies, collect verified contacts, qualify leads and automatically start the first conversations.",
+    "heroAlt": "CTRL mascot with a laptop showing the lead map",
     "placeholder": "E.g. accounting firms in Milan",
+    "queryLabel": "Describe your ideal customer",
     "start": "Start AI prospecting",
     "starting": "Starting…",
     "interpretedByAi": "Request interpreted by AI",
@@ -267,6 +272,57 @@
     "results": "{count} results",
     "map": "Lead map",
     "noMapData": "No leads with coordinates to show on the map.",
+    "kpis": {
+      "found": "Companies found",
+      "qualified": "Qualified leads",
+      "contacted": "Contacts started",
+      "replies": "Replies received"
+    },
+    "howItWorks": "How AI prospecting works",
+    "steps": {
+      "target": "Define the target",
+      "find": "Find companies",
+      "collect": "Collect contacts",
+      "qualify": "Qualify with AI",
+      "campaign": "Launch the campaign"
+    },
+    "latestLeads": "Latest leads found",
+    "viewAll": "View all",
+    "noLeads": "No leads yet. Configure the search and start your first prospecting run.",
+    "openLead": "Open lead",
+    "contactLead": "Contact",
+    "moreActions": "More actions",
+    "configure": "Configure the search",
+    "sector": "Industry",
+    "sectorPlaceholder": "Select the industry",
+    "area": "Geographic area",
+    "areaPlaceholder": "Select the area",
+    "size": "Company size",
+    "sizePlaceholder": "Select the size",
+    "sectors": {
+      "restaurants": "Restaurants",
+      "construction": "Construction and renovation",
+      "health": "Healthcare services",
+      "accounting": "Accounting firms",
+      "legal": "Law firms",
+      "retail": "Retail",
+      "hospitality": "Hotels and hospitality",
+      "services": "Business services"
+    },
+    "areas": {
+      "chItLombardy": "Switzerland, Italy (Lombardy)",
+      "lugano": "Lugano, CH",
+      "zurich": "Zurich, CH",
+      "milan": "Milan, IT",
+      "como": "Como, IT",
+      "ticino": "Ticino, CH",
+      "lombardy": "Lombardy, IT"
+    },
+    "sizes": {
+      "under50": "Fewer than 50 employees",
+      "from50to200": "50–200 employees",
+      "over200": "More than 200 employees"
+    },
     "status": {
       "pending": "Pending",
       "running": "Running",
@@ -278,7 +334,7 @@
     "errors": {
       "SCRAPER_NOT_CONFIGURED": "The scraping worker is not configured. Set SCRAPER_API_URL and start the Google Maps Scraper service.",
       "WORKER_ERROR": "The scraping worker is not responding. Check that the service is running.",
-      "INVALID_QUERY": "Enter a description of at least 3 characters."
+      "INVALID_QUERY": "Enter a description of at least 3 characters or select an industry."
     }
   },
   "leads": {

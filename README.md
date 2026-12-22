@@ -62,7 +62,7 @@ I limiti per piano sono nella tabella `plans` (colonna `limits`, JSONB) e sono m
 
 ## Redesign visivo
 
-Il redesign procede schermata per schermata. La prima è **Login** (e lo shell auth condiviso con Registrati): pannello brand a sinistra, form a destra, selettore lingua IT/EN e logo compatto solo su mobile. La seconda è **Home** con lo shell condiviso (sidebar + topbar): ricerca, lingua, notifiche, menu utente e dashboard con dati reali dell'organizzazione.
+Il redesign procede schermata per schermata. La prima è **Login** (e lo shell auth condiviso con Registrati): pannello brand a sinistra, form a destra, selettore lingua IT/EN e logo compatto solo su mobile. La seconda è **Home** con lo shell condiviso (sidebar + topbar): ricerca, lingua, notifiche, menu utente e dashboard con dati reali dell'organizzazione. La terza è **Prospezione IA**: hero, KPI reali, percorso di ricerca, ultimi lead e pannello per avviare la prospezione, mantenendo job, mappa e salvataggio lead.
 
 ## Test
 
