@@ -4,11 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Logo } from "@/components/brand/logo";
-import { Button } from "@/components/ui/button";
-import { Input, Label } from "@/components/ui/input";
-import { authClient } from "@/lib/auth-client";
+import { ArrowRight } from "lucide-react";
+import { AuthEmailField, AuthPasswordField } from "@/components/auth/auth-fields";
 import { GoogleIcon } from "@/components/brand/google-icon";
+import { authClient } from "@/lib/auth-client";
 
 export default function LoginPage() {
   const t = useTranslations("auth");
@@ -39,78 +38,80 @@ export default function LoginPage() {
 
   return (
     <div>
-      <div className="mb-8 hidden lg:block">
-        <Logo />
-      </div>
-      <h2 className="text-2xl font-bold text-ink">{t("loginTitle")}</h2>
-      <p className="mt-2 text-sm text-ink-soft">{t("loginSubtitle")}</p>
+      <h2 className="text-center text-[1.85rem] font-extrabold tracking-[-0.03em] text-ink">
+        {t("loginTitle")}
+      </h2>
+      <p className="mx-auto mt-2 max-w-[22rem] text-center text-sm leading-relaxed text-ink-soft">
+        {t("loginSubtitle")}
+      </p>
 
-      <form onSubmit={onSubmit} className="mt-8 space-y-4">
-        <div>
-          <Label htmlFor="email">{tc("email")}</Label>
-          <Input
-            id="email"
-            type="email"
-            autoComplete="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        </div>
-        <div>
-          <Label htmlFor="password">{tc("password")}</Label>
-          <Input
-            id="password"
-            type="password"
-            autoComplete="current-password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-        </div>
+      <form onSubmit={onSubmit} className="mt-8 space-y-3.5">
+        <AuthEmailField
+          id="email"
+          label={tc("email")}
+          placeholder={tc("email")}
+          value={email}
+          onChange={setEmail}
+        />
+        <AuthPasswordField
+          id="password"
+          label={tc("password")}
+          placeholder={tc("password")}
+          value={password}
+          onChange={setPassword}
+          autoComplete="current-password"
+          showLabel={t("showPassword")}
+          hideLabel={t("hidePassword")}
+        />
 
-        <div className="flex items-center justify-between text-sm">
+        <div className="flex items-center justify-between gap-3 pt-0.5 text-sm">
           <label className="flex items-center gap-2 text-ink-soft">
             <input
               type="checkbox"
               checked={remember}
               onChange={(e) => setRemember(e.target.checked)}
-              className="size-4 rounded accent-brand-600"
+              className="size-4 rounded border-[#d9d3e8] accent-brand-600"
             />
             {t("remember")}
           </label>
-          <Link href="/forgot-password" className="font-medium text-brand-600 hover:text-brand-700">
+          <Link
+            href="/forgot-password"
+            className="font-medium text-brand-600 transition hover:text-brand-700"
+          >
             {t("forgotPassword")}
           </Link>
         </div>
 
         {error && (
-          <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+          <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-600">
             {error}
           </p>
         )}
 
-        <Button type="submit" size="lg" className="w-full" disabled={loading}>
+        <button
+          type="submit"
+          disabled={loading}
+          className="auth-cta mt-1 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl text-[15px] font-semibold text-white shadow-[0_14px_30px_-12px_rgb(109_40_217_/_0.85)] transition hover:brightness-110 hover:shadow-[0_18px_34px_-12px_rgb(109_40_217_/_0.95)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-60"
+        >
           {loading ? tc("loading") : tc("login")}
-        </Button>
+          {!loading && <ArrowRight className="size-4" />}
+        </button>
       </form>
 
       <div className="my-6 flex items-center gap-3 text-xs text-ink-faint">
-        <span className="h-px flex-1 bg-brand-100" />
+        <span className="h-px flex-1 bg-[#ece7f4]" />
         {t("or")}
-        <span className="h-px flex-1 bg-brand-100" />
+        <span className="h-px flex-1 bg-[#ece7f4]" />
       </div>
 
-      <Button
+      <button
         type="button"
-        variant="outline"
-        size="lg"
-        className="w-full"
+        className="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-2xl border border-[#e4def0] bg-white text-sm font-semibold text-ink shadow-[0_8px_20px_-16px_rgb(76_29_149_/_0.45)] transition hover:border-brand-200 hover:bg-[#fcfbff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
         onClick={() => authClient.signIn.social({ provider: "google", callbackURL: "/app" })}
       >
-        <GoogleIcon className="size-4" />
+        <GoogleIcon className="size-[18px]" />
         {t("google")}
-      </Button>
+      </button>
 
       <p className="mt-8 text-center text-sm text-ink-soft">
         {t("noAccount")}{" "}

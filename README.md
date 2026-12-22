@@ -60,6 +60,10 @@ I limiti per piano sono nella tabella `plans` (colonna `limits`, JSONB) e sono m
 | `GOOGLE_CLIENT_ID/SECRET` | Google Cloud | login Google + Google Calendar |
 | `ADMIN_EMAILS` | — | gestione Centro Assistenza |
 
+## Redesign visivo
+
+Il redesign procede schermata per schermata. La prima è **Login** (e lo shell auth condiviso con Registrati): pannello brand a sinistra, form a destra, selettore lingua IT/EN e logo compatto solo su mobile.
+
 ## Test
 
 ```bash

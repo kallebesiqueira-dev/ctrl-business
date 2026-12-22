@@ -150,9 +150,20 @@
     "registerNow": "Registrati ora",
     "haveAccount": "Hai già un account?",
     "organizationName": "Nome azienda",
+    "showPassword": "Mostra password",
+    "hidePassword": "Nascondi password",
+    "italian": "Italiano",
+    "english": "English",
     "sidePanel": {
-      "title": "La piattaforma completa per automatizzare il tuo marketing e le vendite.",
-      "subtitle": "Email marketing, automazioni, segmenti, Google Calendar e molto altro, in un unico posto."
+      "titleLead": "La piattaforma completa per automatizzare il tuo",
+      "titleHighlight": "marketing e le vendite.",
+      "subtitle": "Email marketing, automazioni, segmenti, Google Calendar e molto altro, in un unico posto.",
+      "heroAlt": "Mascotte CTRL con laptop che mostra i risultati di marketing",
+      "emailMarketing": "Email\nMarketing",
+      "calendar": "Google\nCalendar",
+      "automations": "Automazioni",
+      "segments": "Segmenti",
+      "results": "Risultati"
     },
     "errors": {
       "invalidCredentials": "Credenziali non valide. Riprova.",

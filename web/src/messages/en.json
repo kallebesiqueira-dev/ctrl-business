@@ -150,9 +150,20 @@
     "registerNow": "Sign up now",
     "haveAccount": "Already have an account?",
     "organizationName": "Company name",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "italian": "Italiano",
+    "english": "English",
     "sidePanel": {
-      "title": "The complete platform to automate your marketing and sales.",
-      "subtitle": "Email marketing, automations, segments, Google Calendar and much more, in one place."
+      "titleLead": "The complete platform to automate your",
+      "titleHighlight": "marketing and sales.",
+      "subtitle": "Email marketing, automations, segments, Google Calendar and much more, in one place.",
+      "heroAlt": "CTRL mascot with a laptop showing marketing results",
+      "emailMarketing": "Email\nMarketing",
+      "calendar": "Google\nCalendar",
+      "automations": "Automations",
+      "segments": "Segments",
+      "results": "Results"
     },
     "errors": {
       "invalidCredentials": "Invalid credentials. Please try again.",
