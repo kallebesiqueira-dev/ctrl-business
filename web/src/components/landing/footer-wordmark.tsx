@@ -68,7 +68,7 @@ export function FooterWordmark() {
               x="500"
               y="104"
               textAnchor="middle"
-              textLength="992"
+              textLength="984"
               lengthAdjust="spacingAndGlyphs"
               fill="#000"
               fontSize="138"
@@ -76,7 +76,7 @@ export function FooterWordmark() {
             >
               CTRL  BUSINESS
             </text>
-            <text className="lp-footer-reg" x="336" y="48" textAnchor="start" fill="#000">
+            <text className="lp-footer-reg" x="312" y="52" textAnchor="start" fill="#000">
               ®
             </text>
           </mask>
