@@ -33,6 +33,7 @@ test.describe("shared dashboard shell", () => {
       "/app/leads",
       "/app/messages",
       "/app/email-marketing",
+      "/app/calendar",
       "/app/settings",
     ]) {
       await page.goto(path);

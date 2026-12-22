@@ -9,6 +9,8 @@ import {
   getConnection,
   listGoogleEvents,
   createGoogleEvent,
+  updateGoogleEvent,
+  deleteGoogleEvent,
   googleOAuthConfigured,
   CalendarNotConnectedError,
 } from "./google";
@@ -83,7 +85,7 @@ export async function getCalendarState() {
   };
 }
 
-const createAppointmentSchema = z.object({
+const appointmentFieldsSchema = z.object({
   title: z.string().trim().min(1).max(200),
   startsAt: z.coerce.date(),
   durationMinutes: z.coerce.number().int().min(15).max(480),
@@ -91,9 +93,33 @@ const createAppointmentSchema = z.object({
   withMeet: z.boolean().default(false),
 });
 
+const createAppointmentSchema = appointmentFieldsSchema;
+
 export type CreateAppointmentResult =
   | { ok: true; meetUrl: string | null }
   | { ok: false; error: "NOT_CONNECTED" | "CREATE_FAILED" | "LEAD_NOT_FOUND" };
+
+export type UpdateAppointmentResult =
+  | { ok: true; meetUrl: string | null }
+  | {
+      ok: false;
+      error: "NOT_CONNECTED" | "UPDATE_FAILED" | "LEAD_NOT_FOUND" | "NOT_FOUND";
+    };
+
+export type DeleteAppointmentResult =
+  | { ok: true }
+  | { ok: false; error: "NOT_CONNECTED" | "DELETE_FAILED" | "NOT_FOUND" };
+
+async function assertLeadInOrg(leadId: string | undefined, organizationId: string) {
+  if (!leadId) return true;
+  const db = getDb();
+  const [lead] = await db
+    .select({ id: schema.leads.id })
+    .from(schema.leads)
+    .where(and(eq(schema.leads.id, leadId), eq(schema.leads.organizationId, organizationId)))
+    .limit(1);
+  return Boolean(lead);
+}
 
 export async function createAppointment(
   input: z.input<typeof createAppointmentSchema>
@@ -105,18 +131,8 @@ export async function createAppointment(
   const connection = await getConnection(ctx.organizationId, ctx.userId);
   if (!connection) return { ok: false, error: "NOT_CONNECTED" };
 
-  if (data.leadId) {
-    const [lead] = await db
-      .select({ id: schema.leads.id })
-      .from(schema.leads)
-      .where(
-        and(
-          eq(schema.leads.id, data.leadId),
-          eq(schema.leads.organizationId, ctx.organizationId)
-        )
-      )
-      .limit(1);
-    if (!lead) return { ok: false, error: "LEAD_NOT_FOUND" };
+  if (!(await assertLeadInOrg(data.leadId, ctx.organizationId))) {
+    return { ok: false, error: "LEAD_NOT_FOUND" };
   }
 
   const endsAt = new Date(data.startsAt.getTime() + data.durationMinutes * 60_000);
@@ -157,6 +173,127 @@ export async function createAppointment(
       return { ok: false, error: "NOT_CONNECTED" };
     return { ok: false, error: "CREATE_FAILED" };
   }
+}
+
+const updateAppointmentSchema = appointmentFieldsSchema.extend({
+  eventId: z.string().trim().min(1).max(256),
+});
+
+export async function updateAppointment(
+  input: z.input<typeof updateAppointmentSchema>
+): Promise<UpdateAppointmentResult> {
+  const ctx = await requireOrg();
+  const data = updateAppointmentSchema.parse(input);
+  const db = getDb();
+
+  const connection = await getConnection(ctx.organizationId, ctx.userId);
+  if (!connection) return { ok: false, error: "NOT_CONNECTED" };
+
+  if (!(await assertLeadInOrg(data.leadId, ctx.organizationId))) {
+    return { ok: false, error: "LEAD_NOT_FOUND" };
+  }
+
+  const endsAt = new Date(data.startsAt.getTime() + data.durationMinutes * 60_000);
+
+  const [local] = await db
+    .select()
+    .from(schema.calendarEvents)
+    .where(
+      and(
+        eq(schema.calendarEvents.organizationId, ctx.organizationId),
+        eq(schema.calendarEvents.externalEventId, data.eventId)
+      )
+    )
+    .limit(1);
+
+  const googleId = local?.externalEventId ?? data.eventId;
+
+  try {
+    const event = await updateGoogleEvent(connection, googleId, {
+      title: data.title,
+      startsAt: data.startsAt,
+      endsAt,
+      withMeet: data.withMeet,
+    });
+
+    if (local) {
+      await db
+        .update(schema.calendarEvents)
+        .set({
+          title: data.title,
+          startsAt: data.startsAt,
+          endsAt,
+          leadId: data.leadId ?? null,
+          meetUrl: event.hangoutLink ?? local.meetUrl,
+        })
+        .where(eq(schema.calendarEvents.id, local.id));
+    } else {
+      await db.insert(schema.calendarEvents).values({
+        organizationId: ctx.organizationId,
+        connectionId: connection.id,
+        leadId: data.leadId ?? null,
+        externalEventId: event.id,
+        title: data.title,
+        startsAt: data.startsAt,
+        endsAt,
+        meetUrl: event.hangoutLink ?? null,
+      });
+    }
+
+    revalidatePath("/app/calendar");
+    return { ok: true, meetUrl: event.hangoutLink ?? local?.meetUrl ?? null };
+  } catch (err) {
+    if (err instanceof CalendarNotConnectedError)
+      return { ok: false, error: "NOT_CONNECTED" };
+    return { ok: false, error: "UPDATE_FAILED" };
+  }
+}
+
+export async function deleteAppointment(eventId: string): Promise<DeleteAppointmentResult> {
+  const ctx = await requireOrg();
+  const id = z.string().trim().min(1).max(256).parse(eventId);
+  const db = getDb();
+
+  const connection = await getConnection(ctx.organizationId, ctx.userId);
+  if (!connection) return { ok: false, error: "NOT_CONNECTED" };
+
+  const [local] = await db
+    .select()
+    .from(schema.calendarEvents)
+    .where(
+      and(
+        eq(schema.calendarEvents.organizationId, ctx.organizationId),
+        eq(schema.calendarEvents.externalEventId, id)
+      )
+    )
+    .limit(1);
+
+  const googleId = local?.externalEventId ?? id;
+
+  try {
+    await deleteGoogleEvent(connection, googleId);
+    if (local) {
+      await db
+        .delete(schema.calendarEvents)
+        .where(
+          and(
+            eq(schema.calendarEvents.id, local.id),
+            eq(schema.calendarEvents.organizationId, ctx.organizationId)
+          )
+        );
+    }
+    revalidatePath("/app/calendar");
+    return { ok: true };
+  } catch (err) {
+    if (err instanceof CalendarNotConnectedError)
+      return { ok: false, error: "NOT_CONNECTED" };
+    return { ok: false, error: "DELETE_FAILED" };
+  }
+}
+
+export async function syncCalendar() {
+  await requireOrg();
+  revalidatePath("/app/calendar");
 }
 
 export async function disconnectCalendar() {
