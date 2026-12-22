@@ -42,7 +42,7 @@
 }
 
 body {
-  background: var(--color-surface);
+  background: #f4f2fa;
   color: var(--color-ink);
   font-family: var(--font-sans);
 }

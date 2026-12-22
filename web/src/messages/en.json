@@ -185,17 +185,72 @@
     "planPro": "Pro Plan",
     "planProText": "More leads, automations and results.",
     "managePlan": "Manage plan",
-    "searchPlaceholder": "Search companies, contacts and opportunities…"
+    "searchPlaceholder": "Search companies, contacts or opportunities...",
+    "collapseSidebar": "Collapse menu",
+    "expandSidebar": "Expand menu",
+    "openMenu": "Open menu",
+    "notifications": "Notifications",
+    "noNotifications": "No new notifications.",
+    "unreadMessages": "{count} unread messages"
   },
   "app": {
     "welcome": "Hi, {name}!",
     "heroTitle": "CTRL Business Your growth hub.",
+    "heroLead": "Your hub for",
+    "heroHighlight": "growth.",
     "heroSubtitle": "Find new customers, communicate, automate and grow your company's sales with Artificial Intelligence.",
     "stats": {
       "leadsTotal": "Total leads",
       "leadsQualified": "Qualified leads",
       "customers": "Customers",
       "credits": "AI credits"
+    },
+    "quick": {
+      "findClients": "Find new customers",
+      "replyMessages": "Reply to messages",
+      "createCampaign": "Create email campaign",
+      "automate": "Automate tasks"
+    },
+    "assistant": {
+      "title": "CTRL AI Assistant ✨",
+      "subtitle": "How can I help you today?",
+      "searchSector": "Find companies in my industry",
+      "createCampaign": "Create and send an email campaign",
+      "qualifyLeads": "Qualify and organize my leads",
+      "suggestActions": "Suggest the next actions"
+    },
+    "journey": {
+      "title": "AI customer journey",
+      "subtitle": "From search to sale, simply and automatically.",
+      "prospect": "Smart prospecting",
+      "engage": "Contact engagement",
+      "qualify": "Lead qualification",
+      "meet": "Meeting scheduling",
+      "close": "Deal closing"
+    },
+    "cards": {
+      "company": "My company",
+      "companyFallback": "CTRL Business workspace",
+      "customize": "Customize strategy",
+      "activeCampaign": "Active campaign",
+      "noCampaign": "No campaign yet",
+      "noCampaignHint": "Create your first campaign to see its status here.",
+      "campaignStatus": {
+        "draft": "Draft",
+        "scheduled": "Scheduled",
+        "sending": "Running",
+        "sent": "Sent",
+        "paused": "Paused",
+        "canceled": "Canceled"
+      },
+      "qualifiedLeads": "Qualified leads",
+      "readyToContact": "Ready to contact",
+      "noQualified": "No qualified leads yet.",
+      "weeklyResults": "This week's results",
+      "deals": "deals",
+      "inProgress": "In progress",
+      "noDeals": "No deals this week.",
+      "viewResults": "View results"
     }
   },
   "prospecting": {

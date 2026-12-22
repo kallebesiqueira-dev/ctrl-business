@@ -185,17 +185,72 @@
     "planPro": "Piano Pro",
     "planProText": "Più lead, automazioni e risultati.",
     "managePlan": "Gestisci piano",
-    "searchPlaceholder": "Cerca aziende, contatti e opportunità…"
+    "searchPlaceholder": "Cerca aziende, contatti o opportunità...",
+    "collapseSidebar": "Comprimi menu",
+    "expandSidebar": "Espandi menu",
+    "openMenu": "Apri menu",
+    "notifications": "Notifiche",
+    "noNotifications": "Nessuna nuova notifica.",
+    "unreadMessages": "{count} messaggi da leggere"
   },
   "app": {
     "welcome": "Ciao, {name}!",
     "heroTitle": "CTRL Business Il tuo hub di crescita.",
+    "heroLead": "Il tuo hub di",
+    "heroHighlight": "crescita.",
     "heroSubtitle": "Trova nuovi clienti, comunica, automatizza e aumenta le vendite della tua azienda con l'Intelligenza Artificiale.",
     "stats": {
       "leadsTotal": "Lead totali",
       "leadsQualified": "Lead qualificati",
       "customers": "Clienti",
       "credits": "Crediti IA"
+    },
+    "quick": {
+      "findClients": "Trovare nuovi clienti",
+      "replyMessages": "Rispondere ai messaggi",
+      "createCampaign": "Creare campagna e-mail",
+      "automate": "Automatizzare le attività"
+    },
+    "assistant": {
+      "title": "Assistente CTRL IA ✨",
+      "subtitle": "Come posso aiutarti oggi?",
+      "searchSector": "Cerca aziende nel mio settore",
+      "createCampaign": "Crea e invia una campagna e-mail",
+      "qualifyLeads": "Qualifica e organizza i miei lead",
+      "suggestActions": "Suggerisci le prossime azioni"
+    },
+    "journey": {
+      "title": "Percorso del Cliente con IA",
+      "subtitle": "Dalla ricerca alla vendita, in modo semplice e automatico.",
+      "prospect": "Prospezione intelligente",
+      "engage": "Coinvolgimento dei contatti",
+      "qualify": "Qualifica dei lead",
+      "meet": "Pianificazione degli incontri",
+      "close": "Chiusura delle vendite"
+    },
+    "cards": {
+      "company": "La mia azienda",
+      "companyFallback": "Workspace CTRL Business",
+      "customize": "Personalizza la strategia",
+      "activeCampaign": "Campagna attiva",
+      "noCampaign": "Nessuna campagna",
+      "noCampaignHint": "Crea la prima campagna per vedere lo stato qui.",
+      "campaignStatus": {
+        "draft": "Bozza",
+        "scheduled": "Programmata",
+        "sending": "In esecuzione",
+        "sent": "Inviata",
+        "paused": "In pausa",
+        "canceled": "Annullata"
+      },
+      "qualifiedLeads": "Lead qualificati",
+      "readyToContact": "Pronti per il contatto",
+      "noQualified": "Nessun lead qualificato ancora.",
+      "weeklyResults": "Risultati della settimana",
+      "deals": "trattative",
+      "inProgress": "In corso",
+      "noDeals": "Nessuna trattativa questa settimana.",
+      "viewResults": "Vedi risultati"
     }
   },
   "prospecting": {
