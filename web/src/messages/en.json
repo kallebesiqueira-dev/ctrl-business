@@ -338,8 +338,34 @@
     }
   },
   "leads": {
+    "eyebrow": "Leads & Customers",
     "title": "Manage your leads and customers in one place.",
-    "subtitle": "Organize contacts, track opportunities and turn leads into customers.",
+    "titleLead": "Manage your leads",
+    "titleHighlight": "and customers in one place.",
+    "subtitle": "Organize contacts, track opportunities, manage deals and turn leads into real customers.",
+    "heroAlt": "CTRL mascot with a laptop showing the sales pipeline",
+    "kpis": {
+      "total": "Total contacts",
+      "active": "Active leads",
+      "customers": "Customers",
+      "opportunities": "Opportunities",
+      "dealValue": "Deal value"
+    },
+    "pipelineTitle": "Sales pipeline",
+    "viewPipeline": "View pipeline",
+    "viewTable": "Table view",
+    "pipeline": {
+      "new": "New leads",
+      "qualification": "Qualification",
+      "proposal": "Proposal",
+      "negotiation": "Negotiation",
+      "customer": "Customer"
+    },
+    "scoreValue": "Score {score}",
+    "nextActions": "Next actions",
+    "noActions": "No upcoming actions.",
+    "dueToday": "Today",
+    "dueTomorrow": "Tomorrow",
     "searchPlaceholder": "Search by name, email or industry…",
     "newLead": "New lead",
     "empty": "No leads found. Start a prospecting search or add a lead manually.",

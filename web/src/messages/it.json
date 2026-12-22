@@ -338,8 +338,34 @@
     }
   },
   "leads": {
+    "eyebrow": "Lead e Clienti",
     "title": "Gestisci i tuoi lead e clienti in un unico posto.",
-    "subtitle": "Organizza contatti, monitora le opportunità e trasforma i lead in clienti.",
+    "titleLead": "Gestisci i tuoi lead",
+    "titleHighlight": "e clienti in un unico posto.",
+    "subtitle": "Organizza contatti, monitora le opportunità, gestisci le trattative e trasforma i lead in clienti reali.",
+    "heroAlt": "Mascotte CTRL con laptop che mostra la pipeline di vendita",
+    "kpis": {
+      "total": "Totale contatti",
+      "active": "Lead attivi",
+      "customers": "Clienti",
+      "opportunities": "Opportunità",
+      "dealValue": "Valore in trattativa"
+    },
+    "pipelineTitle": "Pipeline di vendita",
+    "viewPipeline": "Vedi pipeline",
+    "viewTable": "Vista tabella",
+    "pipeline": {
+      "new": "Nuovi lead",
+      "qualification": "Qualificazione",
+      "proposal": "Proposta",
+      "negotiation": "Trattativa",
+      "customer": "Cliente"
+    },
+    "scoreValue": "Punteggio {score}",
+    "nextActions": "Prossime azioni",
+    "noActions": "Nessuna azione in programma.",
+    "dueToday": "Oggi",
+    "dueTomorrow": "Domani",
     "searchPlaceholder": "Cerca per nome, email o settore…",
     "newLead": "Nuovo lead",
     "empty": "Nessun lead trovato. Avvia una prospezione o aggiungi un lead manualmente.",
