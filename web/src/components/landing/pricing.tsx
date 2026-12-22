@@ -41,6 +41,10 @@ const PLAN_ICONS: Record<LandingPlan["id"], LucideIcon[]> = {
   premium: [Layers, Zap, SearchCheck, GitBranch, Cpu, LineChart, Headphones],
 };
 
+function formatPeriod(perMonth: string) {
+  return perMonth.startsWith("/") && !perMonth.startsWith("/ ") ? `/ ${perMonth.slice(1)}` : perMonth;
+}
+
 const PLAN_CTA: Record<LandingPlan["id"], string> = {
   free: "lp-btn-dark",
   pro: "lp-btn-ink",
@@ -74,8 +78,9 @@ export function PricingPlans({
               <p className="lp-plan-line">{plan.line}</p>
             </header>
             <div className="lp-plan-price">
-              <strong>{plan.price}</strong>
-              <span>{plan.id === "free" ? plan.duration : perMonth}</span>
+              <span className="lp-plan-currency">€</span>
+              <strong>{plan.price.replace(/[^\d]/g, "")}</strong>
+              <span className="lp-plan-per">{plan.id === "free" ? plan.duration : formatPeriod(perMonth)}</span>
             </div>
             <p className="lp-plan-billing">{plan.billing}</p>
             <ul className="lp-plan-limits">

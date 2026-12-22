@@ -1777,15 +1777,29 @@ html.lp-motion .lp-page {
 .lp-plan-price {
   display: flex;
   align-items: baseline;
-  gap: 6px;
-  min-height: 64px;
+  gap: 4px;
+  min-height: 84px;
   margin: 10px 0 0;
 }
 
+.lp-plan-currency {
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .lp-plan-price strong {
-  font-size: 56px;
+  font-size: clamp(72px, 5.6vw, 84px);
+  font-weight: 900;
   letter-spacing: -0.05em;
   line-height: 0.9;
+}
+
+.lp-plan-per {
+  margin-left: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  opacity: 0.72;
 }
 
 .lp-plan-billing {
