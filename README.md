@@ -37,6 +37,15 @@ npm run db:seed              # piani (Free/Pro/Premium) + registro agenti AI
 npm run dev
 ```
 
+## Deploy su Vercel
+
+1. Crea un database Neon e imposta `DATABASE_URL` con `sslmode=require`.
+2. Imposta `APP_URL`, `BETTER_AUTH_URL` e `NEXT_PUBLIC_APP_URL` sull'URL pubblico `https://...`.
+3. Imposta `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET`.
+4. Per l'IA iniziale usa Groq: `AI_PROVIDER=auto` (o `groq`), `GROQ_API_KEY` e `GROQ_MODEL=llama-3.3-70b-versatile`. I model id `claude-*` salvati nel database vengono rimappati automaticamente su `GROQ_MODEL`.
+5. In Google Cloud aggiungi l'origine `APP_URL` e i redirect `${APP_URL}/api/auth/callback/google` e `${APP_URL}/api/google-calendar/callback`.
+6. Dopo il deploy esegui `npm run db:push` e `npm run db:seed` contro il database Neon.
+
 ## Piani
 
 | Piano | Prezzo | Note |
@@ -52,12 +61,15 @@ I limiti per piano sono nella tabella `plans` (colonna `limits`, JSONB) e sono m
 | Variabile | Servizio | Usata per |
 |---|---|---|
 | `DATABASE_URL` | Neon PostgreSQL | tutto il data layer |
+| `APP_URL` / `BETTER_AUTH_URL` / `NEXT_PUBLIC_APP_URL` | — | URL pubblico, cookie Better Auth e redirect OAuth |
 | `BETTER_AUTH_SECRET` | — | sessioni, cifratura token, firme HMAC |
-| `ANTHROPIC_API_KEY` | Anthropic | agenti IA (qualificazione, comunicazione, follow-up) |
+| `AI_PROVIDER` | — | `auto` (default), `groq` o `anthropic` |
+| `GROQ_API_KEY` + `GROQ_MODEL` | Groq | provider IA iniziale (`llama-3.3-70b-versatile`) |
+| `ANTHROPIC_API_KEY` | Anthropic | provider IA alternativo |
 | `SCRAPER_API_URL` | gosom/google-maps-scraper (Docker) | prospezione Google Maps |
 | `RESEND_API_KEY` + `EMAIL_FROM` | Resend | e-mail transazionali e campagne |
 | `WHATSAPP_*` | Meta WhatsApp Business Platform | canale WhatsApp + webhook |
-| `GOOGLE_CLIENT_ID/SECRET` | Google Cloud | login Google + Google Calendar |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google Cloud | login Google + Google Calendar |
 | `ADMIN_EMAILS` | — | gestione Centro Assistenza |
 
 ## Landing page
