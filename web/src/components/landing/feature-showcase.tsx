@@ -2,15 +2,69 @@
 
 import { useRef, useState } from "react";
 import gsap from "gsap";
+import {
+  BarChart3,
+  Bot,
+  Check,
+  Copy,
+  Filter,
+  Flag,
+  Inbox,
+  Kanban,
+  Layers,
+  LayoutDashboard,
+  MapPinned,
+  MessageSquare,
+  PieChart,
+  Radar,
+  Route,
+  Sparkles,
+  Target,
+  type LucideIcon,
+} from "lucide-react";
 import { Tilt3D } from "./tilt-3d";
+
+export type ShowcaseHighlight = {
+  icon: string;
+  label: string;
+};
 
 export type ShowcaseTab = {
   id: string;
   label: string;
-  title: string;
+  eyebrow: string;
+  icon: string;
+  titleLead: string;
+  titleAccent: string;
   text: string;
+  highlights: ShowcaseHighlight[];
   src: string;
 };
+
+const SHOWCASE_ICONS: Record<string, LucideIcon> = {
+  home: LayoutDashboard,
+  radar: Radar,
+  layers: Layers,
+  message: MessageSquare,
+  chart: BarChart3,
+  route: Route,
+  bot: Bot,
+  map: MapPinned,
+  spark: Sparkles,
+  target: Target,
+  copy: Copy,
+  kanban: Kanban,
+  filter: Filter,
+  inbox: Inbox,
+  check: Check,
+  pie: PieChart,
+  flag: Flag,
+};
+
+function ShowcaseIcon({ name }: { name: string }) {
+  const Icon = SHOWCASE_ICONS[name] ?? LayoutDashboard;
+  return <Icon size={14} strokeWidth={2.4} />;
+}
 
 export function FeatureShowcase({ tabs }: { tabs: ShowcaseTab[] }) {
   const [active, setActive] = useState(tabs[0]?.id ?? "");
@@ -58,8 +112,26 @@ export function FeatureShowcase({ tabs }: { tabs: ShowcaseTab[] }) {
       {current ? (
         <div className="lp-showcase-panel" ref={panel}>
           <div className="lp-showcase-copy">
-            <h3>{current.title}</h3>
+            <p className="lp-live-pill">
+              <span className="lp-showcase-ico" aria-hidden="true">
+                <ShowcaseIcon name={current.icon} />
+              </span>
+              {current.eyebrow}
+            </p>
+            <h3>
+              {current.titleLead} <em>{current.titleAccent}</em>
+            </h3>
             <p className="lp-lead">{current.text}</p>
+            <ul className="lp-showcase-highlights">
+              {current.highlights.map((item) => (
+                <li key={item.label}>
+                  <span aria-hidden="true">
+                    <ShowcaseIcon name={item.icon} />
+                  </span>
+                  {item.label}
+                </li>
+              ))}
+            </ul>
           </div>
           <Tilt3D className="lp-tilt lp-frame" max={7}>
             <div className="lp-frame-bar">
@@ -69,7 +141,7 @@ export function FeatureShowcase({ tabs }: { tabs: ShowcaseTab[] }) {
               <p>business.ctrl / {current.label}</p>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={current.src} alt={current.title} width={1440} height={900} />
+            <img src={current.src} alt={`${current.titleLead} ${current.titleAccent}`} width={1440} height={900} />
           </Tilt3D>
         </div>
       ) : null}

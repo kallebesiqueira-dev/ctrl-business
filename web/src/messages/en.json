@@ -243,36 +243,77 @@
       "title1": "Everything",
       "title2": "you need to",
       "titleAccent": "grow",
+      "lead": "One workspace where AI finds, qualifies, and starts conversations for you.",
       "tabs": [
         {
           "id": "home",
           "label": "Home",
-          "title": "The operating hub, at a glance",
-          "text": "KPIs, customer journey and AI assistant on the same dashboard. Every visit starts from the organization's real data."
+          "eyebrow": "Home · live hub",
+          "icon": "home",
+          "titleLead": "Your command center,",
+          "titleAccent": "at a glance.",
+          "text": "KPIs, customer journey and AI assistant in one view. Open Home and start again from live data.",
+          "highlights": [
+            { "icon": "chart", "label": "Live KPIs" },
+            { "icon": "route", "label": "Customer journey" },
+            { "icon": "bot", "label": "AI assistant" }
+          ]
         },
         {
           "id": "prospecting",
           "label": "AI Prospecting",
-          "title": "Google Maps, enrichment and scoring",
-          "text": "Describe your ideal customer. The engine finds real companies, enriches public data and assigns a quality score."
+          "eyebrow": "Prospecting · AI search",
+          "icon": "radar",
+          "titleLead": "Find real companies,",
+          "titleAccent": "already scored.",
+          "text": "Describe your ideal customer. The engine searches Google Maps, enriches the data and ranks the best leads.",
+          "highlights": [
+            { "icon": "map", "label": "Maps search" },
+            { "icon": "spark", "label": "Enriched data" },
+            { "icon": "target", "label": "Score 0–100" }
+          ]
         },
         {
           "id": "leads",
           "label": "Leads & Customers",
-          "title": "Kanban pipeline and segments",
-          "text": "Deduplication, sales stages and dynamic segments. Every opportunity stays visible from first search to close."
+          "eyebrow": "CRM · Kanban pipeline",
+          "icon": "layers",
+          "titleLead": "Every deal,",
+          "titleAccent": "from search to close.",
+          "text": "Deduplication, sales stages and dynamic segments. Every opportunity stays visible without scattered sheets.",
+          "highlights": [
+            { "icon": "copy", "label": "Deduped" },
+            { "icon": "kanban", "label": "Live Kanban" },
+            { "icon": "filter", "label": "Segments" }
+          ]
         },
         {
           "id": "messages",
           "label": "Messages",
-          "title": "Omnichannel, always under control",
-          "text": "WhatsApp and email in one inbox. The AI suggests, you approve. No send leaves without authorization."
+          "eyebrow": "Messages · one inbox",
+          "icon": "message",
+          "titleLead": "WhatsApp and email,",
+          "titleAccent": "under your control.",
+          "text": "The AI suggests the reply, you approve it. No message leaves without your authorization.",
+          "highlights": [
+            { "icon": "inbox", "label": "One inbox" },
+            { "icon": "spark", "label": "AI drafts" },
+            { "icon": "check", "label": "Approved send" }
+          ]
         },
         {
           "id": "results",
           "label": "Results",
-          "title": "Attribution, velocity and goals",
-          "text": "Conversion, lead source, campaign performance and monthly goals. The numbers come from platform data."
+          "eyebrow": "Results · analytics",
+          "icon": "chart",
+          "titleLead": "The numbers that show",
+          "titleAccent": "what is converting.",
+          "text": "Conversion, lead source and monthly goals come from platform data, not from estimates.",
+          "highlights": [
+            { "icon": "chart", "label": "Conversion" },
+            { "icon": "pie", "label": "Lead source" },
+            { "icon": "flag", "label": "Goals" }
+          ]
         }
       ]
     },
@@ -331,10 +372,15 @@
       "tags": ["One-time setup", "AI search included", "Real-time score"]
     },
     "bentoShowcase": {
-      "kicker": "In your pocket",
-      "title": "The engine, on your phone.",
-      "text": "Search, qualify and reply even away from your desk.",
-      "stat": "Mobile app · live",
+      "kicker": "In your pocket · always live",
+      "titleLead": "Your AI team,",
+      "titleAccent": "always in your pocket.",
+      "text": "Check new lead scores, approve a WhatsApp follow-up, and track deals in 30 seconds — even away from your desk.",
+      "chips": [
+        { "icon": "zap", "label": "Replies in 30s" },
+        { "icon": "phone", "label": "Native web app" },
+        { "icon": "bell", "label": "Hot lead alerts" }
+      ],
       "pills": ["Score 0–100", "One inbox", "Live pipeline"]
     },
     "bentoCards": [

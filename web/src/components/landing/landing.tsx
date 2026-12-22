@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { ArrowUpRight, Check, Mail } from "lucide-react";
+import { ArrowUpRight, BellRing, Check, Mail, Smartphone, Zap, type LucideIcon } from "lucide-react";
 import { AmbientWaves } from "@/components/background/ambient-waves";
 import { Logo } from "@/components/brand/logo";
 import { LandingMotion, landingBootScript } from "./motion";
@@ -15,6 +15,12 @@ import { Phone3D } from "./phone-3d";
 import { Tilt3D } from "./tilt-3d";
 import { WaveMarquee } from "./wave-marquee";
 import { LandingMobileNav } from "./mobile-nav";
+
+const FLAGSHIP_ICONS: Record<string, LucideIcon> = {
+  zap: Zap,
+  phone: Smartphone,
+  bell: BellRing,
+};
 
 function Lines({ lines }: { lines: ReactNode[] }) {
   return (
@@ -95,7 +101,16 @@ export async function Landing() {
   const tc = await getTranslations("common");
   const year = new Date().getFullYear();
 
-  const showcaseTabs = (t.raw("showcase.tabs") as Array<{ id: keyof typeof SHOTS; label: string; title: string; text: string }>).map(
+  const showcaseTabs = (t.raw("showcase.tabs") as Array<{
+    id: keyof typeof SHOTS;
+    label: string;
+    eyebrow: string;
+    icon: string;
+    titleLead: string;
+    titleAccent: string;
+    text: string;
+    highlights: Array<{ icon: string; label: string }>;
+  }>).map(
     (tab) => ({
       ...tab,
       src: SHOTS[tab.id],
@@ -297,15 +312,32 @@ export async function Landing() {
                 />
               </h2>
               </div>
-              <p className="lp-lead">{t("hero.subtitle")}</p>
+              <p className="lp-lead">{t("showcase.lead")}</p>
             </div>
             <div className="lp-flagship" data-reveal="">
               <Phone3D src="/images/landing-mobile-app.png" pills={t.raw("bentoShowcase.pills") as string[]} />
               <div className="lp-flagship-copy">
-                <p className="lp-tile-tag">{t("bentoShowcase.kicker")}</p>
-                <h3>{t("bentoShowcase.title")}</h3>
+                <p className="lp-live-pill">
+                  <i />
+                  {t("bentoShowcase.kicker")}
+                </p>
+                <h3>
+                  {t("bentoShowcase.titleLead")} <em>{t("bentoShowcase.titleAccent")}</em>
+                </h3>
                 <p>{t("bentoShowcase.text")}</p>
-                <span className="lp-flagship-stat">{t("bentoShowcase.stat")}</span>
+                <ul className="lp-flagship-chips">
+                  {(t.raw("bentoShowcase.chips") as Array<{ icon: string; label: string }>).map((chip) => {
+                    const Icon = FLAGSHIP_ICONS[chip.icon] ?? Zap;
+                    return (
+                      <li key={chip.label}>
+                        <span aria-hidden="true">
+                          <Icon size={13} strokeWidth={2.4} />
+                        </span>
+                        {chip.label}
+                      </li>
+                    );
+                  })}
+                </ul>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/images/landing-bento-woman.webp" alt="" width={1278} height={1231} />
               </div>

@@ -243,36 +243,77 @@
       "title1": "Tutto quello",
       "title2": "che serve per",
       "titleAccent": "crescere",
+      "lead": "Un solo spazio dove l'IA cerca, qualifica e avvia le conversazioni al posto tuo.",
       "tabs": [
         {
           "id": "home",
           "label": "Home",
-          "title": "Il hub operativo, a colpo d'occhio",
-          "text": "KPI, percorso cliente e assistente IA nella stessa dashboard. Ogni visita riparte dai dati reali dell'organizzazione."
+          "eyebrow": "Home · hub live",
+          "icon": "home",
+          "titleLead": "Il tuo centro di comando,",
+          "titleAccent": "a colpo d'occhio.",
+          "text": "KPI, percorso cliente e assistente IA nella stessa vista. Apri la Home e riparti subito dai dati reali.",
+          "highlights": [
+            { "icon": "chart", "label": "KPI in tempo reale" },
+            { "icon": "route", "label": "Percorso cliente" },
+            { "icon": "bot", "label": "Assistente IA" }
+          ]
         },
         {
           "id": "prospecting",
           "label": "Prospezione IA",
-          "title": "Google Maps, arricchimento e scoring",
-          "text": "Descrivi il cliente ideale. Il motore cerca aziende reali, arricchisce i dati pubblici e assegna un punteggio di qualità."
+          "eyebrow": "Prospezione · ricerca IA",
+          "icon": "radar",
+          "titleLead": "Trova aziende vere,",
+          "titleAccent": "già con uno score.",
+          "text": "Descrivi il cliente ideale. Il motore cerca su Google Maps, arricchisce i dati e mette in cima i lead migliori.",
+          "highlights": [
+            { "icon": "map", "label": "Ricerca Maps" },
+            { "icon": "spark", "label": "Dati arricchiti" },
+            { "icon": "target", "label": "Score 0–100" }
+          ]
         },
         {
           "id": "leads",
           "label": "Lead e Clienti",
-          "title": "Pipeline Kanban e segmenti",
-          "text": "Deduplica, stati commerciali e segmenti dinamici. Ogni opportunità resta visibile dalla prima ricerca alla chiusura."
+          "eyebrow": "CRM · pipeline Kanban",
+          "icon": "layers",
+          "titleLead": "Ogni trattativa,",
+          "titleAccent": "dalla ricerca alla chiusura.",
+          "text": "Deduplica, stati commerciali e segmenti dinamici. Ogni opportunità resta visibile senza fogli sparsi.",
+          "highlights": [
+            { "icon": "copy", "label": "Deduplica" },
+            { "icon": "kanban", "label": "Kanban live" },
+            { "icon": "filter", "label": "Segmenti" }
+          ]
         },
         {
           "id": "messages",
           "label": "Messaggi",
-          "title": "Omnichannel sotto il tuo controllo",
-          "text": "WhatsApp ed e-mail in un'unica inbox. L'IA suggerisce, tu approvi. Nessun invio parte senza autorizzazione."
+          "eyebrow": "Messaggi · inbox unica",
+          "icon": "message",
+          "titleLead": "WhatsApp ed e-mail,",
+          "titleAccent": "sotto il tuo controllo.",
+          "text": "L'IA suggerisce la risposta, tu approvi. Nessun messaggio parte senza la tua autorizzazione.",
+          "highlights": [
+            { "icon": "inbox", "label": "Inbox unica" },
+            { "icon": "spark", "label": "Bozze IA" },
+            { "icon": "check", "label": "Invio approvato" }
+          ]
         },
         {
           "id": "results",
           "label": "Risultati",
-          "title": "Attribuzione, velocità e obiettivi",
-          "text": "Conversione, origine dei lead, performance campagne e obiettivi mensili. I numeri arrivano dai dati della piattaforma."
+          "eyebrow": "Risultati · analytics",
+          "icon": "chart",
+          "titleLead": "I numeri che dicono",
+          "titleAccent": "cosa sta convertendo.",
+          "text": "Conversione, origine dei lead e obiettivi mensili arrivano dai dati della piattaforma, non da stime.",
+          "highlights": [
+            { "icon": "chart", "label": "Conversione" },
+            { "icon": "pie", "label": "Origine lead" },
+            { "icon": "flag", "label": "Obiettivi" }
+          ]
         }
       ]
     },
@@ -331,10 +372,15 @@
       "tags": ["Una volta sola", "Ricerca IA inclusa", "Score in tempo reale"]
     },
     "bentoShowcase": {
-      "kicker": "In tasca",
-      "title": "Il motore, sul telefono.",
-      "text": "Cerca, qualifica e rispondi anche fuori dalla scrivania.",
-      "stat": "App mobile · live",
+      "kicker": "In tasca · sempre live",
+      "titleLead": "Il tuo team IA,",
+      "titleAccent": "sempre in tasca.",
+      "text": "Controlla lo score dei nuovi lead, approva un follow-up su WhatsApp e segui le trattative in 30 secondi — anche lontano dalla scrivania.",
+      "chips": [
+        { "icon": "zap", "label": "Risposte in 30s" },
+        { "icon": "phone", "label": "Web app nativa" },
+        { "icon": "bell", "label": "Avvisi lead caldi" }
+      ],
       "pills": ["Score 0–100", "Inbox unica", "Pipeline live"]
     },
     "bentoCards": [

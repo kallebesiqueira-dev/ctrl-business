@@ -860,13 +860,21 @@ html.lp-motion .lp-page {
   line-height: 1.55;
 }
 
+.lp-features .lp-section-head {
+  margin-bottom: 8px;
+}
+
+.lp-showcase .lp-section-head {
+  margin-bottom: 18px;
+}
+
 .lp-flagship {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
-  gap: 28px;
+  gap: 18px;
   align-items: center;
-  margin-bottom: 18px;
-  padding: 28px 12px 8px;
+  margin-bottom: 14px;
+  padding: 4px 12px 0;
 }
 
 .lp-flagship-copy {
@@ -876,6 +884,29 @@ html.lp-motion .lp-page {
   max-width: 420px;
 }
 
+.lp-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 6px 12px 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgb(124 58 237 / 0.18);
+  background: #fff;
+  color: #5b21b6;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lp-live-pill i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
 .lp-flagship-copy h3 {
   margin: 0 0 10px;
   font-size: clamp(32px, 3.4vw, 48px);
@@ -883,28 +914,59 @@ html.lp-motion .lp-page {
   line-height: 0.98;
 }
 
+.lp-flagship-copy h3 em {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--lp-serif);
+  font-style: italic;
+  font-weight: 500;
+  color: #6d28d9;
+  letter-spacing: -0.03em;
+}
+
 .lp-flagship-copy p {
   margin: 0;
   color: var(--lp-muted);
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.45;
 }
 
-.lp-flagship-stat {
+.lp-flagship-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-flagship-chips li {
   display: inline-flex;
-  margin-top: 16px;
-  padding: 8px 12px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 5px;
   border-radius: 999px;
-  background: #efeafc;
-  color: #5b21b6;
+  border: 1px solid rgb(17 24 39 / 0.1);
+  background: #fff;
+  color: #111827;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
+}
+
+.lp-flagship-chips span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #efeafc;
+  color: #6d28d9;
 }
 
 .lp-flagship-copy img {
-  width: min(100%, 340px);
+  width: min(100%, 300px);
   height: auto;
-  margin-top: 8px;
+  margin-top: 10px;
   object-fit: contain;
   background: transparent;
 }
@@ -1317,7 +1379,7 @@ html.lp-motion .lp-page {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 22px;
+  margin-bottom: 14px;
 }
 
 .lp-showcase-tabs button {
@@ -1344,14 +1406,64 @@ html.lp-motion .lp-page {
 .lp-showcase-panel {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 28px;
-  align-items: center;
+  gap: 24px;
+  align-items: start;
 }
 
 .lp-showcase-copy h3 {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   font-size: clamp(28px, 3vw, 42px);
   letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+.lp-showcase-copy h3 em {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--lp-serif);
+  font-style: italic;
+  font-weight: 500;
+  color: #6d28d9;
+  letter-spacing: -0.03em;
+}
+
+.lp-showcase-copy .lp-lead {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.lp-showcase-ico,
+.lp-showcase-highlights span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #efeafc;
+  color: #6d28d9;
+}
+
+.lp-showcase-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-showcase-highlights li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 5px;
+  border-radius: 999px;
+  border: 1px solid rgb(17 24 39 / 0.1);
+  background: #fff;
+  color: #111827;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .lp-engineering {
@@ -2435,6 +2547,10 @@ html.lenis body {
     max-width: none;
   }
 
+  .lp-flagship-chips {
+    justify-content: center;
+  }
+
   .lp-flagship-copy img {
     margin-inline: auto;
   }
@@ -2467,6 +2583,21 @@ html.lenis body {
   .lp-step-grid,
   .lp-flagship {
     grid-template-columns: 1fr;
+  }
+
+  .lp-showcase-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+  }
+
+  .lp-showcase-tabs button {
+    flex: 0 0 auto;
+  }
+
+  .lp-showcase-copy h3 {
+    font-size: clamp(26px, 8vw, 34px);
   }
 
   .lp-bento .lp-tilt3d {

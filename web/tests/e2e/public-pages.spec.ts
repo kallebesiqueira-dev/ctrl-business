@@ -13,8 +13,8 @@ test("landing renders in Italian with hero, pricing and CTRL Agency footer", asy
   await expect(
     page.getByRole("heading", { level: 1 })
   ).toContainText("Trova nuovi clienti");
-  await expect(page.locator("#pricing")).toContainText("27 €");
-  await expect(page.locator("#pricing")).toContainText("47 €");
+  await expect(page.locator("#pricing")).toContainText("€27");
+  await expect(page.locator("#pricing")).toContainText("€47");
   await expect(page.locator("footer")).toContainText("Accedi");
   await expect(page.locator("footer")).toContainText("Termini");
   await expect(page.locator("footer")).toContainText("Privacy");
@@ -23,7 +23,14 @@ test("landing renders in Italian with hero, pricing and CTRL Agency footer", asy
 
 test("language switcher changes the landing to English", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "EN", exact: true }).first().click();
+  const menu = page.getByRole("button", { name: "Apri menu" });
+  const english = page.getByRole("button", { name: "EN", exact: true });
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  if (await menu.isVisible()) {
+    await menu.click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+  }
+  await english.filter({ visible: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Find new clients",
     { timeout: 10_000 }
