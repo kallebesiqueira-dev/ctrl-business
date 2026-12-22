@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import {
   BookOpen,
   Command,
+  HelpCircle,
   Search,
   Send,
   Sparkles,
@@ -215,18 +216,13 @@ export function SupportButton() {
           setMode("hub");
           setActiveTopic(null);
         }}
-        className="relative ml-auto flex items-center gap-2 overflow-hidden rounded-full p-[2px] shadow-[0_16px_36px_-16px_rgb(76_29_149_/_0.8)]"
+        className="snake-ring relative ml-auto flex size-12 items-center justify-center overflow-hidden rounded-full p-[2px] shadow-[0_12px_28px_-14px_rgb(76_29_149_/_0.85)]"
         aria-label={t("hubTitle")}
         aria-expanded={open}
       >
-        <span className="ctrl-hub-aura pointer-events-none absolute left-1/2 top-1/2 size-[220%] -translate-x-1/2 -translate-y-1/2 opacity-90" aria-hidden />
-        <span className="relative flex items-center gap-2 rounded-full bg-[#140b2e]/90 px-3 py-2 text-white backdrop-blur-md">
-          {open ? <X className="size-4" /> : <Sparkles className="size-4 text-violet-200" />}
-          <span className="text-xs font-semibold tracking-wide">{t("hubTrigger")}</span>
-          <span className="relative flex size-2">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-70" />
-            <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
-          </span>
+        <span className="snake-ring-trail" aria-hidden />
+        <span className="relative flex size-11 items-center justify-center rounded-full bg-[#1a1033] text-white">
+          {open ? <X className="size-5" /> : <HelpCircle className="size-5" />}
         </span>
       </button>
     </div>

@@ -34,17 +34,13 @@ export function JourneyWire({
   const height = 44;
   const y = 22;
   const points = steps.map((_, index) => 100 + index * 200);
-  const gap = 34;
-  const path = points
-    .slice(0, -1)
-    .map((x, index) => `M ${x + gap} ${y} L ${points[index + 1] - gap} ${y}`)
-    .join(" ");
+  const gap = 24;
   const motionPath = points
     .map((x, index) => `${index === 0 ? "M" : "L"} ${x} ${y}`)
     .join(" ");
 
   return (
-    <div className="mt-5">
+    <div className="journey-board mt-5 rounded-[20px] px-2 py-3">
       <div className="relative hidden md:block">
         <svg
           viewBox={`0 0 ${width} ${height}`}
@@ -61,45 +57,50 @@ export function JourneyWire({
               y2="22"
             >
               <stop offset="0%" stopColor="#7C3AED" />
-              <stop offset="72%" stopColor="#9333EA" />
+              <stop offset="74%" stopColor="#8B5CF6" />
               <stop offset="100%" stopColor="#10B981" />
             </linearGradient>
             <filter id="journey-wire-glow" x="-20%" y="-80%" width="140%" height="260%">
-              <feGaussianBlur stdDeviation="2.4" result="blur" />
+              <feGaussianBlur stdDeviation="1.8" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
               </feMerge>
             </filter>
           </defs>
-          <path
-            d={path}
-            fill="none"
-            stroke="url(#journey-wire-grad)"
-            strokeWidth="3.2"
-            strokeLinecap="round"
-            className="journey-wire-base"
-          />
-          <path
-            d={path}
-            fill="none"
-            stroke="url(#journey-wire-grad)"
-            strokeWidth="3.2"
-            strokeLinecap="round"
-            strokeDasharray="10 14"
-            className="journey-wire-flow"
-            filter="url(#journey-wire-glow)"
-          />
+          {points.slice(0, -1).map((x, index) => {
+            const next = points[index + 1];
+            const emerald = index === points.length - 2;
+            return (
+              <path
+                key={`${steps[index].key}-wire`}
+                d={`M ${x + gap} ${y} L ${next - gap} ${y}`}
+                fill="none"
+                stroke={emerald ? "#10B981" : "url(#journey-wire-grad)"}
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeDasharray="5 5"
+                className="journey-wire-flow"
+              />
+            );
+          })}
           {points.map((x, index) => (
             <g key={steps[index].key}>
-              {index > 0 && <circle cx={x - gap} cy={y} r="3.4" className="journey-wire-port" />}
+              {index > 0 && (
+                <circle
+                  cx={x - gap}
+                  cy={y}
+                  r="3"
+                  className={index === points.length - 1 ? "journey-wire-port-green" : "journey-wire-port"}
+                />
+              )}
               {index < points.length - 1 && (
-                <circle cx={x + gap} cy={y} r="3.4" className="journey-wire-port" />
+                <circle cx={x + gap} cy={y} r="3" className="journey-wire-port" />
               )}
             </g>
           ))}
-          <circle r="5" className="journey-wire-pulse" filter="url(#journey-wire-glow)">
-            <animateMotion dur="5.5s" repeatCount="indefinite" path={motionPath} />
+          <circle r="4.5" className="journey-wire-pulse" filter="url(#journey-wire-glow)">
+            <animateMotion dur="6s" repeatCount="indefinite" path={motionPath} />
           </circle>
         </svg>
 

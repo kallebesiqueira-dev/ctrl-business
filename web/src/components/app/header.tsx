@@ -126,16 +126,17 @@ export function AppHeader({
         <button
           type="button"
           onClick={() => setMenuOpen((value) => !value)}
-          className="flex size-10 items-center justify-center rounded-full transition hover:ring-2 hover:ring-brand-200"
+          className="snake-ring relative flex size-10 items-center justify-center overflow-hidden rounded-full p-[2px]"
           aria-expanded={menuOpen}
           aria-haspopup="menu"
           aria-label={userName}
         >
+          <span className="snake-ring-trail" aria-hidden />
           {userImage ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={userImage} alt="" className="size-9 rounded-full object-cover" />
+            <img src={userImage} alt="" className="relative size-9 rounded-full object-cover" />
           ) : (
-            <span className="flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-[#7C3AED] to-[#9333EA] text-sm font-bold text-white">
+            <span className="relative flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-[#7C3AED] to-[#9333EA] text-sm font-bold text-white">
               {userName.charAt(0).toUpperCase()}
             </span>
           )}

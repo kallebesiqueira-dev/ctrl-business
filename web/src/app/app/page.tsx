@@ -121,82 +121,102 @@ export default async function HomePage() {
       </section>
 
       <section className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-        <article className="relative min-h-[168px] overflow-hidden rounded-[22px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)]">
-          <div className="relative z-10 max-w-[68%]">
-            <div className="flex items-center gap-2 text-xs font-semibold text-ink-soft">
-              <Building2 className="size-4 text-brand-600" />
-              {t("cards.company")}
+        <article className="home-stat-card">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-faint">
+                <Building2 className="size-3.5 text-brand-600" />
+                {t("cards.company")}
+              </div>
+              <h3 className="mt-3 truncate text-[1.15rem] font-bold tracking-tight text-ink">
+                {data.organizationName}
+              </h3>
+              <p className="mt-1 text-sm text-ink-soft">{companyLocation}</p>
             </div>
-            <h3 className="mt-3 text-lg font-bold text-ink">{data.organizationName}</h3>
-            <p className="mt-1 text-sm text-ink-soft">{companyLocation}</p>
-            <Link
-              href="/app/settings"
-              className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-700"
-            >
-              <Settings className="size-3.5" />
-              {t("cards.customize")}
-            </Link>
-          </div>
-          <div className="pointer-events-none absolute inset-y-0 right-0 flex w-[38%] items-center justify-center bg-gradient-to-br from-[#f6f1ff] to-[#ebe4ff]">
-            <span className="flex size-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7C3AED] to-[#5B21B6] text-lg font-extrabold text-white shadow-[0_12px_24px_-14px_rgb(91_33_182_/_0.9)]">
-              {companyInitials(data.organizationName)}
+            <span className="relative flex size-14 shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_25%,#fff,transparent_42%),linear-gradient(145deg,#f4eeff,#e4d9ff)] shadow-[inset_0_0_0_1px_rgb(124_58_237_/_0.16)]">
+              <span className="absolute inset-1 rounded-full border border-dashed border-brand-300/70" />
+              <span className="relative text-sm font-extrabold tracking-wide text-brand-700">
+                {companyInitials(data.organizationName)}
+              </span>
             </span>
           </div>
+          <Link
+            href="/app/settings"
+            className="mt-auto inline-flex w-fit items-center gap-1.5 rounded-full border border-brand-100 bg-white px-3 py-1.5 text-xs font-semibold text-brand-700 shadow-[0_6px_14px_-12px_rgb(76_29_149_/_0.6)]"
+          >
+            <Settings className="size-3.5" />
+            {t("cards.customize")}
+          </Link>
         </article>
 
-        <article className="rounded-[22px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)]">
-          <div className="flex items-center gap-2 text-xs font-semibold text-ink-soft">
-            <Send className="size-4 text-brand-600" />
+        <article className="home-stat-card">
+          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-faint">
+            <Send className="size-3.5 text-brand-600" />
             {t("cards.activeCampaign")}
           </div>
           {data.activeCampaign ? (
             <>
-              <h3 className="mt-3 truncate text-lg font-bold text-ink">{data.activeCampaign.name}</h3>
-              <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-emerald-600">
-                <span className="size-2 rounded-full bg-emerald-500" />
+              <h3 className="mt-3 truncate text-[1.15rem] font-bold tracking-tight text-ink">
+                {data.activeCampaign.name}
+              </h3>
+              <p className="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">
+                <span className="relative flex size-2">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                  <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+                </span>
                 {t(`cards.campaignStatus.${data.activeCampaign.status}`)}
               </p>
-              <div className="mt-4 flex items-center gap-3">
-                <div className="h-2 flex-1 overflow-hidden rounded-full bg-brand-50">
+              <div className="mt-auto flex items-center gap-3 pt-4">
+                <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#f1edfa] shadow-[inset_0_1px_2px_rgb(76_29_149_/_0.08)]">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#7C3AED] to-[#A855F7]"
+                    className="h-full rounded-full bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#C4B5FD]"
                     style={{ width: `${data.campaignProgress}%` }}
                   />
                 </div>
-                <span className="text-xs font-bold text-ink">{data.campaignProgress}%</span>
+                <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-bold text-brand-700">
+                  {data.campaignProgress}%
+                </span>
               </div>
             </>
           ) : (
             <>
-              <h3 className="mt-3 text-lg font-bold text-ink">{t("cards.noCampaign")}</h3>
+              <h3 className="mt-3 text-[1.15rem] font-bold text-ink">{t("cards.noCampaign")}</h3>
               <p className="mt-1 text-sm text-ink-soft">{t("cards.noCampaignHint")}</p>
-              <Link href="/app/email-marketing" className="mt-4 inline-flex text-xs font-semibold text-brand-700">
+              <Link href="/app/email-marketing" className="mt-auto inline-flex pt-4 text-xs font-semibold text-brand-700">
                 {t("quick.createCampaign")} →
               </Link>
             </>
           )}
         </article>
 
-        <article className="rounded-[22px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)]">
-          <div className="flex items-center gap-2 text-xs font-semibold text-ink-soft">
-            <UserRoundSearch className="size-4 text-brand-600" />
+        <article className="home-stat-card">
+          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-faint">
+            <UserRoundSearch className="size-3.5 text-brand-600" />
             {t("cards.qualifiedLeads")}
           </div>
           <div className="mt-3 flex items-end gap-2">
-            <p className="text-3xl font-extrabold text-ink">{data.leadsQualified}</p>
+            <p className="text-[2rem] font-extrabold leading-none tracking-tight text-ink">
+              {data.leadsQualified}
+            </p>
             {data.leadsQualified > 0 && (
-              <span className="mb-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-600">
+              <span className="mb-0.5 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-600">
                 {data.qualifiedDelta >= 0 ? "↑" : "↓"} {Math.abs(data.qualifiedDelta)}%
               </span>
             )}
           </div>
-          <p className="mt-1 text-sm text-ink-soft">{t("cards.readyToContact")}</p>
+          <p className="mt-1.5 text-sm text-ink-soft">{t("cards.readyToContact")}</p>
           {data.qualifiedLeads.length > 0 ? (
-            <div className="mt-4 flex items-center">
+            <div className="mt-auto flex items-center pt-4">
               {data.qualifiedLeads.slice(0, 3).map((lead, index) => (
                 <span
                   key={lead.id}
-                  className="flex size-8 items-center justify-center rounded-full border-2 border-white bg-brand-100 text-[10px] font-bold text-brand-700"
+                  className={`flex size-8 items-center justify-center rounded-full border-2 border-white text-[10px] font-bold shadow-sm ${
+                    index === 0
+                      ? "bg-brand-100 text-brand-700"
+                      : index === 1
+                        ? "bg-violet-100 text-violet-700"
+                        : "bg-fuchsia-100 text-fuchsia-700"
+                  }`}
                   style={{ marginLeft: index === 0 ? 0 : -8 }}
                   title={lead.companyName}
                 >
@@ -210,25 +230,36 @@ export default async function HomePage() {
               )}
             </div>
           ) : (
-            <p className="mt-4 text-xs text-ink-faint">{t("cards.noQualified")}</p>
+            <p className="mt-auto pt-4 text-xs text-ink-faint">{t("cards.noQualified")}</p>
           )}
         </article>
 
-        <article className="rounded-[22px] bg-white p-4 shadow-[0_10px_28px_-22px_rgb(76_29_149_/_0.3)]">
-          <div className="flex items-center gap-2 text-xs font-semibold text-ink-soft">
-            <Sparkles className="size-4 text-brand-600" />
+        <article className="home-stat-card">
+          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-faint">
+            <Sparkles className="size-3.5 text-emerald-600" />
             {t("cards.weeklyResults")}
           </div>
-          <p className="mt-3 text-3xl font-extrabold text-emerald-600">
-            {data.weeklyDeals > 0 ? `+${data.weeklyDeals}` : "0"}{" "}
-            <span className="text-lg font-bold">{t("cards.deals")}</span>
+          <p className="mt-3 text-[2rem] font-extrabold leading-none tracking-tight text-emerald-600">
+            {data.weeklyDeals > 0 ? `+${data.weeklyDeals}` : "0"}
           </p>
-          <p className="mt-2 text-sm text-ink-soft">
-            {data.weeklyDeals > 0 ? t("cards.inProgress") : t("cards.noDeals")}
-          </p>
-          <Link href="/app/results" className="mt-4 inline-flex text-xs font-semibold text-brand-700">
-            {t("cards.viewResults")} →
-          </Link>
+          <p className="mt-1 text-sm font-semibold text-emerald-700">{t("cards.deals")}</p>
+          <svg viewBox="0 0 120 28" className="mt-3 h-7 w-full text-emerald-500" aria-hidden>
+            <path
+              d="M2 22 C 18 20, 24 10, 38 12 S 58 24, 72 14 S 96 4, 118 8"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </svg>
+          <div className="mt-auto flex items-center justify-between pt-2">
+            <p className="text-sm text-ink-soft">
+              {data.weeklyDeals > 0 ? t("cards.inProgress") : t("cards.noDeals")}
+            </p>
+            <Link href="/app/results" className="text-xs font-semibold text-brand-700">
+              {t("cards.viewResults")} →
+            </Link>
+          </div>
         </article>
       </section>
     </div>

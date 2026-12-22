@@ -53,7 +53,7 @@ export function Sidebar({
   return (
     <aside
       className={cn(
-        "flex h-full min-h-0 flex-col overflow-hidden rounded-[24px] bg-white p-3 shadow-[0_10px_30px_-18px_rgb(76_29_149_/_0.28)]",
+        "flex h-full flex-col rounded-[24px] bg-white p-3 shadow-[0_10px_30px_-18px_rgb(76_29_149_/_0.28)]",
         collapsed ? "w-[84px]" : "w-[248px]"
       )}
     >
@@ -71,8 +71,7 @@ export function Sidebar({
         </button>
       </div>
 
-      <nav className="sidebar-nav mt-5 min-h-0 flex-1 overflow-y-scroll" dir="rtl">
-        <div className="space-y-1 pr-1" dir="ltr">
+      <nav className="mt-5 flex-1 space-y-1 overflow-y-auto">
         {NAV_ITEMS.map(({ key, href, icon: Icon }) => {
           const active = href === "/app" ? pathname === "/app" : pathname.startsWith(href);
           const showBadge = key === "messages" && unreadMessages > 0;
@@ -108,7 +107,6 @@ export function Sidebar({
             </Link>
           );
         })}
-        </div>
       </nav>
 
       {!collapsed && (
