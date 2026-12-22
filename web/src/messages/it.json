@@ -205,7 +205,9 @@
       "engineering": "Architettura",
       "how": "Come funziona",
       "pricing": "Prezzi",
-      "faq": "FAQ"
+      "faq": "FAQ",
+      "menu": "Apri menu",
+      "close": "Chiudi menu"
     },
     "bands": {
       "a": [

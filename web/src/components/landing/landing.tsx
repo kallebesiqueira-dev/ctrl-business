@@ -14,6 +14,7 @@ import { FooterWordmark } from "./footer-wordmark";
 import { Phone3D } from "./phone-3d";
 import { Tilt3D } from "./tilt-3d";
 import { WaveMarquee } from "./wave-marquee";
+import { LandingMobileNav } from "./mobile-nav";
 
 function Lines({ lines }: { lines: ReactNode[] }) {
   return (
@@ -149,6 +150,19 @@ export async function Landing() {
                 </span>
               </Link>
             </div>
+            <LandingMobileNav
+              links={[
+                { href: "#funzionalita", label: t("nav.features") },
+                { href: "#architettura", label: t("nav.engineering") },
+                { href: "#come-funziona", label: t("nav.how") },
+                { href: "#pricing", label: t("nav.pricing") },
+                { href: "#faq", label: t("nav.faq") },
+              ]}
+              login={tc("login")}
+              cta={tc("getStarted")}
+              menuLabel={t("nav.menu")}
+              closeLabel={t("nav.close")}
+            />
           </header>
 
           <div className="lp-hero-inner" id="contenuto">

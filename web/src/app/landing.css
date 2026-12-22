@@ -1388,6 +1388,86 @@ html.lp-motion .lp-page {
   overflow: visible;
 }
 
+.lp-uml-wire.is-down {
+  display: none;
+}
+
+.lp-nav-mobile,
+.lp-nav-burger {
+  display: none;
+}
+
+.lp-nav-burger {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+  place-items: center;
+  cursor: pointer;
+}
+
+.lp-mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+
+.lp-mobile-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgb(7 6 15 / 0.62);
+}
+
+.lp-mobile-panel {
+  position: absolute;
+  top: 84px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 24px;
+  background: #12081f;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  color: #fff;
+  animation: lp-menu-in 0.28s var(--lp-ease);
+}
+
+.lp-mobile-panel nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lp-mobile-panel nav a {
+  padding: 12px 12px;
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.lp-mobile-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@keyframes lp-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .lp-uml-wire path,
 .lp-uml-wire .lp-uml-flow {
   fill: none;
@@ -2253,8 +2333,131 @@ html.lenis body {
 }
 
 @media (max-width: 980px) {
-  .lp-nav nav {
+  .lp-nav {
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 8px 8px 8px 10px;
+  }
+
+  .lp-nav > nav,
+  .lp-nav-actions {
     display: none;
+  }
+
+  .lp-mobile-panel nav {
+    display: flex;
+  }
+
+  .lp-nav-mobile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  .lp-nav-burger {
+    display: grid;
+  }
+
+  .lp-nav-cta-compact {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  .lp-logo-chip img {
+    height: 28px;
+  }
+
+  .lp-section-head.is-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .lp-float-kpi,
+  .lp-float-chip,
+  .lp-float-score {
+    display: block;
+  }
+
+  .lp-hero-stage {
+    padding: 16px 4px 36px;
+  }
+
+  .lp-toast {
+    min-width: 0;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .lp-toast p {
+    font-size: 12px;
+  }
+
+  .lp-uml-wire.is-across {
+    display: none;
+  }
+
+  .lp-uml-wire.is-down {
+    display: block;
+    width: 28px;
+    height: 48px;
+    flex-basis: 48px;
+    transform: none;
+    margin: 2px auto;
+  }
+
+  .lp-uml-node {
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .lp-uml-node header {
+    white-space: normal;
+  }
+
+  .lp-phone3d {
+    min-height: 0;
+    width: 100%;
+  }
+
+  .lp-phone3d-body {
+    width: min(248px, 62vw);
+  }
+
+  .lp-phone-pill.is-1 { left: -6px; }
+  .lp-phone-pill.is-2 { right: -4px; }
+  .lp-phone-pill.is-3 { left: 0; }
+
+  .lp-flagship-copy {
+    align-items: center;
+    text-align: center;
+    max-width: none;
+  }
+
+  .lp-flagship-copy img {
+    margin-inline: auto;
+  }
+
+  .lp-footer-inner,
+  .lp-footer-brand,
+  .lp-footer-links {
+    flex-wrap: wrap;
+  }
+
+  .lp-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .lp-footer-word {
+    width: calc(100% - 24px);
+    overflow: hidden;
+  }
+
+  .lp-footer-word-mask {
+    width: 100%;
+    inset: 0;
   }
 
   .lp-hero-inner,
@@ -2300,13 +2503,6 @@ html.lenis body {
     min-height: 0;
   }
 
-  .lp-uml-wire {
-    width: 28px;
-    height: 36px;
-    flex-basis: 36px;
-    transform: rotate(90deg);
-    margin: 2px auto;
-  }
 
   .lp-tile.is-wide,
   .lp-tile.is-narrow,
@@ -2320,12 +2516,6 @@ html.lenis body {
   }
 
   .lp-squiggle {
-    display: none;
-  }
-
-  .lp-float-kpi,
-  .lp-float-chip,
-  .lp-float-score {
     display: none;
   }
 
@@ -2360,7 +2550,13 @@ html.lenis body {
 
   .lp-nav {
     border-radius: 24px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+  }
+
+  .lp-nav-cta-compact span {
+    max-width: 9.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .lp-hero h1 {
@@ -2392,6 +2588,7 @@ html.lenis body {
   .lp-phone3d-orbit,
   .lp-phone-pill,
   .lp-plan-art i,
+  .lp-mobile-panel,
   .lp-badge-ring,
   .lp-uml-flow,
   .lp-uml-progress span,

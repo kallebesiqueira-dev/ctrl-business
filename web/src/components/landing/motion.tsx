@@ -258,10 +258,17 @@ export function LandingMotion({ children }: { children: ReactNode }) {
 
       const pulses = q<SVGCircleElement>(".lp-uml-pulse");
       pulses.forEach((pulse, index) => {
+        const vertical = pulse.classList.contains("is-down");
         gsap.fromTo(
           pulse,
-          { attr: { cx: 12 } },
-          { attr: { cx: 60 }, duration: 1.8, repeat: -1, ease: "none", delay: index * 0.22 },
+          { attr: vertical ? { cy: 12 } : { cx: 12 } },
+          {
+            attr: vertical ? { cy: 44 } : { cx: 60 },
+            duration: 1.8,
+            repeat: -1,
+            ease: "none",
+            delay: (index % 4) * 0.22,
+          },
         );
       });
 

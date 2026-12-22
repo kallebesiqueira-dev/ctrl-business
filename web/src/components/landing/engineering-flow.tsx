@@ -95,7 +95,8 @@ export function EngineeringFlow({
               </button>
               </Tilt3D>
               {index < nodes.length - 1 ? (
-                <svg className="lp-uml-wire" viewBox="0 0 72 28" aria-hidden="true">
+                <>
+                <svg className="lp-uml-wire is-across" viewBox="0 0 72 28" aria-hidden="true">
                   <circle cx="6" cy="14" r="3.2" fill="#fff" stroke={index === activeIndex || index === activeIndex - 1 ? "#7c3aed" : "#c4b5fd"} strokeWidth="1.6" />
                   <path
                     className={`lp-uml-flow${index === activeIndex || index === activeIndex - 1 ? " is-on" : ""}`}
@@ -104,6 +105,16 @@ export function EngineeringFlow({
                   <circle className="lp-uml-pulse" cx="12" cy="14" r="3.4" />
                   <circle cx="66" cy="14" r="3.2" fill="#fff" stroke={index === activeIndex || index === activeIndex - 1 ? "#7c3aed" : "#c4b5fd"} strokeWidth="1.6" />
                 </svg>
+                <svg className="lp-uml-wire is-down" viewBox="0 0 28 56" aria-hidden="true">
+                  <circle cx="14" cy="6" r="3.2" fill="#fff" stroke={index === activeIndex || index === activeIndex - 1 ? "#7c3aed" : "#c4b5fd"} strokeWidth="1.6" />
+                  <path
+                    className={`lp-uml-flow${index === activeIndex || index === activeIndex - 1 ? " is-on" : ""}`}
+                    d="M 14 12 V 44"
+                  />
+                  <circle className="lp-uml-pulse is-down" cx="14" cy="12" r="3.4" />
+                  <circle cx="14" cy="50" r="3.2" fill="#fff" stroke={index === activeIndex || index === activeIndex - 1 ? "#7c3aed" : "#c4b5fd"} strokeWidth="1.6" />
+                </svg>
+                </>
               ) : null}
             </Fragment>
             );

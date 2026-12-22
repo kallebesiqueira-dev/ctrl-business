@@ -71,6 +71,7 @@ La home pubblica (`/`) adotta il ritmo editoriale di CTRL® Quotes, adattato a C
 - **Bento in tasca** — sezione 02 con fondo perla `#f0eff7` / `#eef0f6`, bordi a onda e mockup iPhone 16 Pro dell'app mobile.
 - **Prezzi** — trittico Quotes: Free bianca, Pro viola, Premium ossidiana, con tessere isometriche, due barre quota, icone circolari e CTA allineate.
 - **Movimento** — manifesto a scrub parola per parola, chip e telefono in float, reveal a stagger su bento, passi e prezzi.
+- **Mobile** — menu hamburger sotto i 980px, hero in colonna, pipeline UML verticale e sezioni impilate senza overflow orizzontale.
 - **Architettura UML** — sezione `#architettura` con cinque nodi (Prospezione IA → CRM & Segmenti → Motore Automazioni → Omnichannel & Calendar → Risultati & ROI), linee SVG tratteggiate, impulsi in movimento, ciclo automatico del modulo attivo ogni 3,5s e dettaglio tecnico al hover/click.
 - **Wordmark** — knockout SVG `CTRL® BUSINESS` con riempimento liquido viola (gradiente CSS + shader WebGL2), nello stesso impianto di CTRL Quotes.
 - **Ritmo editoriale** — hero con showcase 3D a sinistra e copy a destra; manifesto e UML centrati; bento e vetrina dashboard in split; passi allineati a destra; prezzi e CTA centrati; FAQ a due colonne invertite.
