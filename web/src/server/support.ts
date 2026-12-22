@@ -7,6 +7,7 @@ import { z } from "zod";
 import { getDb, schema } from "@/db";
 import { getAuth } from "@/lib/auth";
 import { requireOrg, UnauthorizedError } from "./context";
+import { getAiProvider } from "./ai/provider";
 
 /* ---------- Tickets (spec §18: richieste di assistenza) ---------- */
 
@@ -27,6 +28,51 @@ export async function createSupportTicket(input: z.input<typeof ticketSchema>) {
     body: data.body,
     status: "open",
   });
+}
+
+export type AssistantIntent =
+  | "prospecting"
+  | "pipeline"
+  | "campaign"
+  | "connect"
+  | "support"
+  | "messages"
+  | "credits"
+  | "fallback";
+
+function detectIntent(question: string): AssistantIntent {
+  const q = question.toLowerCase();
+  if (/(support|assistenz|aiuto|help|ticket|parla con)/.test(q)) return "support";
+  if (/(pipeline|lead e clienti|leads & customers|kanban|trattativ)/.test(q)) return "pipeline";
+  if (/(campagn|email marketing|e-mail marketing|newsletter)/.test(q)) return "campaign";
+  if (/(whatsapp|calendar|collega|connect|integraz)/.test(q)) return "connect";
+  if (/(messagg|inbox|conversaz)/.test(q)) return "messages";
+  if (/(credit|piano|plan|abbonament)/.test(q)) return "credits";
+  if (/(lead|prospezion|prospect|cerca|find|settore|industry)/.test(q)) return "prospecting";
+  return "fallback";
+}
+
+export async function askAssistant(question: string): Promise<{
+  intent: AssistantIntent;
+  text: string | null;
+}> {
+  await requireOrg();
+  const text = z.string().trim().min(1).max(2000).parse(question);
+  const intent = detectIntent(text);
+  const provider = getAiProvider();
+  if (!provider) return { intent, text: null };
+
+  try {
+    const reply = await provider.complete({
+      system:
+        "Sei l'Assistente CTRL IA di CTRL Business. Rispondi in modo breve, cordiale e concreto, nella lingua della domanda. Spiega solo funzioni reali: Prospezione IA, Lead e Clienti, Messaggi WhatsApp/E-mail, E-mail Marketing, Google Calendar, crediti e supporto. Non inventare dati dell'account. Massimo 80 parole.",
+      prompt: text,
+      maxTokens: 220,
+    });
+    return { intent, text: reply.trim() || null };
+  } catch {
+    return { intent, text: null };
+  }
 }
 
 export async function listMyTickets() {

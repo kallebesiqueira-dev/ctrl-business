@@ -64,8 +64,11 @@ export function Sidebar({
         <button
           type="button"
           onClick={onToggleCollapsed}
+          data-testid="sidebar-collapse"
+          title={collapsed ? t("expandSidebar") : t("collapseSidebar")}
           className="ml-auto hidden size-8 items-center justify-center rounded-lg text-ink-faint transition hover:bg-surface hover:text-ink lg:flex"
           aria-label={collapsed ? t("expandSidebar") : t("collapseSidebar")}
+          aria-pressed={collapsed}
         >
           {collapsed ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />}
         </button>

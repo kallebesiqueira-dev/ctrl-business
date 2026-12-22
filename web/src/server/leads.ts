@@ -161,6 +161,7 @@ export async function updateLeadStatus(leadId: string, status: LeadStatus) {
 
   revalidatePath("/app/leads");
   revalidatePath(`/app/leads/${leadId}`);
+  revalidatePath("/app/messages");
 }
 
 export async function updateLeadNotes(leadId: string, notes: string) {
@@ -181,6 +182,7 @@ export async function updateLeadNotes(leadId: string, notes: string) {
   if (!lead) throw new Error("NOT_FOUND");
 
   revalidatePath(`/app/leads/${leadId}`);
+  revalidatePath("/app/messages");
 }
 
 export async function getLeadWithActivities(leadId: string) {

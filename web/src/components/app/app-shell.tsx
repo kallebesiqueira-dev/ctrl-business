@@ -1,9 +1,29 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState, useSyncExternalStore } from "react";
 import { Sidebar } from "@/components/app/sidebar";
 import { AppHeader } from "@/components/app/header";
 import { SupportButton } from "@/components/support/support-button";
+
+const SIDEBAR_COLLAPSED_KEY = "ctrl-sidebar-collapsed";
+const SIDEBAR_EVENT = "ctrl-sidebar-collapsed-change";
+
+function subscribeCollapsed(onStoreChange: () => void) {
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener(SIDEBAR_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener(SIDEBAR_EVENT, onStoreChange);
+  };
+}
+
+function getCollapsedSnapshot() {
+  return window.localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "1";
+}
+
+function getCollapsedServerSnapshot() {
+  return false;
+}
 
 export function AppShell({
   userName,
@@ -18,12 +38,18 @@ export function AppShell({
   unreadMessages: number;
   children: React.ReactNode;
 }) {
-  const [collapsed, setCollapsed] = useState(false);
+  const collapsed = useSyncExternalStore(
+    subscribeCollapsed,
+    getCollapsedSnapshot,
+    getCollapsedServerSnapshot
+  );
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  function toggleCollapsed() {
-    setCollapsed((value) => !value);
-  }
+  const toggleCollapsed = useCallback(() => {
+    const next = !getCollapsedSnapshot();
+    window.localStorage.setItem(SIDEBAR_COLLAPSED_KEY, next ? "1" : "0");
+    window.dispatchEvent(new Event(SIDEBAR_EVENT));
+  }, []);
 
   return (
     <div className="flex min-h-screen gap-3 bg-[#F4F2FA] p-3 lg:gap-4 lg:p-4">
