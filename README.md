@@ -69,6 +69,7 @@ La home pubblica (`/`) adotta il ritmo editoriale di CTRL® Quotes, adattato a C
 - **Screenshot reali** — Home, Prospezione IA, Lead e Clienti, Messaggi e Risultati in `web/public/images/landing/*.webp`, inseriti nell'hero 3D e nelle tab della vetrina.
 - **Movimento GSAP** — Lenis, ScrollTrigger, tilt 3D con sollevamento e bordo hairline, bobbing dei chip, parallax, reveal a stagger, marquee e cleanup con `gsap.context()`. `prefers-reduced-motion: reduce` salta tween e Lenis; un failsafe toglie `html.lp-motion` se il JS non parte.
 - **Bento in tasca** — sezione 02 con fondo perla `#f0eff7` / `#eef0f6`, bordi a onda e mockup iPhone 16 Pro dell'app mobile.
+- **Prezzi** — tre schede allineate, CTA sulla stessa baseline, icone Lucide per funzione in chip viola nitidi.
 - **Architettura UML** — sezione `#architettura` con cinque nodi (Prospezione IA → CRM & Segmenti → Motore Automazioni → Omnichannel & Calendar → Risultati & ROI), linee SVG tratteggiate, impulsi in movimento, ciclo automatico del modulo attivo ogni 3,5s e dettaglio tecnico al hover/click.
 - **Wordmark** — knockout SVG `CTRL® BUSINESS` con riempimento liquido viola (gradiente CSS + shader WebGL2), nello stesso impianto di CTRL Quotes.
 - **Ritmo editoriale** — hero con showcase 3D a sinistra e copy a destra; manifesto e UML centrati; bento e vetrina dashboard in split; passi allineati a destra; prezzi e CTA centrati; FAQ a due colonne invertite.

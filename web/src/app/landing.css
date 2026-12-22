@@ -1627,17 +1627,27 @@ html.lp-motion .lp-page {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+  align-items: stretch;
 }
 
 .lp-plan {
   display: flex;
   flex-direction: column;
+  height: 100%;
   border: 1px solid rgb(255 255 255 / 0.12);
   border-radius: 28px;
   background: #1f2937;
   padding: 28px;
   min-height: 100%;
   transition: border-color 0.35s var(--lp-ease), box-shadow 0.35s var(--lp-ease);
+}
+
+.lp-plan .lp-tilt3d-inner,
+.lp-plan article {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  flex: 1;
 }
 
 .lp-plan:hover,
@@ -1658,6 +1668,9 @@ html.lp-motion .lp-page {
 }
 
 .lp-plan-name {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
   margin: 0;
   font-size: 22px;
   font-weight: 800;
@@ -1678,6 +1691,7 @@ html.lp-motion .lp-page {
   display: flex;
   align-items: baseline;
   gap: 6px;
+  min-height: 56px;
   margin: 18px 0 8px;
 }
 
@@ -1690,16 +1704,41 @@ html.lp-motion .lp-page {
   list-style: none;
   margin: 18px 0 24px;
   padding: 0;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 10px;
   flex: 1;
 }
 
 .lp-plan-list li {
   display: flex;
-  gap: 8px;
-  align-items: flex-start;
+  gap: 10px;
+  align-items: center;
+  min-height: 28px;
   font-size: 14px;
+  line-height: 1.35;
+}
+
+.lp-plan-ico {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  color: #c4b5fd;
+  background: rgb(124 58 237 / 0.22);
+  border: 1px solid rgb(167 139 250 / 0.42);
+}
+
+.lp-plan.is-pro .lp-plan-ico {
+  color: #6d28d9;
+  background: #efeafc;
+  border-color: #ddd6fe;
+}
+
+.lp-plan .lp-btn-block {
+  margin-top: auto;
 }
 
 .lp-faq-grid {
