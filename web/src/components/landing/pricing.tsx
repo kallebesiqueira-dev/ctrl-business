@@ -28,6 +28,9 @@ export type LandingPlan = {
   name: string;
   price: string;
   duration?: string;
+  line: string;
+  billing: string;
+  limits: string[];
   features: string[];
   cta: string;
 };
@@ -36,6 +39,12 @@ const PLAN_ICONS: Record<LandingPlan["id"], LucideIcon[]> = {
   free: [LayoutDashboard, MapPin, Sparkles, Target, Bot],
   pro: [Radar, MapPinned, BrainCircuit, MessageSquare, Workflow, Calendar, BarChart3],
   premium: [Layers, Zap, SearchCheck, GitBranch, Cpu, LineChart, Headphones],
+};
+
+const PLAN_CTA: Record<LandingPlan["id"], string> = {
+  free: "lp-btn-dark",
+  pro: "lp-btn-ink",
+  premium: "lp-btn-violet",
 };
 
 export function PricingPlans({
@@ -50,30 +59,44 @@ export function PricingPlans({
   return (
     <div className="lp-plans">
       {plans.map((plan) => (
-        <Tilt3D key={plan.id} className={`lp-plan${plan.id === "pro" ? " is-pro" : ""}`}>
-          <article data-reveal="">
-            <p className="lp-plan-name">
-              {plan.name}
-              {plan.id === "pro" ? <span className="lp-plan-tag">{popular}</span> : null}
-            </p>
+        <Tilt3D key={plan.id} className={`lp-plan is-${plan.id}`} max={6}>
+          <article>
+            <div className="lp-plan-art" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </div>
+            <header className="lp-plan-head">
+              <p className="lp-plan-name">
+                {plan.name}
+                {plan.id === "pro" ? <span className="lp-plan-tag">{popular}</span> : null}
+              </p>
+              <p className="lp-plan-line">{plan.line}</p>
+            </header>
             <div className="lp-plan-price">
               <strong>{plan.price}</strong>
               <span>{plan.id === "free" ? plan.duration : perMonth}</span>
             </div>
+            <p className="lp-plan-billing">{plan.billing}</p>
+            <ul className="lp-plan-limits">
+              {plan.limits.map((limit) => (
+                <li key={limit}>{limit}</li>
+              ))}
+            </ul>
             <ul className="lp-plan-list">
               {plan.features.map((feature, index) => {
                 const Icon = PLAN_ICONS[plan.id][index] ?? LayoutDashboard;
                 return (
                   <li key={feature}>
                     <span className="lp-plan-ico" aria-hidden="true">
-                      <Icon size={15} strokeWidth={2.4} />
+                      <Icon size={14} strokeWidth={2.4} />
                     </span>
                     <span>{feature}</span>
                   </li>
                 );
               })}
             </ul>
-            <Link href="/register" className={`lp-btn ${plan.id === "pro" ? "lp-btn-violet" : "lp-btn-dark"} lp-btn-block`} data-lp-leave="">
+            <Link href="/register" className={`lp-btn ${PLAN_CTA[plan.id]} lp-btn-block`} data-lp-leave="">
               <span>{plan.cta}</span>
               <span className="lp-btn-icon" aria-hidden="true">
                 ↗

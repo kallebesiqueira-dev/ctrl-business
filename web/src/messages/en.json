@@ -122,6 +122,9 @@
         "name": "Free",
         "price": "€0",
         "duration": "3-day trial",
+        "line": "Try the platform and see your first leads.",
+        "billing": "No card required",
+        "limits": ["Limited Google Maps search", "Limited AI credits"],
         "features": [
           "Platform access",
           "Limited Google Maps search",
@@ -134,6 +137,9 @@
       "pro": {
         "name": "Pro",
         "price": "€27",
+        "line": "Find, qualify and contact customers every day.",
+        "billing": "Billed monthly, cancel anytime",
+        "limits": ["Full AI prospecting + Scraper", "WhatsApp, email and automations"],
         "features": [
           "Full AI prospecting",
           "Google Maps Scraper",
@@ -148,6 +154,9 @@
       "premium": {
         "name": "Premium",
         "price": "€47",
+        "line": "More capacity, priority agents and support to grow.",
+        "billing": "Billed monthly, cancel anytime",
+        "limits": ["More AI credits and capacity", "Priority AI agents and support"],
         "features": [
           "Everything in Pro",
           "More AI credits",

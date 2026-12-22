@@ -48,7 +48,7 @@ export function Phone3D({
           </div>
         </div>
         {pills.map((pill, index) => (
-          <span key={pill} className={`lp-phone-pill is-${index + 1}`}>
+          <span key={pill} className={`lp-phone-pill is-${index + 1}`} data-speed={index === 1 ? "0.45" : "0.28"}>
             {pill}
           </span>
         ))}

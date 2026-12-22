@@ -48,7 +48,7 @@ export function LandingMotion({ children }: { children: ReactNode }) {
 
       const settle = () => {
         html.classList.remove("lp-motion");
-        gsap.set(q("[data-reveal], .lp-line > span, .lp-word, .lp-float, .lp-hero-copy"), {
+        gsap.set(q("[data-reveal], .lp-plan article, .lp-line > span, .lp-word, .lp-float, .lp-hero-copy, .lp-manifesto .lp-pill"), {
           clearProps: "opacity,transform,visibility",
           opacity: 1,
         });
@@ -187,6 +187,41 @@ export function LandingMotion({ children }: { children: ReactNode }) {
             scrollTrigger: { trigger: ".lp-manifesto", start: "top 75%", end: "bottom 55%", scrub: true },
           },
         );
+      }
+
+      const manifestoPills = q<HTMLElement>(".lp-manifesto .lp-pill");
+      if (manifestoPills.length) {
+        gsap.fromTo(
+          manifestoPills,
+          { opacity: 0.28, scale: 0.94 },
+          {
+            opacity: 1,
+            scale: 1,
+            stagger: 0.12,
+            ease: "none",
+            scrollTrigger: { trigger: ".lp-manifesto", start: "top 72%", end: "bottom 58%", scrub: true },
+          },
+        );
+      }
+
+      const planCards = q<HTMLElement>(".lp-plan article");
+      if (planCards.length) {
+        gsap.set(planCards, { y: 52, rotateX: 10, opacity: 0, transformPerspective: 900 });
+        ScrollTrigger.batch(planCards, {
+          start: "top 86%",
+          once: true,
+          onEnter: (batch) =>
+            gsap.to(batch, {
+              y: 0,
+              rotateX: 0,
+              opacity: 1,
+              duration: 1,
+              ease: "expo.out",
+              stagger: 0.12,
+              overwrite: true,
+              clearProps: "transform",
+            }),
+        });
       }
 
       q<HTMLElement>("[data-speed]").forEach((node) => {

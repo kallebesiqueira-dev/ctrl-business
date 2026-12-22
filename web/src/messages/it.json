@@ -122,6 +122,9 @@
         "name": "Free",
         "price": "0 €",
         "duration": "3 giorni di prova",
+        "line": "Per provare la piattaforma e vedere i primi lead.",
+        "billing": "Nessuna carta richiesta",
+        "limits": ["Ricerca Google Maps limitata", "Crediti IA limitati"],
         "features": [
           "Accesso alla piattaforma",
           "Ricerca Google Maps limitata",
@@ -134,6 +137,9 @@
       "pro": {
         "name": "Pro",
         "price": "27 €",
+        "line": "Per trovare, qualificare e contattare clienti ogni giorno.",
+        "billing": "Pagamento mensile, disdici quando vuoi",
+        "limits": ["Prospezione IA completa + Scraper", "WhatsApp, e-mail e automazioni"],
         "features": [
           "Prospezione IA completa",
           "Google Maps Scraper",
@@ -148,6 +154,9 @@
       "premium": {
         "name": "Premium",
         "price": "47 €",
+        "line": "Più capacità, agenti prioritari e supporto per crescere.",
+        "billing": "Pagamento mensile, disdici quando vuoi",
+        "limits": ["Maggiori crediti IA e capacità", "Agenti IA con priorità e supporto"],
         "features": [
           "Tutto il piano Pro",
           "Maggiori crediti IA",

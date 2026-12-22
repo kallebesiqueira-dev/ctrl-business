@@ -106,6 +106,9 @@ export async function Landing() {
     name: t(`pricing.${id}.name`),
     price: t(`pricing.${id}.price`),
     duration: id === "free" ? t("pricing.free.duration") : undefined,
+    line: t(`pricing.${id}.line`),
+    billing: t(`pricing.${id}.billing`),
+    limits: t.raw(`pricing.${id}.limits`) as string[],
     features: t.raw(`pricing.${id}.features`) as string[],
     cta: t(`pricing.${id}.cta`),
   }));
