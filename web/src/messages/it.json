@@ -772,8 +772,53 @@
     }
   },
   "campaigns": {
-    "title": "Campagne e-mail che rispettano i tuoi contatti.",
-    "subtitle": "Crea, personalizza e invia campagne ai tuoi segmenti, con disiscrizione automatica.",
+    "eyebrow": "E-mail Marketing",
+    "title": "Crea, invia e automatizza campagne e-mail professionali.",
+    "titleLead": "Crea, invia e automatizza",
+    "titleHighlight": "campagne e-mail professionali.",
+    "subtitle": "Raggiungi i tuoi lead, nutri i contatti e aumenta le vendite con campagne intelligenti e personalizzate.",
+    "heroAlt": "Mascotte CTRL con laptop che mostra un editor e-mail",
+    "kpis": {
+      "sent": "Campagne inviate",
+      "recipients": "Destinatari",
+      "opens": "Aperture",
+      "clicks": "Click",
+      "conversions": "Conversioni"
+    },
+    "myCampaigns": "Le mie campagne",
+    "createYours": "Crea la tua campagna",
+    "createNew": "Crea nuova campagna",
+    "trend": "Andamento delle campagne",
+    "audience": "Segmenti di pubblico",
+    "manageSegments": "Gestisci segmenti",
+    "audienceStats": {
+      "allContacts": "Tutti i contatti",
+      "activeLeads": "Lead attivi",
+      "customers": "Clienti"
+    },
+    "features": {
+      "templates": "Template professionali",
+      "editor": "Editor drag & drop",
+      "personalization": "Personalizzazione",
+      "abTest": "Test A/B",
+      "scheduling": "Programmazione"
+    },
+    "colCampaign": "Campagna",
+    "colRecipients": "Destinatari",
+    "colOpens": "Aperture",
+    "colClicks": "Click",
+    "colStatus": "Stato",
+    "actions": "Azioni campagna",
+    "edit": "Modifica",
+    "duplicate": "Duplica",
+    "delete": "Elimina",
+    "preview": "Anteprima",
+    "backToEditor": "Torna all'editor",
+    "editCampaign": "Modifica campagna",
+    "save": "Salva campagna",
+    "suggest": "Scrivi con IA",
+    "suggesting": "Scrittura in corso…",
+    "openTooltip": "Aperture: {rate}%",
     "newCampaign": "Nuova campagna",
     "name": "Nome della campagna",
     "subject": "Oggetto",
@@ -785,7 +830,7 @@
     "cancel": "Annulla",
     "sendNow": "Invia ora",
     "sendingNow": "Invio in corso…",
-    "empty": "Nessuna campagna. Crea la prima qui sopra.",
+    "empty": "Nessuna campagna. Crea la prima con Nuova campagna.",
     "noSegments": "Prima di creare una campagna, crea un segmento di destinatari.",
     "sentSummary": "Inviate: {sent} · Saltate: {skipped} · Non riuscite: {failed}",
     "recipients": "{sent} inviate · {failed} non riuscite",
@@ -801,7 +846,10 @@
       "EMAIL_NOT_CONFIGURED": "L'invio e-mail non è configurato. Imposta RESEND_API_KEY ed EMAIL_FROM.",
       "NOT_FOUND": "Campagna non trovata.",
       "ALREADY_SENT": "Questa campagna è già stata inviata.",
-      "NO_SEGMENT": "La campagna non ha un segmento di destinatari."
+      "NO_SEGMENT": "La campagna non ha un segmento di destinatari.",
+      "AI_NOT_CONFIGURED": "L'IA non è configurata. Imposta ANTHROPIC_API_KEY.",
+      "INSUFFICIENT_CREDITS": "Crediti IA insufficienti.",
+      "AGENT_FAILED": "L'agente non è riuscito a scrivere la campagna. Nessun credito addebitato."
     }
   }
 }

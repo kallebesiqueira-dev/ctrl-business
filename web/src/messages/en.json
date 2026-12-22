@@ -772,8 +772,53 @@
     }
   },
   "campaigns": {
-    "title": "Email campaigns that respect your contacts.",
-    "subtitle": "Create, personalize and send campaigns to your segments, with automatic unsubscribe.",
+    "eyebrow": "Email Marketing",
+    "title": "Create, send and automate professional email campaigns.",
+    "titleLead": "Create, send and automate",
+    "titleHighlight": "professional email campaigns.",
+    "subtitle": "Reach your leads, nurture contacts and grow sales with smart, personalized campaigns.",
+    "heroAlt": "CTRL mascot with a laptop showing an email editor",
+    "kpis": {
+      "sent": "Campaigns sent",
+      "recipients": "Recipients",
+      "opens": "Opens",
+      "clicks": "Clicks",
+      "conversions": "Conversions"
+    },
+    "myCampaigns": "My campaigns",
+    "createYours": "Create your campaign",
+    "createNew": "Create new campaign",
+    "trend": "Campaign trend",
+    "audience": "Audience segments",
+    "manageSegments": "Manage segments",
+    "audienceStats": {
+      "allContacts": "All contacts",
+      "activeLeads": "Active leads",
+      "customers": "Customers"
+    },
+    "features": {
+      "templates": "Professional templates",
+      "editor": "Drag & drop editor",
+      "personalization": "Personalization",
+      "abTest": "A/B test",
+      "scheduling": "Scheduling"
+    },
+    "colCampaign": "Campaign",
+    "colRecipients": "Recipients",
+    "colOpens": "Opens",
+    "colClicks": "Clicks",
+    "colStatus": "Status",
+    "actions": "Campaign actions",
+    "edit": "Edit",
+    "duplicate": "Duplicate",
+    "delete": "Delete",
+    "preview": "Preview",
+    "backToEditor": "Back to editor",
+    "editCampaign": "Edit campaign",
+    "save": "Save campaign",
+    "suggest": "Write with AI",
+    "suggesting": "Writing…",
+    "openTooltip": "Opens: {rate}%",
     "newCampaign": "New campaign",
     "name": "Campaign name",
     "subject": "Subject",
@@ -785,7 +830,7 @@
     "cancel": "Cancel",
     "sendNow": "Send now",
     "sendingNow": "Sending…",
-    "empty": "No campaigns. Create the first one above.",
+    "empty": "No campaigns. Create the first one with New campaign.",
     "noSegments": "Before creating a campaign, create a recipient segment.",
     "sentSummary": "Sent: {sent} · Skipped: {skipped} · Failed: {failed}",
     "recipients": "{sent} sent · {failed} failed",
@@ -801,7 +846,10 @@
       "EMAIL_NOT_CONFIGURED": "Email sending is not configured. Set RESEND_API_KEY and EMAIL_FROM.",
       "NOT_FOUND": "Campaign not found.",
       "ALREADY_SENT": "This campaign has already been sent.",
-      "NO_SEGMENT": "The campaign has no recipient segment."
+      "NO_SEGMENT": "The campaign has no recipient segment.",
+      "AI_NOT_CONFIGURED": "AI is not configured. Set ANTHROPIC_API_KEY.",
+      "INSUFFICIENT_CREDITS": "Insufficient AI credits.",
+      "AGENT_FAILED": "The agent could not write the campaign. No credits charged."
     }
   }
 }
