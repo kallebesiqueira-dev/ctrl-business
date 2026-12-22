@@ -24,8 +24,7 @@ function looksLikeCard(el: HTMLElement) {
     className.includes("rounded-[24px]") ||
     className.includes("rounded-[28px]") ||
     className.includes("rounded-3xl") ||
-    className.includes("rounded-xl2") ||
-    className.includes("bg-white")
+    className.includes("rounded-xl2")
   );
 }
 
@@ -112,9 +111,9 @@ function afterHydration(callback: () => void) {
     frame = window.requestAnimationFrame(run);
   };
   if (typeof window.requestIdleCallback === "function") {
-    idleId = window.requestIdleCallback(scheduleFrame, { timeout: 320 });
+    idleId = window.requestIdleCallback(scheduleFrame, { timeout: 180 });
   } else {
-    timeout = window.setTimeout(scheduleFrame, 80);
+    timeout = window.setTimeout(scheduleFrame, 40);
   }
   return () => {
     cancelled = true;
@@ -124,30 +123,39 @@ function afterHydration(callback: () => void) {
   };
 }
 
+const CLEAR_PROPS = "transform,opacity,willChange";
+
 function settle(targets: HTMLElement[]) {
   if (targets.length === 0) return;
-  gsap.set(targets, { clearProps: "transform" });
-  for (const target of targets) {
-    target.style.opacity = "1";
-  }
+  gsap.killTweensOf(targets);
+  gsap.set(targets, { clearProps: CLEAR_PROPS, opacity: 1, x: 0, y: 0, scale: 1 });
+  gsap.set(targets, { clearProps: CLEAR_PROPS });
+}
+
+function settleRoot(root: HTMLElement) {
+  const { hero, kpis, cards } = collectMotionTargets(root);
+  settle([...hero, ...kpis, ...cards]);
+  root.dataset.motion = "settled";
 }
 
 function playEntrance(root: HTMLElement) {
   const { hero, kpis, cards } = collectMotionTargets(root);
   const all = [...hero, ...kpis, ...cards];
+  gsap.killTweensOf(all);
   root.dataset.motion = "entering";
 
   if (hero.length) {
     gsap.fromTo(
       hero,
-      { y: -26, opacity: 0, scale: 0.985 },
+      { y: -18, opacity: 0, force3D: true },
       {
         y: 0,
         opacity: 1,
-        scale: 1,
-        duration: 0.52,
+        duration: 0.4,
         ease: "power3.out",
-        clearProps: "transform",
+        force3D: true,
+        overwrite: "auto",
+        clearProps: CLEAR_PROPS,
       },
     );
   }
@@ -155,58 +163,63 @@ function playEntrance(root: HTMLElement) {
   if (kpis.length) {
     gsap.fromTo(
       kpis,
-      { y: 24, opacity: 0, scale: 0.97 },
+      { y: 20, opacity: 0, force3D: true },
       {
         y: 0,
         opacity: 1,
-        scale: 1,
-        stagger: 0.05,
-        duration: 0.48,
-        ease: "back.out(1.08)",
-        clearProps: "transform",
+        stagger: 0.04,
+        duration: 0.38,
+        ease: "power3.out",
+        force3D: true,
+        overwrite: "auto",
+        clearProps: CLEAR_PROPS,
       },
     );
   }
 
   cards.forEach((card, index) => {
     const lane = index % 3;
-    const fromX = lane === 0 ? -28 : lane === 1 ? 28 : 0;
-    const fromY = lane === 2 ? 28 : 0;
+    const fromX = lane === 0 ? -20 : lane === 1 ? 20 : 0;
+    const fromY = lane === 2 ? 18 : 0;
     gsap.fromTo(
       card,
-      { x: fromX, y: fromY, opacity: 0, scale: 0.98 },
+      { x: fromX, y: fromY, opacity: 0, force3D: true },
       {
         x: 0,
         y: 0,
         opacity: 1,
-        scale: 1,
-        duration: 0.52,
-        delay: index * 0.065,
+        duration: 0.42,
+        delay: index * 0.045,
         ease: "power3.out",
-        clearProps: "transform",
+        force3D: true,
+        overwrite: "auto",
+        clearProps: CLEAR_PROPS,
       },
     );
   });
 
-  const total = 0.52 + Math.max(0, cards.length - 1) * 0.065;
-  window.setTimeout(() => {
+  const total = 0.42 + Math.max(0, cards.length - 1) * 0.045;
+  const timeout = window.setTimeout(() => {
     settle(all);
     root.dataset.motion = "settled";
   }, Math.ceil(total * 1000) + 40);
+  return timeout;
 }
 
 function playExit(root: HTMLElement) {
   const { hero, kpis, cards } = collectMotionTargets(root);
   const all = [...hero, ...kpis, ...cards];
   if (all.length === 0) return;
+  gsap.killTweensOf(all);
   root.dataset.motion = "leaving";
   gsap.to(all, {
     opacity: 0,
     y: 18,
-    scale: 0.985,
-    duration: 0.28,
-    stagger: { each: 0.025, from: "end" },
+    duration: 0.2,
+    stagger: { each: 0.018, from: "end" },
     ease: "power2.in",
+    force3D: true,
+    overwrite: "auto",
   });
 }
 
@@ -219,21 +232,25 @@ export function GsapPageMotion({ children }: { children: ReactNode }) {
     const el = root.current;
     if (!el) return;
     if (prefersReducedMotion()) {
-      el.dataset.motion = "settled";
+      settleRoot(el);
       return;
     }
 
     let ctx: gsap.Context | undefined;
-    // Wait until after hydration so GSAP inline styles never fight SSR markup.
+    let settleTimer = 0;
+    // Always wait until after hydration so GSAP inline styles never fight SSR markup,
+    // including React Strict Mode remounts and App Router client navigations.
     const cancel = afterHydration(() => {
       ctx = gsap.context(() => {
-        playEntrance(el);
+        settleTimer = playEntrance(el);
       }, el);
     });
 
     return () => {
       cancel();
+      window.clearTimeout(settleTimer);
       ctx?.revert();
+      settleRoot(el);
     };
   }, [visit]);
 
@@ -245,8 +262,17 @@ export function GsapPageMotion({ children }: { children: ReactNode }) {
     }, el);
     return () => {
       ctx.revert();
+      settleRoot(el);
     };
   }, [leaving]);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const onPageShow = () => settleRoot(el);
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
 
   return (
     <div ref={root} className="gsap-page-motion min-w-0" data-visit={visit}>
@@ -265,16 +291,17 @@ export function AuthMotion({ children }: { children: ReactNode }) {
     let ctx: gsap.Context | undefined;
     const cancel = afterHydration(() => {
       ctx = gsap.context(() => {
+        gsap.killTweensOf(el);
         gsap.fromTo(
           el,
-          { y: 22, opacity: 0, scale: 0.985 },
+          { y: 18, opacity: 0, force3D: true },
           {
             y: 0,
             opacity: 1,
-            scale: 1,
-            duration: 0.52,
+            duration: 0.4,
             ease: "power3.out",
-            clearProps: "transform",
+            force3D: true,
+            clearProps: CLEAR_PROPS,
           },
         );
       }, el);
@@ -282,6 +309,7 @@ export function AuthMotion({ children }: { children: ReactNode }) {
     return () => {
       cancel();
       ctx?.revert();
+      gsap.set(el, { clearProps: CLEAR_PROPS, opacity: 1 });
     };
   }, []);
 

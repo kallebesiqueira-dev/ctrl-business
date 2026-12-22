@@ -18,9 +18,10 @@ import { usePathname, useRouter } from "next/navigation";
  *   even when Next reveals a route it kept hidden (back/forward, or a tab seen before).
  * - Leaving: plain left clicks on in-app links flag `leaving`, wait SECTION_EXIT_MS,
  *   then call router.push. Modified clicks keep the browser's default behaviour.
+ * - Rapid clicks cancel the in-flight exit timer and navigate to the newest target.
  */
 
-export const SECTION_EXIT_MS = 340;
+export const SECTION_EXIT_MS = 220;
 
 type Ctx = { path: string; visit: number; leaving: boolean; navigate: (href: string) => void };
 
@@ -33,6 +34,10 @@ const SectionTransitionContext = createContext<Ctx>({
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function pathOf(href: string) {
+  return href.split("?")[0]?.split("#")[0] ?? href;
 }
 
 /**
@@ -57,26 +62,80 @@ export function SectionTransitionProvider({
   }
   const leaving = leavingFrom === pathname;
   const timer = useRef<number | undefined>(undefined);
+  const pendingHref = useRef<string | null>(null);
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const clearLeaveTimer = useCallback(() => {
+    if (timer.current !== undefined) {
+      window.clearTimeout(timer.current);
+      timer.current = undefined;
+    }
+  }, []);
+
+  const resetLeaving = useCallback(() => {
+    clearLeaveTimer();
+    pendingHref.current = null;
+    setLeavingFrom(null);
+  }, [clearLeaveTimer]);
+
+  useEffect(() => () => clearLeaveTimer(), [clearLeaveTimer]);
+
+  useEffect(() => {
+    // Any completed route change (click, search, back/forward) must drop a stale exit timer
+    // so a late router.push cannot yank the user to an older target.
+    clearLeaveTimer();
+    pendingHref.current = null;
+  }, [pathname, clearLeaveTimer]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      resetLeaving();
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [resetLeaving]);
+
+  useEffect(() => {
+    if (!leavingFrom) return;
+    const safety = window.setTimeout(() => {
+      setLeavingFrom((current) => (current === leavingFrom ? null : current));
+    }, SECTION_EXIT_MS + 1400);
+    return () => window.clearTimeout(safety);
+  }, [leavingFrom]);
 
   const navigate = useCallback(
     (href: string) => {
-      const nextPath = href.split("?")[0]?.split("#")[0] ?? href;
-      if (nextPath === pathname) return;
+      const nextPath = pathOf(href);
+      const currentPath = pathname;
+      if (nextPath === currentPath) {
+        resetLeaving();
+        return;
+      }
       if (prefersReducedMotion()) {
+        resetLeaving();
         router.push(href);
         return;
       }
-      if (timer.current !== undefined) return;
+
+      const alreadyLeaving = timer.current !== undefined || leavingFrom === currentPath;
+      clearLeaveTimer();
+      pendingHref.current = href;
       router.prefetch(href);
-      setLeavingFrom(pathname);
+      setLeavingFrom(currentPath);
+
+      if (alreadyLeaving) {
+        pendingHref.current = null;
+        router.push(href);
+        return;
+      }
+
       timer.current = window.setTimeout(() => {
         timer.current = undefined;
-        router.push(href);
+        const target = pendingHref.current ?? href;
+        pendingHref.current = null;
+        router.push(target);
       }, SECTION_EXIT_MS);
     },
-    [pathname, router],
+    [clearLeaveTimer, leavingFrom, pathname, resetLeaving, router],
   );
 
   useEffect(() => {
@@ -99,7 +158,7 @@ export function SectionTransitionProvider({
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
-  }, [interceptLinks, pathname, navigate]);
+  }, [interceptLinks, navigate, pathname]);
 
   return (
     <SectionTransitionContext.Provider value={{ path: nav.path, visit: nav.visit, leaving, navigate }}>

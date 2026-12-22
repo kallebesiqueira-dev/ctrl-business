@@ -18,13 +18,21 @@ function subscribe(onStoreChange: () => void) {
 }
 
 function readTarget(key: string, fallback: number) {
-  const raw = window.localStorage.getItem(key);
-  const value = Number(raw);
-  return Number.isFinite(value) && value > 0 ? value : fallback;
+  try {
+    const raw = window.localStorage.getItem(key);
+    const value = Number(raw);
+    return Number.isFinite(value) && value > 0 ? value : fallback;
+  } catch {
+    return fallback;
+  }
 }
 
 function writeTarget(key: string, value: number) {
-  window.localStorage.setItem(key, String(value));
+  try {
+    window.localStorage.setItem(key, String(value));
+  } catch {
+    /* private mode / blocked storage */
+  }
   window.dispatchEvent(new Event(EVENT));
 }
 

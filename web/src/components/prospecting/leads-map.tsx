@@ -129,6 +129,7 @@ export function LeadsMap({ data }: { data: LeadFeatureCollection }) {
 
       map.on("click", "clusters", async (e) => {
         const features = map.queryRenderedFeatures(e.point, { layers: ["clusters"] });
+        if (!features[0]?.properties) return;
         const clusterId = features[0].properties.cluster_id as number;
         const source = map.getSource("leads") as maplibregl.GeoJSONSource;
         const zoom = await source.getClusterExpansionZoom(clusterId);
