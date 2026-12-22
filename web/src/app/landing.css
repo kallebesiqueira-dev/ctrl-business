@@ -261,7 +261,8 @@ html.lp-motion .lp-page {
   background:
     radial-gradient(80% 70% at 78% 18%, rgb(109 40 217 / 0.38) 0%, transparent 58%),
     linear-gradient(165deg, #07060f 0%, #12081f 42%, #1a0b33 72%, #0b0714 100%);
-  min-height: max(680px, 100svh);
+  min-height: calc(max(680px, 100svh) + 132px);
+  padding-bottom: 196px;
   color: #fff;
   isolation: isolate;
   display: flex;
@@ -586,20 +587,23 @@ html.lp-motion .lp-page {
   position: relative;
   z-index: 2;
   height: 196px;
-  margin-top: -64px;
+  margin-top: -196px;
   overflow: visible;
+  background: transparent;
 }
 
-.lp-bands::before {
-  content: "";
+.lp-bands-floor {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 72%;
-  background: #140927;
+  inset: 0;
   z-index: 0;
+  display: block;
+  width: 100%;
+  height: 196px;
   pointer-events: none;
+}
+
+.lp-bands-floor path {
+  fill: #fbfbfe;
 }
 
 .lp-wave {
@@ -753,6 +757,10 @@ html.lp-motion .lp-page {
   to {
     transform: translateX(-50%);
   }
+}
+
+.lp-manifesto {
+  background: #fbfbfe;
 }
 
 .lp-manifesto,
@@ -2174,6 +2182,11 @@ html.lenis body {
 
   .lp-hero {
     min-height: auto;
+    padding-bottom: 168px;
+  }
+
+  .lp-bands {
+    margin-top: -168px;
   }
 
   .lp-hero-inner {
