@@ -188,18 +188,6 @@ body {
   }
 }
 
-.prospecting-hero-glow {
-  border: 1px solid rgb(221 214 254 / 0.38);
-  background:
-    radial-gradient(58% 78% at 84% 28%, rgb(196 181 253 / 0.42) 0%, transparent 62%),
-    radial-gradient(42% 58% at 12% 88%, rgb(167 139 250 / 0.28) 0%, transparent 68%),
-    radial-gradient(36% 48% at 48% 0%, rgb(233 213 255 / 0.22) 0%, transparent 70%),
-    linear-gradient(135deg, #4c1d95 0%, #6d28d9 48%, #7c3aed 100%);
-  box-shadow:
-    0 1px 0 rgb(255 255 255 / 0.16) inset,
-    0 18px 40px -24px rgb(76 29 149 / 0.7);
-}
-
 .prospecting-hero-visual {
   filter: drop-shadow(0 18px 28px rgb(46 16 101 / 0.35));
 }

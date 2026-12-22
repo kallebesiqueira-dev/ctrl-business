@@ -95,9 +95,18 @@ export default async function ProspectingPage() {
 
   return (
     <div className="space-y-4 pb-24">
-      <section className="prospecting-hero-glow relative overflow-hidden rounded-[28px]">
+      <section className="relative overflow-hidden rounded-3xl shadow-[0_18px_40px_-24px_rgb(76_29_149_/_0.7)]">
+        <Image
+          src="/images/prospezione-hero-bg.webp"
+          alt=""
+          fill
+          priority
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#4c1d95]/55 via-[#5b21b6]/22 to-transparent lg:w-[62%]" />
+
         <div className="prospecting-hero-visual pointer-events-none absolute inset-y-0 right-0 hidden w-[50%] lg:block">
-          <div className="absolute inset-6 rounded-full bg-[radial-gradient(circle,rgb(233_213_255_/_0.38),transparent_68%)]" />
           <Image
             src="/prospecting/hero-cutout.webp"
             alt={t("heroAlt")}
@@ -111,23 +120,22 @@ export default async function ProspectingPage() {
 
         <div className="relative grid items-center gap-4 p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,46%)] lg:px-7 lg:py-6">
           <div className="relative z-10 min-w-0 py-1 lg:py-2">
-            <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#f3e8ff]">
+            <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-white">
               <Sparkles className="size-4" />
               {t("eyebrow")}
             </p>
             <h1 className="mt-3 max-w-xl text-[1.75rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-white xl:text-[2.15rem]">
               {t("titleLead")}
               <br />
-              <span className="bg-gradient-to-r from-white via-[#f5f3ff] to-[#ddd6fe] bg-clip-text text-transparent">
+              <span className="text-[#f5f3ff]">
                 {t("titleHighlight")}
               </span>
             </h1>
-            <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-white/80">
+            <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-white/90">
               {t("subtitle")}
             </p>
           </div>
           <div className="relative mx-auto h-40 w-full max-w-md lg:hidden">
-            <div className="absolute inset-4 rounded-full bg-[radial-gradient(circle,rgb(233_213_255_/_0.32),transparent_70%)]" />
             <Image
               src="/prospecting/hero-cutout.webp"
               alt={t("heroAlt")}
