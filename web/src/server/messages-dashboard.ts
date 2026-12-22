@@ -1,6 +1,8 @@
 import { and, count, desc, eq, gte, isNotNull, ne, or } from "drizzle-orm";
 import { getDb, schema } from "@/db";
 import { requireOrg } from "./context";
+import { emailConfigured } from "./email/resend";
+import { whatsappConfigured } from "./whatsapp/adapter";
 
 function percentDelta(current: number, previousWindow: number) {
   const previousOnly = Math.max(0, previousWindow - current);
@@ -36,6 +38,14 @@ export type InboxLead = {
   status: (typeof schema.leads.$inferSelect)["status"];
   suppressed: boolean;
 };
+
+export async function getChannelPluginStatus() {
+  await requireOrg();
+  return {
+    whatsappConnected: whatsappConfigured(),
+    emailConnected: emailConfigured(),
+  };
+}
 
 export async function getMessagesDashboard() {
   const ctx = await requireOrg();

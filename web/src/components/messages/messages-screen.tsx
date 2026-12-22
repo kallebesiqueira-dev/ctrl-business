@@ -1,9 +1,11 @@
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Clock, Mail, MessageCircle, MessagesSquare, Users } from "lucide-react";
+import { ChannelPlugins } from "@/components/messages/channel-plugins";
 import { InboxShell } from "@/components/messages/inbox-shell";
 import { getConversationThread } from "@/server/conversations";
 import {
+  getChannelPluginStatus,
   getInboxLead,
   getMessagesDashboard,
   listInboxConversations,
@@ -40,10 +42,11 @@ export async function MessagesScreen({
     ? (searchParams.filter as InboxFilter)
     : "all";
 
-  const [dashboard, conversations, leads] = await Promise.all([
+  const [dashboard, conversations, leads, plugins] = await Promise.all([
     getMessagesDashboard(),
     listInboxConversations({ q: searchParams.q, filter }),
     listLeadsForConversation(),
+    getChannelPluginStatus(),
   ]);
 
   const resolvedId =
@@ -203,6 +206,11 @@ export async function MessagesScreen({
         query={searchParams.q ?? ""}
         filter={filter}
         conversationCount={dashboard.conversationCount}
+      />
+
+      <ChannelPlugins
+        whatsappConnected={plugins.whatsappConnected}
+        emailConnected={plugins.emailConnected}
       />
     </div>
   );
