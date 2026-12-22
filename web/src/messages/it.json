@@ -19,6 +19,15 @@
   },
   "landing": {
     "hero": {
+      "kicker": "3 giorni di prova, senza carta",
+      "line1": "Trova nuovi",
+      "line2": "clienti",
+      "line3": "che crescono",
+      "proof": [
+        "Nessuna carta richiesta",
+        "Prospezione IA inclusa",
+        "WhatsApp ed e-mail"
+      ],
       "title": "Trova nuovi clienti. Automatizza le vendite. Cresci con l'Intelligenza Artificiale.",
       "subtitle": "CTRL Business trasforma la ricerca di potenziali clienti in un processo intelligente, semplice e automatizzato.",
       "badge": "Piattaforma IA per l'acquisizione clienti"
@@ -38,22 +47,52 @@
       "title": "Come funziona",
       "subtitle": "Quattro passaggi per trasformare una ricerca in un'opportunità commerciale.",
       "steps": [
-        { "title": "Definisci il target", "text": "Descrivi il cliente ideale con parole semplici. L'IA interpreta la richiesta e prepara la ricerca." },
-        { "title": "Trova le aziende", "text": "La piattaforma cerca aziende reali su Google Maps e nelle fonti pubbliche, con filtri geografici e di settore." },
-        { "title": "Qualifica i lead", "text": "Gli agenti IA analizzano ogni azienda e assegnano un punteggio di qualità e priorità." },
-        { "title": "Avvia il contatto", "text": "Messaggi personalizzati via WhatsApp ed e-mail, follow-up programmati e appuntamenti in calendario." }
+        {
+          "title": "Definisci il target",
+          "text": "Descrivi il cliente ideale con parole semplici. L'IA interpreta la richiesta e prepara la ricerca."
+        },
+        {
+          "title": "Trova le aziende",
+          "text": "La piattaforma cerca aziende reali su Google Maps e nelle fonti pubbliche, con filtri geografici e di settore."
+        },
+        {
+          "title": "Qualifica i lead",
+          "text": "Gli agenti IA analizzano ogni azienda e assegnano un punteggio di qualità e priorità."
+        },
+        {
+          "title": "Avvia il contatto",
+          "text": "Messaggi personalizzati via WhatsApp ed e-mail, follow-up programmati e appuntamenti in calendario."
+        }
       ]
     },
     "agents": {
       "title": "Agenti intelligenti al tuo servizio",
       "subtitle": "Un team di agenti IA specializzati che lavora in background, sotto il tuo controllo.",
       "items": [
-        { "name": "Research Agent", "text": "Cerca aziende e raccoglie informazioni pubbliche." },
-        { "name": "Qualification Agent", "text": "Valuta la qualità di ogni potenziale cliente." },
-        { "name": "Website Analysis Agent", "text": "Analizza il sito aziendale e individua opportunità." },
-        { "name": "Communication Agent", "text": "Prepara messaggi personalizzati e pertinenti." },
-        { "name": "Follow-up Agent", "text": "Suggerisce quando e come ricontattare un lead." },
-        { "name": "Marketing Agent", "text": "Crea campagne e-mail e contenuti commerciali." }
+        {
+          "name": "Research Agent",
+          "text": "Cerca aziende e raccoglie informazioni pubbliche."
+        },
+        {
+          "name": "Qualification Agent",
+          "text": "Valuta la qualità di ogni potenziale cliente."
+        },
+        {
+          "name": "Website Analysis Agent",
+          "text": "Analizza il sito aziendale e individua opportunità."
+        },
+        {
+          "name": "Communication Agent",
+          "text": "Prepara messaggi personalizzati e pertinenti."
+        },
+        {
+          "name": "Follow-up Agent",
+          "text": "Suggerisce quando e come ricontattare un lead."
+        },
+        {
+          "name": "Marketing Agent",
+          "text": "Crea campagne e-mail e contenuti commerciali."
+        }
       ]
     },
     "maps": {
@@ -124,17 +163,177 @@
     "faq": {
       "title": "Domande frequenti",
       "items": [
-        { "q": "CTRL Business è un CRM?", "a": "No. È una piattaforma di acquisizione clienti: trova aziende, le qualifica con l'IA e ti aiuta a contattarle. La gestione dei lead è inclusa, ma l'obiettivo è trovare nuovi clienti." },
-        { "q": "Da dove arrivano i dati delle aziende?", "a": "Da fonti pubbliche come Google Maps. Raccogliamo solo dati aziendali necessari, nel rispetto del GDPR e del principio di minimizzazione." },
-        { "q": "L'IA invia messaggi da sola?", "a": "No. L'IA prepara messaggi e suggerimenti, ma ogni invio esterno richiede le autorizzazioni che configuri tu." },
-        { "q": "Posso annullare quando voglio?", "a": "Sì. L'abbonamento è mensile e puoi annullarlo in qualsiasi momento dalle impostazioni." },
-        { "q": "Cosa succede dopo i 3 giorni di prova?", "a": "Le funzionalità premium si bloccano, i tuoi dati restano al sicuro secondo le regole di conservazione e puoi passare a un piano a pagamento quando vuoi." }
+        {
+          "q": "CTRL Business è un CRM?",
+          "a": "No. È una piattaforma di acquisizione clienti: trova aziende, le qualifica con l'IA e ti aiuta a contattarle. La gestione dei lead è inclusa, ma l'obiettivo è trovare nuovi clienti."
+        },
+        {
+          "q": "Da dove arrivano i dati delle aziende?",
+          "a": "Da fonti pubbliche come Google Maps. Raccogliamo solo dati aziendali necessari, nel rispetto del GDPR e del principio di minimizzazione."
+        },
+        {
+          "q": "L'IA invia messaggi da sola?",
+          "a": "No. L'IA prepara messaggi e suggerimenti, ma ogni invio esterno richiede le autorizzazioni che configuri tu."
+        },
+        {
+          "q": "Posso annullare quando voglio?",
+          "a": "Sì. L'abbonamento è mensile e puoi annullarlo in qualsiasi momento dalle impostazioni."
+        },
+        {
+          "q": "Cosa succede dopo i 3 giorni di prova?",
+          "a": "Le funzionalità premium si bloccano, i tuoi dati restano al sicuro secondo le regole di conservazione e puoi passare a un piano a pagamento quando vuoi."
+        }
       ]
     },
     "finalCta": {
       "title": "Pronto a trovare i tuoi prossimi clienti?",
       "subtitle": "Prova CTRL Business gratis per 3 giorni. Nessuna carta richiesta.",
       "cta": "Inizia gratis ora"
+    },
+    "skip": "Vai al contenuto",
+    "nav": {
+      "features": "Funzionalità",
+      "engineering": "Architettura",
+      "how": "Come funziona",
+      "pricing": "Prezzi",
+      "faq": "FAQ"
+    },
+    "bands": {
+      "a": [
+        "Prospezione IA",
+        "Google Maps",
+        "Qualificazione",
+        "CRM Kanban",
+        "WhatsApp",
+        "E-mail",
+        "Automazioni",
+        "Risultati"
+      ],
+      "b": [
+        "Research Agent",
+        "Qualification Agent",
+        "Follow-up",
+        "Segmenti",
+        "Google Calendar",
+        "Assistente CTRL IA"
+      ]
+    },
+    "manifesto": {
+      "eyebrow": "Perché",
+      "text": "Basta fogli sparsi, ricerche manuali e messaggi che restano senza risposta.",
+      "pillA": "Un lead",
+      "mid": "si trova, si",
+      "pillB": "qualifica",
+      "end": "e si contatta in un unico posto.",
+      "close": "Tu sai sempre a che punto è la pipeline."
+    },
+    "showcase": {
+      "eyebrow": "Funzionalità",
+      "title1": "Tutto quello",
+      "title2": "che serve per",
+      "titleAccent": "crescere",
+      "tabs": [
+        {
+          "id": "home",
+          "label": "Home",
+          "title": "Il hub operativo, a colpo d'occhio",
+          "text": "KPI, percorso cliente e assistente IA nella stessa dashboard. Ogni visita riparte dai dati reali dell'organizzazione."
+        },
+        {
+          "id": "prospecting",
+          "label": "Prospezione IA",
+          "title": "Google Maps, arricchimento e scoring",
+          "text": "Descrivi il cliente ideale. Il motore cerca aziende reali, arricchisce i dati pubblici e assegna un punteggio di qualità."
+        },
+        {
+          "id": "leads",
+          "label": "Lead e Clienti",
+          "title": "Pipeline Kanban e segmenti",
+          "text": "Deduplica, stati commerciali e segmenti dinamici. Ogni opportunità resta visibile dalla prima ricerca alla chiusura."
+        },
+        {
+          "id": "messages",
+          "label": "Messaggi",
+          "title": "Omnichannel sotto il tuo controllo",
+          "text": "WhatsApp ed e-mail in un'unica inbox. L'IA suggerisce, tu approvi. Nessun invio parte senza autorizzazione."
+        },
+        {
+          "id": "results",
+          "label": "Risultati",
+          "title": "Attribuzione, velocità e obiettivi",
+          "text": "Conversione, origine dei lead, performance campagne e obiettivi mensili. I numeri arrivano dai dati della piattaforma."
+        }
+      ]
+    },
+    "engineering": {
+      "eyebrow": "Architettura",
+      "title1": "Come funziona",
+      "title2": "il motore",
+      "titleAccent": "CTRL Business",
+      "lead": "Una pipeline di moduli collegati: ogni nodo ha porte di ingresso e uscita, stato live e un contratto dati chiaro. Clicca un blocco per vedere cosa succede sotto il cofano.",
+      "live": "Live",
+      "input": "IN",
+      "output": "OUT",
+      "nodes": [
+        {
+          "id": "prospect",
+          "tag": "01 · Prospezione IA",
+          "title": "Google Maps + enrichment",
+          "summary": "Ricerca geografica, fonti pubbliche e scoring IA.",
+          "detail": "Il job di scraping interroga Google Maps, normalizza anagrafiche, arricchisce sito/recensioni/contatti e passa il payload al Qualification Agent. Output: lead grezzi con score 0–100."
+        },
+        {
+          "id": "crm",
+          "tag": "02 · CRM & Segmenti",
+          "title": "Dedup, Kanban, segmenti",
+          "summary": "Pipeline commerciale e gruppi dinamici.",
+          "detail": "I lead vengono deduplicati per organizzazione, instradati negli stati Kanban e indicizzati per città, settore e punteggio. I segmenti sono filtri persistenti riusati da campagne e automazioni."
+        },
+        {
+          "id": "auto",
+          "tag": "03 · Motore Automazioni",
+          "title": "Trigger → azione + IA",
+          "summary": "Workflow e Assistente CTRL IA.",
+          "detail": "Ogni evento (lead creato, stato cambiato, messaggio ricevuto) può attivare un workflow. L'Assistente CTRL IA propone testi e prossime azioni; l'esecuzione esterna resta gated dalle autorizzazioni."
+        },
+        {
+          "id": "omni",
+          "tag": "04 · Omnichannel & Calendar",
+          "title": "WhatsApp, e-mail, agenda",
+          "summary": "Inbox unica e sync Google Calendar.",
+          "detail": "Le conversazioni WhatsApp ed e-mail convergono nella stessa inbox. Gli appuntamenti si sincronizzano con Google Calendar. I token OAuth restano cifrati lato server."
+        },
+        {
+          "id": "roi",
+          "tag": "05 · Risultati & ROI",
+          "title": "Attribuzione e obiettivi",
+          "summary": "Conversione, velocity, target mensili.",
+          "detail": "I risultati aggregano lead generati, qualificati e convertiti, origine, performance campagne e obiettivi mensili. Ogni KPI è calcolato sui dati tenant, non su mock."
+        }
+      ]
+    },
+    "howEditorial": {
+      "eyebrow": "Come funziona",
+      "title1": "Tre passi,",
+      "title2": "poi",
+      "titleAccent": "cresci"
+    },
+    "pricingEditorial": {
+      "eyebrow": "Prezzi",
+      "title1": "Prezzi chiari,",
+      "title2": "3 giorni gratis"
+    },
+    "faqEditorial": {
+      "eyebrow": "FAQ",
+      "title1": "Domande",
+      "titleAccent": "frequenti",
+      "lead": "Non trovi la risposta? Scrivici a"
+    },
+    "finalEditorial": {
+      "sticker": "Pronto in pochi minuti",
+      "title1": "Il prossimo",
+      "title2": "cliente",
+      "titleAccent": "si trova"
     }
   },
   "auth": {
@@ -694,12 +893,30 @@
     "ticketSentText": "Ti risponderemo il prima possibile all'indirizzo e-mail del tuo account.",
     "back": "Indietro",
     "topics": {
-      "gettingStarted": { "q": "Come iniziare", "a": "Vai su Prospezione IA, descrivi il tuo cliente ideale e avvia la prima ricerca. I risultati compariranno in Lead e Clienti." },
-      "access": { "q": "Problemi di accesso", "a": "Verifica e-mail e password. Se hai dimenticato la password, usa il collegamento nella pagina di accesso." },
-      "credits": { "q": "Crediti e piani", "a": "Ogni azione IA consuma crediti reali, visibili nella Home e nei Risultati. Puoi aumentare i crediti passando a Pro o Premium." },
-      "prospecting": { "q": "Prospezione", "a": "La ricerca usa Google Maps tramite un worker dedicato. I lead importati sono deduplicati automaticamente." },
-      "campaigns": { "q": "Campagne", "a": "Crea prima un segmento, poi una campagna. I contatti disiscritti vengono esclusi automaticamente da ogni invio." },
-      "calendar": { "q": "Google Calendar", "a": "Collega il tuo account dalla pagina Google Calendar. I token sono cifrati e puoi scollegarti in qualsiasi momento." }
+      "gettingStarted": {
+        "q": "Come iniziare",
+        "a": "Vai su Prospezione IA, descrivi il tuo cliente ideale e avvia la prima ricerca. I risultati compariranno in Lead e Clienti."
+      },
+      "access": {
+        "q": "Problemi di accesso",
+        "a": "Verifica e-mail e password. Se hai dimenticato la password, usa il collegamento nella pagina di accesso."
+      },
+      "credits": {
+        "q": "Crediti e piani",
+        "a": "Ogni azione IA consuma crediti reali, visibili nella Home e nei Risultati. Puoi aumentare i crediti passando a Pro o Premium."
+      },
+      "prospecting": {
+        "q": "Prospezione",
+        "a": "La ricerca usa Google Maps tramite un worker dedicato. I lead importati sono deduplicati automaticamente."
+      },
+      "campaigns": {
+        "q": "Campagne",
+        "a": "Crea prima un segmento, poi una campagna. I contatti disiscritti vengono esclusi automaticamente da ogni invio."
+      },
+      "calendar": {
+        "q": "Google Calendar",
+        "a": "Collega il tuo account dalla pagina Google Calendar. I token sono cifrati e puoi scollegarti in qualsiasi momento."
+      }
     },
     "chat": {
       "agentName": "Assistente CTRL IA",

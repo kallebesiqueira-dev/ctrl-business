@@ -7,6 +7,7 @@
 */
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
 
   /* Brand purple scale (primary actions, gradients, active nav) */
   --color-brand-50: #f5f2ff;

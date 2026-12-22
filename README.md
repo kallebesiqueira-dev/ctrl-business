@@ -60,6 +60,17 @@ I limiti per piano sono nella tabella `plans` (colonna `limits`, JSONB) e sono m
 | `GOOGLE_CLIENT_ID/SECRET` | Google Cloud | login Google + Google Calendar |
 | `ADMIN_EMAILS` | — | gestione Centro Assistenza |
 
+## Landing page
+
+La home pubblica (`/`) adotta il ritmo editoriale di CTRL® Quotes, adattato a CTRL Business: header flottante con logo ufficiale, hero tipografico, showcase 3D della dashboard reale, sezioni narrative, prezzi, FAQ, CTA e wordmark finale `CTRL BUSINESS`.
+
+- **Palette** — viola `#7c3aed` / `#6d28d9`, inchiostro `#111827`, bianco e carta `#f8f7fc`. Niente fondi a griglia o quadratini; lo sfondo usa React Bits `LineWaves` (`AmbientWaves` `variant="landing"`, glow basso).
+- **Niente neon** — bordi hairline `1px`, ombre neutre, hover tattile sulle CTA.
+- **Screenshot reali** — Home, Prospezione IA, Lead e Clienti, Messaggi e Risultati in `web/public/images/landing/*.webp`, inseriti nell'hero 3D e nelle tab della vetrina.
+- **Movimento GSAP** — Lenis, ScrollTrigger, tilt 3D, parallax, reveal a stagger, marquee e cleanup con `gsap.context()`. `prefers-reduced-motion: reduce` salta tween e Lenis; un failsafe toglie `html.lp-motion` se il JS non parte.
+- **Architettura UML** — sezione `#architettura` con cinque nodi (Prospezione IA → CRM & Segmenti → Motore Automazioni → Omnichannel & Calendar → Risultati & ROI), linee SVG ortogonali, impulsi in movimento e dettaglio tecnico al hover/click.
+- **i18n** — italiano predefinito, inglese dal selettore IT/EN.
+
 ## Redesign visivo
 
 Il redesign copre le 10 schermate principali, con shell condiviso, dati reali e i18n IT/EN.
@@ -80,7 +91,7 @@ Shell condiviso: sidebar bianca con collasso persistente (`[|<]`), topbar con `�
 ### Movimento e sfondo
 
 - **Transizioni GSAP** — ogni visita a una sezione di `/app` (anche tornando indietro o riaprendo una tab già vista) fa entrare hero, KPI e card con una coreografia direzionale; al cambio sezione le stesse superfici escono in reverse-stagger (~220 ms) prima di `router.push`. I link interni `/app/*` sono intercettati dallo shell; un secondo click durante l'uscita annulla il timer e naviga subito verso la destinazione più recente. Back/forward (`popstate`) azzera lo stato `leaving`. `prefers-reduced-motion: reduce` salta ritardo e tween. A riposo `clearProps: "transform,opacity,willChange"` lascia intatti `position: fixed`, modali, drag-and-drop della pipeline, tooltip e dropdown. GSAP anima solo `transform` e `opacity` (`force3D`).
-- **Sfondo React Bits `LineWaves`** — canvas WebGL2 dietro login/registrazione (`variant="auth"`) e dietro lo shell `/app` (`variant="panel"`), nello stesso impianto di Agenda Easy: idle callback, supporto WebGL2, pausa in background, `prefers-reduced-motion`, tinta viola CTRL `#7c3aed`, glow basso (`0.18`) per linee editoriali. Il pixel ratio è limitato (`1.5` auth / `1.25` panel) e il pannello non registra listener di puntatore, così lo sfondo non compete con le transizioni GSAP.
+- **Sfondo React Bits `LineWaves`** — canvas WebGL2 dietro login/registrazione (`variant="auth"`), dietro lo shell `/app` (`variant="panel"`) e dietro l'hero della landing (`variant="landing"`), nello stesso impianto di Agenda Easy: idle callback, supporto WebGL2, pausa in background, `prefers-reduced-motion`, tinta viola CTRL `#7c3aed`, glow basso (`0.18`) per linee editoriali. Il pixel ratio è limitato (`1.5` auth / `1.25` panel e landing) e panel/landing non registrano listener di puntatore, così lo sfondo non compete con le transizioni GSAP.
 - **Niente neon** — niente aloni viola, orbs sfocati o `box-shadow` luminosi. Card, sidebar, hero e modali usano bordo hairline `1px` e ombra neutra. CTA, pillole auth, sidebar e card interattive rispondono con lift `translateY(-2px)`, press `scale(0.985)`, nudge dell'icona e sheen diagonale sul primario.
 - **Bordo cobrinha** — l'avatar in alto e il pulsante `?` dell'Assistente CTRL IA hanno un anello viola nitido che ruota (`snake-ring-trail`), senza alone sfocato.
 - **Logo ufficiale** — lockup `CTRL® Business` con icona `$` su squircle scuro. Superfici chiare usano `ctrl-business-logo-light.png`, superfici scure `ctrl-business-logo-dark.png`, sidebar compressa e favicon usano `ctrl-business-icon.png`.

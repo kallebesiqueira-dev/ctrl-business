@@ -19,6 +19,15 @@
   },
   "landing": {
     "hero": {
+      "kicker": "3-day trial, no card",
+      "line1": "Find new",
+      "line2": "customers",
+      "line3": "who grow",
+      "proof": [
+        "No card required",
+        "AI prospecting included",
+        "WhatsApp and email"
+      ],
       "title": "Find new customers. Automate sales. Grow with Artificial Intelligence.",
       "subtitle": "CTRL Business turns prospecting into a smart, simple and automated process.",
       "badge": "AI customer acquisition platform"
@@ -38,22 +47,52 @@
       "title": "How it works",
       "subtitle": "Four steps to turn a search into a business opportunity.",
       "steps": [
-        { "title": "Define your target", "text": "Describe your ideal customer in plain words. The AI interprets the request and prepares the search." },
-        { "title": "Find companies", "text": "The platform searches real companies on Google Maps and public sources, with geographic and industry filters." },
-        { "title": "Qualify leads", "text": "AI agents analyze each company and assign a quality and priority score." },
-        { "title": "Start the conversation", "text": "Personalized messages via WhatsApp and email, scheduled follow-ups and calendar appointments." }
+        {
+          "title": "Define your target",
+          "text": "Describe your ideal customer in plain words. The AI interprets the request and prepares the search."
+        },
+        {
+          "title": "Find companies",
+          "text": "The platform searches real companies on Google Maps and public sources, with geographic and industry filters."
+        },
+        {
+          "title": "Qualify leads",
+          "text": "AI agents analyze each company and assign a quality and priority score."
+        },
+        {
+          "title": "Start the conversation",
+          "text": "Personalized messages via WhatsApp and email, scheduled follow-ups and calendar appointments."
+        }
       ]
     },
     "agents": {
       "title": "Intelligent agents at your service",
       "subtitle": "A team of specialized AI agents working in the background, under your control.",
       "items": [
-        { "name": "Research Agent", "text": "Finds companies and collects public information." },
-        { "name": "Qualification Agent", "text": "Evaluates the quality of every potential customer." },
-        { "name": "Website Analysis Agent", "text": "Analyzes company websites and spots opportunities." },
-        { "name": "Communication Agent", "text": "Prepares personalized, relevant messages." },
-        { "name": "Follow-up Agent", "text": "Suggests when and how to re-engage a lead." },
-        { "name": "Marketing Agent", "text": "Creates email campaigns and sales content." }
+        {
+          "name": "Research Agent",
+          "text": "Finds companies and collects public information."
+        },
+        {
+          "name": "Qualification Agent",
+          "text": "Evaluates the quality of every potential customer."
+        },
+        {
+          "name": "Website Analysis Agent",
+          "text": "Analyzes company websites and spots opportunities."
+        },
+        {
+          "name": "Communication Agent",
+          "text": "Prepares personalized, relevant messages."
+        },
+        {
+          "name": "Follow-up Agent",
+          "text": "Suggests when and how to re-engage a lead."
+        },
+        {
+          "name": "Marketing Agent",
+          "text": "Creates email campaigns and sales content."
+        }
       ]
     },
     "maps": {
@@ -124,17 +163,177 @@
     "faq": {
       "title": "Frequently asked questions",
       "items": [
-        { "q": "Is CTRL Business a CRM?", "a": "No. It is a customer acquisition platform: it finds companies, qualifies them with AI and helps you contact them. Lead management is included, but the goal is finding new customers." },
-        { "q": "Where does company data come from?", "a": "From public sources such as Google Maps. We only collect necessary business data, in compliance with GDPR and data minimization." },
-        { "q": "Does the AI send messages on its own?", "a": "No. The AI prepares messages and suggestions, but every external send requires the authorizations you configure." },
-        { "q": "Can I cancel anytime?", "a": "Yes. The subscription is monthly and you can cancel it anytime from settings." },
-        { "q": "What happens after the 3-day trial?", "a": "Premium features are locked, your data stays safe under retention rules, and you can upgrade to a paid plan whenever you want." }
+        {
+          "q": "Is CTRL Business a CRM?",
+          "a": "No. It is a customer acquisition platform: it finds companies, qualifies them with AI and helps you contact them. Lead management is included, but the goal is finding new customers."
+        },
+        {
+          "q": "Where does company data come from?",
+          "a": "From public sources such as Google Maps. We only collect necessary business data, in compliance with GDPR and data minimization."
+        },
+        {
+          "q": "Does the AI send messages on its own?",
+          "a": "No. The AI prepares messages and suggestions, but every external send requires the authorizations you configure."
+        },
+        {
+          "q": "Can I cancel anytime?",
+          "a": "Yes. The subscription is monthly and you can cancel it anytime from settings."
+        },
+        {
+          "q": "What happens after the 3-day trial?",
+          "a": "Premium features are locked, your data stays safe under retention rules, and you can upgrade to a paid plan whenever you want."
+        }
       ]
     },
     "finalCta": {
       "title": "Ready to find your next customers?",
       "subtitle": "Try CTRL Business free for 3 days. No card required.",
       "cta": "Start free now"
+    },
+    "skip": "Skip to content",
+    "nav": {
+      "features": "Features",
+      "engineering": "Architecture",
+      "how": "How it works",
+      "pricing": "Pricing",
+      "faq": "FAQ"
+    },
+    "bands": {
+      "a": [
+        "AI prospecting",
+        "Google Maps",
+        "Qualification",
+        "CRM Kanban",
+        "WhatsApp",
+        "Email",
+        "Automations",
+        "Results"
+      ],
+      "b": [
+        "Research Agent",
+        "Qualification Agent",
+        "Follow-up",
+        "Segments",
+        "Google Calendar",
+        "CTRL AI Assistant"
+      ]
+    },
+    "manifesto": {
+      "eyebrow": "Why",
+      "text": "No more scattered sheets, manual searches and messages that never get a reply.",
+      "pillA": "A lead",
+      "mid": "is found,",
+      "pillB": "qualified",
+      "end": "and contacted in one place.",
+      "close": "You always know where the pipeline stands."
+    },
+    "showcase": {
+      "eyebrow": "Features",
+      "title1": "Everything",
+      "title2": "you need to",
+      "titleAccent": "grow",
+      "tabs": [
+        {
+          "id": "home",
+          "label": "Home",
+          "title": "The operating hub, at a glance",
+          "text": "KPIs, customer journey and AI assistant on the same dashboard. Every visit starts from the organization's real data."
+        },
+        {
+          "id": "prospecting",
+          "label": "AI Prospecting",
+          "title": "Google Maps, enrichment and scoring",
+          "text": "Describe your ideal customer. The engine finds real companies, enriches public data and assigns a quality score."
+        },
+        {
+          "id": "leads",
+          "label": "Leads & Customers",
+          "title": "Kanban pipeline and segments",
+          "text": "Deduplication, sales stages and dynamic segments. Every opportunity stays visible from first search to close."
+        },
+        {
+          "id": "messages",
+          "label": "Messages",
+          "title": "Omnichannel, always under control",
+          "text": "WhatsApp and email in one inbox. The AI suggests, you approve. No send leaves without authorization."
+        },
+        {
+          "id": "results",
+          "label": "Results",
+          "title": "Attribution, velocity and goals",
+          "text": "Conversion, lead source, campaign performance and monthly goals. The numbers come from platform data."
+        }
+      ]
+    },
+    "engineering": {
+      "eyebrow": "Architecture",
+      "title1": "How the",
+      "title2": "CTRL Business",
+      "titleAccent": "engine works",
+      "lead": "A pipeline of connected modules: each node has input/output ports, a live status and a clear data contract. Click a block to see what happens under the hood.",
+      "live": "Live",
+      "input": "IN",
+      "output": "OUT",
+      "nodes": [
+        {
+          "id": "prospect",
+          "tag": "01 · AI Prospecting",
+          "title": "Google Maps + enrichment",
+          "summary": "Geo search, public sources and AI scoring.",
+          "detail": "The scraping job queries Google Maps, normalizes records, enriches website/reviews/contacts and hands the payload to the Qualification Agent. Output: raw leads with a 0–100 score."
+        },
+        {
+          "id": "crm",
+          "tag": "02 · CRM & Segments",
+          "title": "Dedup, Kanban, segments",
+          "summary": "Sales pipeline and dynamic groups.",
+          "detail": "Leads are deduplicated per organization, routed through Kanban statuses and indexed by city, industry and score. Segments are persistent filters reused by campaigns and automations."
+        },
+        {
+          "id": "auto",
+          "tag": "03 · Automation Engine",
+          "title": "Trigger → action + AI",
+          "summary": "Workflows and CTRL AI Assistant.",
+          "detail": "Each event (lead created, status changed, message received) can fire a workflow. The CTRL AI Assistant proposes copy and next actions; external execution stays gated by your authorizations."
+        },
+        {
+          "id": "omni",
+          "tag": "04 · Omnichannel & Calendar",
+          "title": "WhatsApp, email, calendar",
+          "summary": "Unified inbox and Google Calendar sync.",
+          "detail": "WhatsApp and email conversations land in the same inbox. Appointments sync with Google Calendar. OAuth tokens stay encrypted on the server."
+        },
+        {
+          "id": "roi",
+          "tag": "05 · Results & ROI",
+          "title": "Attribution and goals",
+          "summary": "Conversion, velocity, monthly targets.",
+          "detail": "Results aggregate generated, qualified and converted leads, source, campaign performance and monthly goals. Every KPI is computed from tenant data."
+        }
+      ]
+    },
+    "howEditorial": {
+      "eyebrow": "How it works",
+      "title1": "Three steps,",
+      "title2": "then",
+      "titleAccent": "grow"
+    },
+    "pricingEditorial": {
+      "eyebrow": "Pricing",
+      "title1": "Clear prices,",
+      "title2": "3 days free"
+    },
+    "faqEditorial": {
+      "eyebrow": "FAQ",
+      "title1": "Frequently",
+      "titleAccent": "asked",
+      "lead": "Can't find the answer? Write to"
+    },
+    "finalEditorial": {
+      "sticker": "Ready in minutes",
+      "title1": "Your next",
+      "title2": "customer",
+      "titleAccent": "is found"
     }
   },
   "auth": {
@@ -694,12 +893,30 @@
     "ticketSentText": "We will reply as soon as possible to your account email address.",
     "back": "Back",
     "topics": {
-      "gettingStarted": { "q": "Getting started", "a": "Go to AI Prospecting, describe your ideal customer and start your first search. Results will appear in Leads & Customers." },
-      "access": { "q": "Access issues", "a": "Check your email and password. If you forgot your password, use the link on the sign-in page." },
-      "credits": { "q": "Credits and plans", "a": "Every AI action consumes real credits, visible on Home and Results. Upgrade to Pro or Premium for more credits." },
-      "prospecting": { "q": "Prospecting", "a": "Search uses Google Maps through a dedicated worker. Imported leads are deduplicated automatically." },
-      "campaigns": { "q": "Campaigns", "a": "Create a segment first, then a campaign. Unsubscribed contacts are automatically excluded from every send." },
-      "calendar": { "q": "Google Calendar", "a": "Connect your account from the Google Calendar page. Tokens are encrypted and you can disconnect anytime." }
+      "gettingStarted": {
+        "q": "Getting started",
+        "a": "Go to AI Prospecting, describe your ideal customer and start your first search. Results will appear in Leads & Customers."
+      },
+      "access": {
+        "q": "Access issues",
+        "a": "Check your email and password. If you forgot your password, use the link on the sign-in page."
+      },
+      "credits": {
+        "q": "Credits and plans",
+        "a": "Every AI action consumes real credits, visible on Home and Results. Upgrade to Pro or Premium for more credits."
+      },
+      "prospecting": {
+        "q": "Prospecting",
+        "a": "Search uses Google Maps through a dedicated worker. Imported leads are deduplicated automatically."
+      },
+      "campaigns": {
+        "q": "Campaigns",
+        "a": "Create a segment first, then a campaign. Unsubscribed contacts are automatically excluded from every send."
+      },
+      "calendar": {
+        "q": "Google Calendar",
+        "a": "Connect your account from the Google Calendar page. Tokens are encrypted and you can disconnect anytime."
+      }
     },
     "chat": {
       "agentName": "CTRL AI Assistant",
