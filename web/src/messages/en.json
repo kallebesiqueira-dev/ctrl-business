@@ -701,9 +701,41 @@
     }
   },
   "automations": {
-    "title": "Simple automations, under your control.",
-    "subtitle": "Triggers, conditions and safe actions: external communications always require your approval.",
+    "eyebrow": "Automations",
+    "title": "Automate your sales and communication processes.",
+    "titleLead": "Automate your sales processes",
+    "titleHighlight": "and communication.",
+    "subtitle": "Create smart flows to nurture leads, send messages, trigger actions and grow conversions.",
+    "heroAlt": "CTRL mascot with a laptop showing an automation workflow",
+    "kpis": {
+      "active": "Active automations",
+      "executions": "Executions",
+      "leads": "Leads involved",
+      "conversions": "Conversions"
+    },
+    "myAutomations": "My automations",
+    "editor": "Automation editor",
+    "editFlow": "Edit flow",
+    "emptyEditor": "Select or create an automation to see the flow.",
+    "templatesTitle": "Ready templates",
+    "templates": {
+      "nurture": "Lead nurturing",
+      "recover": "Win back clients",
+      "appointment": "Appointment confirmation",
+      "offer": "Automatic offer"
+    },
+    "templateNotify": {
+      "nurture": "New lead to nurture",
+      "recover": "Client to win back",
+      "appointment": "Appointment confirmation",
+      "offer": "Lead ready for an offer"
+    },
+    "recentRuns": "Latest executions",
+    "fullLog": "View full log",
+    "viewAll": "View all",
+    "viewLess": "Show less",
     "newAutomation": "New automation",
+    "editAutomation": "Edit automation",
     "name": "Automation name",
     "trigger": "When",
     "conditions": "If",
@@ -714,6 +746,7 @@
       "lead_qualified": "Lead qualified by AI"
     },
     "triggerStatus": "Only if the new status is",
+    "triggerStatusValue": "Status: {status}",
     "anyValue": "Any",
     "condCity": "City contains",
     "condIndustry": "Industry contains",
@@ -725,9 +758,13 @@
       "notify": "Send a team notification"
     },
     "notifyTitle": "Notification text",
+    "addStep": "Add step",
+    "removeStep": "Remove step",
     "create": "Create automation",
+    "save": "Save changes",
     "cancel": "Cancel",
     "delete": "Delete",
+    "confirmDelete": "Delete this automation?",
     "enabled": "Enabled",
     "disabled": "Disabled",
     "empty": "No automations. Create one to let the platform work for you.",

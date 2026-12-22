@@ -701,9 +701,41 @@
     }
   },
   "automations": {
-    "title": "Automazioni semplici, sotto il tuo controllo.",
-    "subtitle": "Trigger, condizioni e azioni sicure: le comunicazioni esterne richiedono sempre la tua approvazione.",
+    "eyebrow": "Automazioni",
+    "title": "Automatizza i tuoi processi di vendita e comunicazione.",
+    "titleLead": "Automatizza i tuoi processi",
+    "titleHighlight": "di vendita e comunicazione.",
+    "subtitle": "Crea flussi intelligenti per nutrire lead, inviare messaggi, attivare azioni e aumentare le tue conversioni.",
+    "heroAlt": "Mascotte CTRL con laptop che mostra un flusso di automazione",
+    "kpis": {
+      "active": "Automazioni attive",
+      "executions": "Esecuzioni",
+      "leads": "Lead coinvolti",
+      "conversions": "Conversioni"
+    },
+    "myAutomations": "Le mie automazioni",
+    "editor": "Editor di automazione",
+    "editFlow": "Modifica flusso",
+    "emptyEditor": "Seleziona o crea un'automazione per vedere il flusso.",
+    "templatesTitle": "Template pronti",
+    "templates": {
+      "nurture": "Nurturing dei lead",
+      "recover": "Recupero clienti",
+      "appointment": "Conferma appuntamento",
+      "offer": "Offerta automatica"
+    },
+    "templateNotify": {
+      "nurture": "Nuovo lead da nutrire",
+      "recover": "Cliente da recuperare",
+      "appointment": "Conferma appuntamento",
+      "offer": "Lead pronto per un'offerta"
+    },
+    "recentRuns": "Ultime esecuzioni",
+    "fullLog": "Vedi log completo",
+    "viewAll": "Vedi tutti",
+    "viewLess": "Mostra meno",
     "newAutomation": "Nuova automazione",
+    "editAutomation": "Modifica automazione",
     "name": "Nome dell'automazione",
     "trigger": "Quando",
     "conditions": "Se",
@@ -714,6 +746,7 @@
       "lead_qualified": "Lead qualificato dall'IA"
     },
     "triggerStatus": "Solo se il nuovo stato è",
+    "triggerStatusValue": "Stato: {status}",
     "anyValue": "Qualsiasi",
     "condCity": "Città contiene",
     "condIndustry": "Settore contiene",
@@ -725,9 +758,13 @@
       "notify": "Invia una notifica al team"
     },
     "notifyTitle": "Testo della notifica",
+    "addStep": "Aggiungi passaggio",
+    "removeStep": "Rimuovi passaggio",
     "create": "Crea automazione",
+    "save": "Salva modifiche",
     "cancel": "Annulla",
     "delete": "Elimina",
+    "confirmDelete": "Eliminare questa automazione?",
     "enabled": "Attiva",
     "disabled": "Disattivata",
     "empty": "Nessuna automazione. Creane una per far lavorare la piattaforma per te.",
