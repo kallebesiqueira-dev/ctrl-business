@@ -1850,18 +1850,14 @@ html.lp-motion .lp-page {
 .lp-uml-detail {
   position: relative;
   overflow: hidden;
+  width: min(100%, 54rem);
+  margin-inline: auto;
   border: 1px solid var(--lp-line);
   border-radius: 22px;
-  padding: 22px 24px;
+  padding: 22px 28px;
   background: #fff;
-  transition: border-color 0.3s var(--lp-ease);
-}
-
-.lp-uml-detail[data-node="omni"] {
-  width: min(100%, 50rem);
-  margin-inline: auto;
-  padding-inline: 28px;
   text-align: center;
+  transition: border-color 0.3s var(--lp-ease);
 }
 
 .lp-uml-progress {
