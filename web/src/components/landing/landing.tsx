@@ -11,6 +11,7 @@ import { FeatureShowcase } from "./feature-showcase";
 import { EngineeringFlow } from "./engineering-flow";
 import { PricingPlans } from "./pricing";
 import { Faq } from "./faq";
+import { FooterCookieLinks } from "./footer-cookie-links";
 import { FooterWordmark } from "./footer-wordmark";
 import { Phone3D } from "./phone-3d";
 import { Tilt3D } from "./tilt-3d";
@@ -509,6 +510,10 @@ export async function Landing() {
               </a>
               <a href="/termini">{t("footer.terms")}</a>
               <a href="/privacy">{t("footer.privacy")}</a>
+              <FooterCookieLinks
+                policyLabel={t("footer.cookies")}
+                preferencesLabel={t("footer.cookiePreferences")}
+              />
             </nav>
           </div>
           <div className="lp-wrap lp-footer-bottom">

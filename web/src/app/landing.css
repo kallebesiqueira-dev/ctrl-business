@@ -2425,12 +2425,30 @@ html.lp-motion .lp-page {
 
 .lp-footer-links {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 18px;
 }
 
 .lp-footer-links a:hover,
+.lp-footer-links button:hover,
 .lp-footer-mail:hover {
   color: #fff;
+}
+
+.lp-footer-cookie-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lp-footer-links a:focus-visible,
+.lp-footer-cookie-btn:focus-visible {
+  outline: 2px solid rgb(255 255 255 / 0.7);
+  outline-offset: 3px;
 }
 
 .lp-footer-mail {

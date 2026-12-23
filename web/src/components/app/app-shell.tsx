@@ -7,24 +7,29 @@ import { SupportButton } from "@/components/support/support-button";
 import { AmbientWaves } from "@/components/background/ambient-waves";
 import { GsapPageMotion } from "@/components/motion/gsap-page-motion";
 import { SectionTransitionProvider } from "@/components/motion/section-transition";
+import { canPersistPreferences, COOKIE_CONSENT_EVENT } from "@/lib/cookie-consent";
 
 const SIDEBAR_COLLAPSED_KEY = "ctrl-sidebar-collapsed";
 const SIDEBAR_EVENT = "ctrl-sidebar-collapsed-change";
+let memoryCollapsed = false;
 
 function subscribeCollapsed(onStoreChange: () => void) {
   window.addEventListener("storage", onStoreChange);
   window.addEventListener(SIDEBAR_EVENT, onStoreChange);
+  window.addEventListener(COOKIE_CONSENT_EVENT, onStoreChange);
   return () => {
     window.removeEventListener("storage", onStoreChange);
     window.removeEventListener(SIDEBAR_EVENT, onStoreChange);
+    window.removeEventListener(COOKIE_CONSENT_EVENT, onStoreChange);
   };
 }
 
 function getCollapsedSnapshot() {
+  if (!canPersistPreferences()) return memoryCollapsed;
   try {
     return window.localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "1";
   } catch {
-    return false;
+    return memoryCollapsed;
   }
 }
 
@@ -54,10 +59,13 @@ export function AppShell({
 
   const toggleCollapsed = useCallback(() => {
     const next = !getCollapsedSnapshot();
-    try {
-      window.localStorage.setItem(SIDEBAR_COLLAPSED_KEY, next ? "1" : "0");
-    } catch {
-      /* private mode / blocked storage */
+    memoryCollapsed = next;
+    if (canPersistPreferences()) {
+      try {
+        window.localStorage.setItem(SIDEBAR_COLLAPSED_KEY, next ? "1" : "0");
+      } catch {
+        /* private mode / blocked storage */
+      }
     }
     window.dispatchEvent(new Event(SIDEBAR_EVENT));
   }, []);

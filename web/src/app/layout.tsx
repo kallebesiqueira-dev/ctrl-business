@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Instrument_Serif } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
+import { CookieConsentRoot } from "@/components/cookies/cookie-consent-root";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -35,7 +36,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang={locale} className={`${geistSans.variable} ${instrumentSerif.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <CookieConsentRoot>{children}</CookieConsentRoot>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

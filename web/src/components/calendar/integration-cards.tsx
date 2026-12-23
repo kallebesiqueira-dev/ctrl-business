@@ -10,35 +10,43 @@ import {
 } from "@/components/calendar/google-calendar-badge";
 import { disconnectCalendar, syncCalendar } from "@/server/calendar/actions";
 import { cn } from "@/lib/utils";
+import { canPersistPreferences, COOKIE_CONSENT_EVENT } from "@/lib/cookie-consent";
 
 const REMINDERS_KEY = "ctrl-calendar-reminders";
 const MEET_KEY = "ctrl-calendar-meet";
 const PREF_EVENT = "ctrl-calendar-pref-change";
+const memoryPrefs = new Map<string, boolean>();
 
 function subscribePref(onStoreChange: () => void) {
   window.addEventListener("storage", onStoreChange);
   window.addEventListener(PREF_EVENT, onStoreChange);
+  window.addEventListener(COOKIE_CONSENT_EVENT, onStoreChange);
   return () => {
     window.removeEventListener("storage", onStoreChange);
     window.removeEventListener(PREF_EVENT, onStoreChange);
+    window.removeEventListener(COOKIE_CONSENT_EVENT, onStoreChange);
   };
 }
 
 function readPref(key: string) {
+  if (!canPersistPreferences()) return memoryPrefs.get(key) ?? true;
   try {
     const stored = window.localStorage.getItem(key);
     if (stored === null) return true;
     return stored === "1";
   } catch {
-    return true;
+    return memoryPrefs.get(key) ?? true;
   }
 }
 
 function writePref(key: string, value: boolean) {
-  try {
-    window.localStorage.setItem(key, value ? "1" : "0");
-  } catch {
-    /* private mode / blocked storage */
+  memoryPrefs.set(key, value);
+  if (canPersistPreferences()) {
+    try {
+      window.localStorage.setItem(key, value ? "1" : "0");
+    } catch {
+      /* private mode / blocked storage */
+    }
   }
   window.dispatchEvent(new Event(PREF_EVENT));
 }
