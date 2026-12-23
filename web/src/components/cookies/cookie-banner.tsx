@@ -18,7 +18,12 @@ export function CookieBanner() {
   if (!visible) return null;
 
   return (
-    <div className="cookie-banner" role="dialog" aria-labelledby="cookie-banner-title" aria-describedby="cookie-banner-body">
+    <div
+      className="cookie-banner"
+      role="region"
+      aria-labelledby="cookie-banner-title"
+      aria-describedby="cookie-banner-body"
+    >
       <div className="cookie-banner-card">
         <div className="cookie-banner-copy">
           <p id="cookie-banner-title" className="cookie-banner-title">

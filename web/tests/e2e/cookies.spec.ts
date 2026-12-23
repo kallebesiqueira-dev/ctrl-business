@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("cookie banner appears on first visit and stores reject choice", async ({ page }) => {
   await page.goto("/");
-  const banner = page.getByRole("dialog", { name: "Cookie su CTRL Business" });
+  const banner = page.getByRole("region", { name: "Cookie su CTRL Business" });
   await expect(banner).toBeVisible();
   await expect(banner.getByRole("button", { name: "Accetta tutti" })).toBeVisible();
   await expect(banner.getByRole("button", { name: "Rifiuta non essenziali" })).toBeVisible();
@@ -19,7 +19,7 @@ test("cookie banner appears on first visit and stores reject choice", async ({ p
   expect(stored).toContain('"analytics":false');
 
   await page.reload();
-  await expect(page.getByRole("dialog", { name: "Cookie su CTRL Business" })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Cookie su CTRL Business" })).toHaveCount(0);
 });
 
 test("cookie preferences modal can be opened from the banner and footer", async ({ page }) => {

@@ -37,7 +37,7 @@ test("language switcher changes the landing to English", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   if (await menu.isVisible()) {
     await menu.click();
-    await expect(page.getByRole("dialog")).toBeVisible();
+    await expect(page.getByRole("dialog", { name: "Apri menu" })).toBeVisible();
   }
   await english.filter({ visible: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
