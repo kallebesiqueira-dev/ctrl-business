@@ -5,6 +5,7 @@
   --lp-violet-deep: #6d28d9;
   --lp-violet-ink: #111827;
   --lp-paper: #f8f7fc;
+  --lp-manifesto: #fbfbfe;
   --lp-ink: #111827;
   --lp-white: #ffffff;
   --lp-muted: #5b5668;
@@ -670,7 +671,7 @@ html.lp-motion .lp-page {
 }
 
 .lp-bands-floor path {
-  fill: #fbfbfe;
+  fill: var(--lp-manifesto);
 }
 
 .lp-wave {
@@ -827,7 +828,7 @@ html.lp-motion .lp-page {
 }
 
 .lp-manifesto {
-  background: #fbfbfe;
+  background: var(--lp-manifesto);
 }
 
 .lp-manifesto,
@@ -869,8 +870,16 @@ html.lp-motion .lp-page {
   top: 0;
 }
 
+.lp-features-wave.is-top path {
+  fill: var(--lp-manifesto);
+}
+
 .lp-features-wave.is-bottom {
   bottom: 0;
+}
+
+.lp-features-wave.is-bottom path {
+  fill: var(--lp-paper);
 }
 
 .lp-manifesto-text {
@@ -1823,6 +1832,13 @@ html.lp-motion .lp-page {
   transition: border-color 0.3s var(--lp-ease);
 }
 
+.lp-uml-detail[data-node="omni"] {
+  width: min(100%, 50rem);
+  margin-inline: auto;
+  padding-inline: 28px;
+  text-align: center;
+}
+
 .lp-uml-progress {
   position: absolute;
   left: 0;
@@ -1864,6 +1880,10 @@ html.lp-motion .lp-page {
   margin: 0;
   color: var(--lp-muted);
   line-height: 1.55;
+}
+
+.lp-uml-detail p:last-child {
+  text-wrap: balance;
 }
 
 @keyframes lp-dash {
