@@ -19,6 +19,13 @@ test("landing renders in Italian with hero, pricing and CTRL Agency footer", asy
   await expect(page.locator("footer")).toContainText("Termini");
   await expect(page.locator("footer")).toContainText("Privacy");
   await expect(page.locator("footer")).toContainText("vendite@ctrlagency.dev");
+  await expect(page.locator("footer")).toContainText(
+    "© 2027 CTRL® Business. Tutti i diritti riservati."
+  );
+  const agencyCredit = page.getByRole("link", { name: "By CTRL Agency" });
+  await expect(agencyCredit).toHaveAttribute("href", "https://ctrlagency.dev");
+  await expect(agencyCredit).toHaveAttribute("target", "_blank");
+  await expect(agencyCredit).toHaveAttribute("rel", "noopener noreferrer");
 });
 
 test("language switcher changes the landing to English", async ({ page }) => {

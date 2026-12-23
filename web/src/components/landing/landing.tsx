@@ -99,7 +99,7 @@ const SHOTS = {
 export async function Landing() {
   const t = await getTranslations("landing");
   const tc = await getTranslations("common");
-  const year = new Date().getFullYear();
+  const year = 2027;
 
   const showcaseTabs = (t.raw("showcase.tabs") as Array<{
     id: keyof typeof SHOTS;
@@ -514,6 +514,19 @@ export async function Landing() {
           <div className="lp-wrap lp-footer-bottom">
             <span>
               © {year} CTRL® Business. {tc("allRightsReserved")}
+            </span>
+            <span className="lp-footer-credit-wrap">
+              <span className="lp-footer-credit-sep" aria-hidden="true">
+                ·
+              </span>
+              <a
+                className="lp-footer-credit"
+                href="https://ctrlagency.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                By CTRL Agency
+              </a>
             </span>
           </div>
           <FooterWordmark />
