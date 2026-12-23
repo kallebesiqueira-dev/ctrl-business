@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations, getLocale } from "next-intl/server";
 import { Settings } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { FeaturedTutorialCard } from "@/components/support/featured-tutorial-card";
 import { listPublishedTutorials, isPlatformAdmin } from "@/server/support";
 import { toEmbedUrl } from "@/lib/video-embed";
 
@@ -41,6 +42,8 @@ export default async function HelpCenterPage() {
           )}
         </div>
       </Card>
+
+      <FeaturedTutorialCard />
 
       {byCategory.size === 0 ? (
         <Card>

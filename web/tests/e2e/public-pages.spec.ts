@@ -79,6 +79,13 @@ test("unauthenticated /app redirects to login", async ({ page }) => {
   expect(page.url()).toContain("/login");
 });
 
+test("platform tutorial video is served as a static asset", async ({ request }) => {
+  const res = await request.get("/videos/ctrl-business-tutorial-it.mp4");
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"] ?? "").toMatch(/video\/mp4|application\/octet-stream/);
+  expect((await res.body()).byteLength).toBeGreaterThan(1_000_000);
+});
+
 test("security headers are present", async ({ request }) => {
   const res = await request.get("/");
   expect(res.headers()["x-frame-options"]).toBe("DENY");

@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { CheckCheck, HelpCircle, RotateCcw, Send, X } from "lucide-react";
+import { CheckCheck, CirclePlay, HelpCircle, RotateCcw, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
+import { TutorialVideoModal } from "@/components/support/tutorial-video-modal";
 import { askAssistant, createSupportTicket, type AssistantIntent } from "@/server/support";
 import { cn } from "@/lib/utils";
 
@@ -41,6 +42,7 @@ export function SupportButton() {
   const rootRef = useRef<HTMLDivElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
+  const [tutorialOpen, setTutorialOpen] = useState(false);
   const [draft, setDraft] = useState("");
   const [typing, setTyping] = useState(false);
   const [ticketOpen, setTicketOpen] = useState(false);
@@ -77,6 +79,8 @@ export function SupportButton() {
     return STARTER_KEYS.map((key) => t(`chat.chips.${key}`));
   }
 
+  const closeTutorial = useCallback(() => setTutorialOpen(false), []);
+
   function resetChat() {
     setMessages([greeting()]);
     setChips(starterChips());
@@ -88,7 +92,7 @@ export function SupportButton() {
   }
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || tutorialOpen) return;
     function onKey(event: KeyboardEvent) {
       if (event.key === "Escape") setOpen(false);
     }
@@ -101,7 +105,7 @@ export function SupportButton() {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointerDown);
     };
-  }, [open]);
+  }, [open, tutorialOpen]);
 
   useEffect(() => {
     scrollerRef.current?.scrollTo({ top: scrollerRef.current.scrollHeight, behavior: "smooth" });
@@ -273,6 +277,26 @@ export function SupportButton() {
             </button>
           </div>
 
+          <button
+            type="button"
+            data-testid="support-tutorial"
+            onClick={() => {
+              setOpen(false);
+              setTutorialOpen(true);
+            }}
+            className="ui-lift mx-3 mt-3 flex items-center gap-3 rounded-2xl border border-[rgb(15_23_42_/_0.08)] bg-white px-3 py-2.5 text-left hover:border-brand-200"
+          >
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-[rgb(15_23_42_/_0.08)] bg-brand-50 text-brand-700">
+              <CirclePlay className="size-4" />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-sm font-bold text-ink">{t("chat.tutorial")}</span>
+              <span className="block truncate text-[11px] text-ink-soft">
+                {t("chat.videoTutorial")} · {t("chat.tutorialHint")}
+              </span>
+            </span>
+          </button>
+
           <div
             ref={scrollerRef}
             className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-[#f4f1fb] px-3 py-3"
@@ -400,6 +424,8 @@ export function SupportButton() {
           </form>
         </div>
       )}
+
+      <TutorialVideoModal open={tutorialOpen} onClose={closeTutorial} />
 
       <button
         type="button"

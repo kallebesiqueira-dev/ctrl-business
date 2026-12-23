@@ -1031,7 +1031,10 @@
         "calendar": "Apri Google Calendar →",
         "plan": "Apri Piano →",
         "help": "Apri Centro assistenza →"
-      }
+      },
+      "tutorial": "Tutorial",
+      "videoTutorial": "Video Tutorial",
+      "tutorialHint": "Guida passo dopo passo della piattaforma"
     }
   },
   "help": {
@@ -1039,6 +1042,24 @@
     "subtitle": "Guide, video tutorial e istruzioni per ottenere il massimo da CTRL Business.",
     "empty": "Nessun contenuto pubblicato ancora.",
     "manage": "Gestisci contenuti",
+    "videoTutorial": {
+      "eyebrow": "Video Tutorial · Guida passo dopo passo",
+      "title": "Guida alla piattaforma CTRL Business",
+      "description": "Guarda il walkthrough e salta direttamente a Home, Prospezione IA, Lead, Messaggi, Calendar, Segmenti o Centro Assistenza.",
+      "openHelp": "Apri Centro Assistenza",
+      "close": "Chiudi tutorial",
+      "chapters": "Capitoli del tutorial",
+      "playerLabel": "Video tutorial della piattaforma CTRL Business",
+      "chapter": {
+        "home": "01 · Home",
+        "prospecting": "02 · Prospezione IA",
+        "leads": "03 · Lead e Clienti",
+        "messages": "04 · Messaggi & E-mail Marketing",
+        "calendar": "05 · Google Calendar & Automazioni",
+        "segments": "06 · Segmenti & Risultati",
+        "help": "07 · Centro Assistenza"
+      }
+    },
     "admin": {
       "title": "Gestione Centro Assistenza",
       "subtitle": "Aggiungi e pubblica tutorial, guide e video senza toccare il codice.",
