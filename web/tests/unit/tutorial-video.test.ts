@@ -12,21 +12,21 @@ describe("platform tutorial video", () => {
 
   it("exposes the seven guided chapters at the published timestamps", () => {
     expect(TUTORIAL_CHAPTERS.map((chapter) => [chapter.timeLabel, chapter.start, chapter.id])).toEqual([
-      ["0:07", 7, "home"],
+      ["0:08", 8, "home"],
       ["0:22", 22, "prospecting"],
-      ["0:39", 39, "leads"],
+      ["0:40", 40, "leads"],
       ["0:57", 57, "messages"],
-      ["1:09", 69, "calendar"],
+      ["1:10", 70, "calendar"],
       ["1:23", 83, "segments"],
-      ["1:35", 95, "help"],
+      ["1:36", 96, "help"],
     ]);
   });
 
   it("maps playback time to the current chapter", () => {
     expect(chapterAtTime(0)).toBe("home");
-    expect(chapterAtTime(7)).toBe("home");
+    expect(chapterAtTime(8)).toBe("home");
     expect(chapterAtTime(22)).toBe("prospecting");
-    expect(chapterAtTime(94.9)).toBe("segments");
-    expect(chapterAtTime(95)).toBe("help");
+    expect(chapterAtTime(95.9)).toBe("segments");
+    expect(chapterAtTime(96)).toBe("help");
   });
 });

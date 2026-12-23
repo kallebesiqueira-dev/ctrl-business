@@ -1,13 +1,13 @@
 export const TUTORIAL_VIDEO_SRC = "/videos/ctrl-business-tutorial-it.mp4";
 
 export const TUTORIAL_CHAPTERS = [
-  { id: "home", start: 7, timeLabel: "0:07" },
+  { id: "home", start: 8, timeLabel: "0:08" },
   { id: "prospecting", start: 22, timeLabel: "0:22" },
-  { id: "leads", start: 39, timeLabel: "0:39" },
+  { id: "leads", start: 40, timeLabel: "0:40" },
   { id: "messages", start: 57, timeLabel: "0:57" },
-  { id: "calendar", start: 69, timeLabel: "1:09" },
+  { id: "calendar", start: 70, timeLabel: "1:10" },
   { id: "segments", start: 83, timeLabel: "1:23" },
-  { id: "help", start: 95, timeLabel: "1:35" },
+  { id: "help", start: 96, timeLabel: "1:36" },
 ] as const;
 
 export type TutorialChapterId = (typeof TUTORIAL_CHAPTERS)[number]["id"];

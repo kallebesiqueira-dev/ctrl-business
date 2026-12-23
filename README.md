@@ -112,8 +112,9 @@ Shell condiviso: sidebar bianca con collasso persistente (`[|<]`), topbar con `�
 
 Il walkthrough guidato della piattaforma è disponibile direttamente nella dashboard, senza uscire dall'app.
 
-- **Asset** — `web/public/videos/ctrl-business-tutorial-it.mp4`, servito come file statico.
-- **Widget Guida (`?`)** — nel pannello Assistente CTRL IA compare l'opzione **Tutorial / Video Tutorial**. Il click apre un modale accessibile (Escape, backdrop, focus trap) con player HTML5 nativo in 16:9, pillole dei capitoli (`0:07` Home → `1:35` Centro Assistenza) e il link **Apri Centro Assistenza** verso `/app/help`.
+- **Asset** — `web/public/videos/ctrl-business-tutorial-it.mp4` (walkthrough v2, 1920×1080, ~1:47), servito come file statico.
+- **Widget Guida (`?`)** — nel pannello Assistente CTRL IA compare l'opzione **Tutorial / Video Tutorial**. Il click apre un modale accessibile (Escape, backdrop, focus trap) con player HTML5 nativo in 16:9, pillole dei capitoli (`0:08` Home → `1:36` Centro Assistenza) e il link **Apri Centro Assistenza** verso `/app/help`.
+- **Capitoli** — `0:08` Home, `0:22` Prospezione IA, `0:40` Lead e Clienti, `0:57` Messaggi & E-mail Marketing, `1:10` Google Calendar & Automazioni, `1:23` Segmenti & Risultati, `1:36` Centro Assistenza.
 - **Centro Assistenza (`/app/help`)** — card in evidenza **Video Tutorial · Guida passo dopo passo** con lo stesso player e gli stessi salti di capitolo. Articoli e tutorial già pubblicati restano sotto.
 - **i18n** — testi IT/EN in `web/src/messages/it.json` e `en.json` (`support.chat.tutorial`, `help.videoTutorial`).
 
