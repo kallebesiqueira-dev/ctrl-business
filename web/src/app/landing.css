@@ -2404,18 +2404,17 @@ html.lp-motion .lp-page {
 .lp-footer-inner,
 .lp-footer-bottom {
   display: flex;
-  justify-content: space-between;
   gap: 24px;
-  align-items: flex-start;
+}
+
+.lp-footer-inner {
+  justify-content: space-between;
+  align-items: center;
 }
 
 .lp-footer-links,
 .lp-footer-bottom {
   color: rgb(255 255 255 / 0.7);
-}
-
-.lp-footer-inner {
-  align-items: center;
 }
 
 .lp-footer-brand {
@@ -2441,10 +2440,35 @@ html.lp-motion .lp-page {
 }
 
 .lp-footer-bottom {
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
   margin-top: 36px;
   padding-block: 18px 8px;
   border-top: 1px solid rgb(255 255 255 / 0.08);
   font-size: 13px;
+  text-align: center;
+}
+
+.lp-footer-credit-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lp-footer-credit-sep {
+  color: rgb(255 255 255 / 0.38);
+}
+
+.lp-footer-credit {
+  color: inherit;
+  transition: color 0.2s ease;
+}
+
+.lp-footer-credit:hover,
+.lp-footer-credit:focus-visible {
+  color: #fff;
 }
 
 .lp-footer-word {
