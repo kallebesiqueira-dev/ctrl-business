@@ -15,12 +15,20 @@ async function login(page: import("@playwright/test").Page) {
   await page.waitForURL("**/app", { timeout: 20_000 });
 }
 
+async function acceptPreferenceCookies(page: import("@playwright/test").Page) {
+  const accept = page.getByRole("button", { name: "Accetta tutti" });
+  if (await accept.isVisible().catch(() => false)) {
+    await accept.click();
+  }
+}
+
 test.describe("shared dashboard shell", () => {
   test.skip(!process.env.DATABASE_URL, "requires a configured database");
 
   test("sidebar collapse persists across dashboard routes", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await login(page);
+    await acceptPreferenceCookies(page);
 
     const collapse = page.getByTestId("sidebar-collapse");
     await expect(collapse).toBeVisible();

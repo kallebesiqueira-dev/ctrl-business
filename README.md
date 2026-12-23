@@ -108,6 +108,15 @@ Il redesign copre le 10 schermate principali, con shell condiviso, dati reali e 
 
 Shell condiviso: sidebar bianca con collasso persistente (`[|<]`), topbar con `⌘ K`, selettore IT/EN, avatar con anello viola e widget **Assistente CTRL IA** in basso a destra.
 
+## Tutorial video nella Guida
+
+Il walkthrough guidato della piattaforma è disponibile direttamente nella dashboard, senza uscire dall'app.
+
+- **Asset** — `web/public/videos/ctrl-business-tutorial-it.mp4`, servito come file statico.
+- **Widget Guida (`?`)** — nel pannello Assistente CTRL IA compare l'opzione **Tutorial / Video Tutorial**. Il click apre un modale accessibile (Escape, backdrop, focus trap) con player HTML5 nativo in 16:9, pillole dei capitoli (`0:07` Home → `1:35` Centro Assistenza) e il link **Apri Centro Assistenza** verso `/app/help`.
+- **Centro Assistenza (`/app/help`)** — card in evidenza **Video Tutorial · Guida passo dopo passo** con lo stesso player e gli stessi salti di capitolo. Articoli e tutorial già pubblicati restano sotto.
+- **i18n** — testi IT/EN in `web/src/messages/it.json` e `en.json` (`support.chat.tutorial`, `help.videoTutorial`).
+
 ### Movimento e sfondo
 
 - **Transizioni GSAP** — ogni visita a una sezione di `/app` (anche tornando indietro o riaprendo una tab già vista) fa entrare hero, KPI e card con una coreografia direzionale; al cambio sezione le stesse superfici escono in reverse-stagger (~220 ms) prima di `router.push`. I link interni `/app/*` sono intercettati dallo shell; un secondo click durante l'uscita annulla il timer e naviga subito verso la destinazione più recente. Back/forward (`popstate`) azzera lo stato `leaving`. `prefers-reduced-motion: reduce` salta ritardo e tween. A riposo `clearProps: "transform,opacity,willChange"` lascia intatti `position: fixed`, modali, drag-and-drop della pipeline, tooltip e dropdown. GSAP anima solo `transform` e `opacity` (`force3D`).
@@ -145,7 +154,7 @@ npm run test:e2e  # Playwright: landing, i18n, auth, shell (desktop + mobile)
 - [x] **FASE 3 — Communication**: Messaggi, WhatsApp, E-mail Marketing, Segmenti, disiscrizione/suppression
 - [x] **FASE 4 — Automation**: motore automazioni, Google Calendar (token cifrati), Follow-up Agent
 - [x] **FASE 5 — Analytics**: Risultati con metriche reali e grafici SVG
-- [x] **FASE 6 — Support**: Assistente CTRL IA, ticket, Centro Assistenza amministrabile
+- [x] **FASE 6 — Support**: Assistente CTRL IA, ticket, Centro Assistenza amministrabile, video tutorial guidato nel widget Guida e in `/app/help`
 - [x] **FASE 7 — Security & Release**: Impostazioni + Privacy Center (export/cancellazione), security headers, rate limiting, test, matrice di conformità
 
 ### Blocchi noti al rilascio commerciale
