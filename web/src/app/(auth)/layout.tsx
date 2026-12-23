@@ -70,7 +70,7 @@ export default async function AuthLayout({
         </ul>
       </aside>
 
-      <main className="relative z-[1] flex min-h-screen flex-1 flex-col border-l border-[rgb(15_23_42_/_0.08)] bg-white/94 lg:-ml-8 lg:rounded-l-[32px]">
+      <main className="relative z-[1] flex min-h-screen flex-1 flex-col bg-white lg:-ml-8 lg:rounded-l-[32px]">
         <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-5 pt-5 sm:px-8 lg:justify-end lg:px-10 lg:pt-7">
           <Link href="/" className="lg:hidden">
             <AuthBrand />

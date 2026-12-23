@@ -122,7 +122,7 @@ export function EngineeringFlow({
         </div>
       </div>
       {current ? (
-        <div className="lp-uml-detail" data-reveal="">
+        <div className="lp-uml-detail" data-reveal="" data-node={current.id}>
           <div className="lp-uml-progress" aria-hidden="true">
             <span key={`${active}-${paused ? "pause" : "run"}`} className={paused ? "is-paused" : undefined} />
           </div>
