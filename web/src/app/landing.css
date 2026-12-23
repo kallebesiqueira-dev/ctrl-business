@@ -1832,6 +1832,13 @@ html.lp-motion .lp-page {
   transition: border-color 0.3s var(--lp-ease);
 }
 
+.lp-uml-detail[data-node="omni"] {
+  width: min(100%, 50rem);
+  margin-inline: auto;
+  padding-inline: 28px;
+  text-align: center;
+}
+
 .lp-uml-progress {
   position: absolute;
   left: 0;
