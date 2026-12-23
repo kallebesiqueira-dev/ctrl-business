@@ -233,7 +233,7 @@ export function LandingMotion({ children }: { children: ReactNode }) {
         });
       });
 
-      q<HTMLElement>(".lp-features, .lp-showcase, .lp-engineering, .lp-steps, .lp-pricing").forEach((section) => {
+      q<HTMLElement>(".lp-showcase, .lp-engineering, .lp-steps, .lp-pricing").forEach((section) => {
         gsap.fromTo(
           section,
           { scale: 0.985 },
@@ -244,6 +244,20 @@ export function LandingMotion({ children }: { children: ReactNode }) {
           },
         );
       });
+
+      const features = q<HTMLElement>(".lp-features")[0];
+      const featuresWrap = q<HTMLElement>(".lp-features .lp-wrap")[0];
+      if (features && featuresWrap) {
+        gsap.fromTo(
+          featuresWrap,
+          { scale: 0.985 },
+          {
+            scale: 1,
+            ease: "none",
+            scrollTrigger: { trigger: features, start: "top 92%", end: "top 55%", scrub: true },
+          },
+        );
+      }
 
       const waves = q<HTMLElement>(".lp-wave");
       waves.forEach((wave, index) => {

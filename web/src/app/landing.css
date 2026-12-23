@@ -828,7 +828,20 @@ html.lp-motion .lp-page {
 }
 
 .lp-manifesto {
+  position: relative;
+  z-index: 0;
   background: var(--lp-manifesto);
+}
+
+.lp-manifesto::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -48px;
+  height: 48px;
+  background: inherit;
+  pointer-events: none;
 }
 
 .lp-manifesto,
@@ -842,8 +855,13 @@ html.lp-motion .lp-page {
 
 .lp-features {
   position: relative;
+  z-index: 1;
+  margin-top: -2px;
   padding-block: 132px 124px;
-  background: linear-gradient(180deg, #f0eff7 0%, #eef0f6 54%, #f0eff7 100%);
+  background:
+    linear-gradient(var(--lp-manifesto), var(--lp-manifesto)) top / 100% 10px no-repeat,
+    linear-gradient(var(--lp-paper), var(--lp-paper)) bottom / 100% 10px no-repeat,
+    linear-gradient(180deg, #f0eff7 0%, #eef0f6 54%, #f0eff7 100%);
   overflow: hidden;
 }
 
@@ -880,6 +898,13 @@ html.lp-motion .lp-page {
 
 .lp-features-wave.is-bottom path {
   fill: var(--lp-paper);
+}
+
+.lp-showcase {
+  position: relative;
+  z-index: 1;
+  margin-top: -2px;
+  background: var(--lp-paper);
 }
 
 .lp-manifesto-text {
@@ -1825,18 +1850,14 @@ html.lp-motion .lp-page {
 .lp-uml-detail {
   position: relative;
   overflow: hidden;
+  width: min(100%, 54rem);
+  margin-inline: auto;
   border: 1px solid var(--lp-line);
   border-radius: 22px;
-  padding: 22px 24px;
+  padding: 22px 28px;
   background: #fff;
-  transition: border-color 0.3s var(--lp-ease);
-}
-
-.lp-uml-detail[data-node="omni"] {
-  width: min(100%, 50rem);
-  margin-inline: auto;
-  padding-inline: 28px;
   text-align: center;
+  transition: border-color 0.3s var(--lp-ease);
 }
 
 .lp-uml-progress {
