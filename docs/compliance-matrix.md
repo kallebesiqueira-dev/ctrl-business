@@ -37,7 +37,7 @@ Stati: **Conforme** · **Parziale** · **Non conforme** · **Non applicabile (N/
 | GDPR-04 | Diritto alla cancellazione | Conforme | Eliminazione account+tenant con cascade e audit — `src/server/privacy.ts` |
 | GDPR-05 | Diritto di rettifica | Parziale | Lead modificabili; modifica profilo utente (nome) da aggiungere in Impostazioni |
 | GDPR-06 | Diritto di opposizione (marketing) | Conforme | Suppression list permanente sul lead; blocco invii manuali e campagne |
-| GDPR-07 | Gestione consenso cookie | N/A (attuale) | Nessun cookie non essenziale (niente analytics/ads); rivalutare se si aggiunge tracking |
+| GDPR-07 | Gestione consenso cookie | Conforme | Banner, preferenze e `/cookies`; consenso versionato in `ctrl_cookie_consent` (180 giorni). Cookie tecnici sempre attivi; preferenze e analitici solo dopo consenso |
 | GDPR-08 | Informative privacy | Non conforme | Testi legali (privacy policy, ToS) da redigere con supporto legale — **blocco release** |
 | GDPR-09 | Registro trattamenti | Parziale | Struttura dati documentata (schema + questa matrice); registro formale da compilare |
 | GDPR-10 | Audit log | Conforme | `audit_logs` su provisioning, campagne, export, cancellazione |

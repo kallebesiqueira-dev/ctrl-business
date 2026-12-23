@@ -408,7 +408,9 @@
     },
     "footer": {
       "terms": "Terms",
-      "privacy": "Privacy"
+      "privacy": "Privacy",
+      "cookies": "Cookie Policy",
+      "cookiePreferences": "Preferenze Cookie"
     }
   },
   "auth": {

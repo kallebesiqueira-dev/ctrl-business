@@ -89,6 +89,7 @@ La home pubblica (`/`) adotta il ritmo editoriale di CTRL® Quotes, adattato a C
 - **Wordmark** — knockout SVG `CTRL® BUSINESS` con riempimento liquido viola (gradiente CSS + shader WebGL2), nello stesso impianto di CTRL Quotes.
 - **Ritmo editoriale** — hero con showcase 3D a sinistra e copy a destra; manifesto e UML centrati; bento e vetrina dashboard in split; passi allineati a destra; prezzi e CTA centrati; FAQ a due colonne invertite.
 - **i18n** — italiano predefinito, inglese dal selettore IT/EN. Titolo hero: `TROVA` / `nuovi clienti` (EN: `FIND` / `new clients`).
+- **Cookie e consenso** — banner al primo accesso con Accetta tutti, Rifiuta non essenziali e Personalizza; preferenze versionate in `ctrl_cookie_consent` (cookie SameSite=Lax, 180 giorni) e `localStorage`. Informativa dedicata su `/cookies`.
 
 ## Redesign visivo
 
@@ -114,6 +115,19 @@ Shell condiviso: sidebar bianca con collasso persistente (`[|<]`), topbar con `�
 - **Niente neon** — niente aloni viola, orbs sfocati o `box-shadow` luminosi. Card, sidebar, hero e modali usano bordo hairline `1px` e ombra neutra. CTA, pillole auth, sidebar e card interattive rispondono con lift `translateY(-2px)`, press `scale(0.985)`, nudge dell'icona e sheen diagonale sul primario.
 - **Bordo cobrinha** — l'avatar in alto e il pulsante `?` dell'Assistente CTRL IA hanno un anello viola nitido che ruota (`snake-ring-trail`), senza alone sfocato.
 - **Logo ufficiale** — lockup `CTRL® Business` con icona `$` su squircle scuro. Superfici chiare usano `ctrl-business-logo-light.png`, superfici scure `ctrl-business-logo-dark.png`, sidebar compressa e favicon usano `ctrl-business-icon.png`.
+
+## Cookie e privacy
+
+CTRL Business mostra un banner di consenso conforme a GDPR e alle Linee guida cookie del Garante Privacy. Il banner compare al primo accesso e resta nascosto dopo una scelta salvata.
+
+- **Azioni di pari dignità** — `Accetta tutti`, `Rifiuta non essenziali` e `Personalizza`. Nessuna categoria facoltativa è preselezionata.
+- **Categorie** — tecnici sempre attivi (sessione Better Auth, sicurezza, `ctrl_cookie_consent`); preferenze (sidebar, layout, obiettivi UI) e analitici solo con consenso.
+- **Persistenza** — payload versionato e datato nel cookie first-party `ctrl_cookie_consent` (`SameSite=Lax`, 180 giorni) e in `localStorage`, con idratazione sicura lato client.
+- **Preferenze** — il modale si apre da Personalizza, dal footer (`Preferenze Cookie`) e dalla pagina `/cookies`. Escape chiude il dialogo; i cookie tecnici restano bloccati su attivo.
+- **Informativa** — `/cookies` documenta titolare CTRL Agency (`https://ctrlagency.dev`, Aosta, Italia), basi normative, tabella dei cookie/chiavi reali, durate e revoca del consenso.
+- **Footer** — la riga centrata `© 2027 CTRL® Business. Tutti i diritti riservati. · By CTRL Agency` resta invariata; `Cookie Policy` e `Preferenze Cookie` sono nei link del footer.
+
+Hook e provider: `CookieConsentRoot` nel layout radice, `useCookieConsent()` per leggere il consenso nei componenti.
 
 ## Test
 

@@ -3,35 +3,43 @@
 import { useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Coins, Trophy, Users } from "lucide-react";
+import { canPersistPreferences, COOKIE_CONSENT_EVENT } from "@/lib/cookie-consent";
 
 const REVENUE_KEY = "ctrl-results-revenue-target";
 const CUSTOMERS_KEY = "ctrl-results-customers-target";
 const EVENT = "ctrl-results-targets-change";
+const memoryTargets = new Map<string, number>();
 
 function subscribe(onStoreChange: () => void) {
   window.addEventListener("storage", onStoreChange);
   window.addEventListener(EVENT, onStoreChange);
+  window.addEventListener(COOKIE_CONSENT_EVENT, onStoreChange);
   return () => {
     window.removeEventListener("storage", onStoreChange);
     window.removeEventListener(EVENT, onStoreChange);
+    window.removeEventListener(COOKIE_CONSENT_EVENT, onStoreChange);
   };
 }
 
 function readTarget(key: string, fallback: number) {
+  if (!canPersistPreferences()) return memoryTargets.get(key) ?? fallback;
   try {
     const raw = window.localStorage.getItem(key);
     const value = Number(raw);
     return Number.isFinite(value) && value > 0 ? value : fallback;
   } catch {
-    return fallback;
+    return memoryTargets.get(key) ?? fallback;
   }
 }
 
 function writeTarget(key: string, value: number) {
-  try {
-    window.localStorage.setItem(key, String(value));
-  } catch {
-    /* private mode / blocked storage */
+  memoryTargets.set(key, value);
+  if (canPersistPreferences()) {
+    try {
+      window.localStorage.setItem(key, String(value));
+    } catch {
+      /* private mode / blocked storage */
+    }
   }
   window.dispatchEvent(new Event(EVENT));
 }
