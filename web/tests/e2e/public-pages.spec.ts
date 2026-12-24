@@ -20,7 +20,7 @@ test("landing renders in Italian with hero, pricing and CTRL Agency footer", asy
   await expect(page.locator("footer")).toContainText("Privacy");
   await expect(page.locator("footer")).toContainText("Cookie Policy");
   await expect(page.locator("footer")).toContainText("Preferenze Cookie");
-  await expect(page.locator("footer")).toContainText("vendite@ctrlagency.dev");
+  await expect(page.locator("footer")).toContainText("vendia@ctrlagency.dev");
   await expect(page.locator("footer")).toContainText(
     "© 2027 CTRL® Business. Tutti i diritti riservati."
   );

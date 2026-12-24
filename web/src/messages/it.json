@@ -878,7 +878,7 @@
       "current": "Piano attuale",
       "back": "Torna alle impostazioni",
       "contactSales": "Contatta le vendite",
-      "salesNote": "L'attivazione dei piani a pagamento avviene tramite CTRL Agency (vendite@ctrlagency.dev). Il checkout online sarà disponibile prossimamente."
+      "salesNote": "L'attivazione dei piani a pagamento avviene tramite CTRL Agency (vendia@ctrlagency.dev). Il checkout online sarà disponibile prossimamente."
     },
     "language": {
       "title": "Lingua",
@@ -1319,9 +1319,9 @@
     "privacyTitle": "Privacy",
     "privacyLead": "CTRL Business tratta i dati dell'account e i dati aziendali necessari al servizio, nel rispetto del GDPR e del principio di minimizzazione.",
     "privacyBody": [
-      "Titolare del trattamento: CTRL® Agency, Aosta, Valle d'Aosta, Italia. Contatti: vendite@ctrlagency.dev e amministrazione@ctrlagency.dev.",
+      "Titolare del trattamento: CTRL® Agency, Aosta, Valle d'Aosta, Italia. Contatti: vendia@ctrlagency.dev e amministrazione@ctrlagency.dev.",
       "Raccogliamo i dati di registrazione, i lead aziendali provenienti da fonti pubbliche come Google Maps e i contenuti che inserisci nella piattaforma. Non vendiamo questi dati.",
-      "Puoi esportare i dati dell'account da Impostazioni e chiedere la cancellazione dal Privacy Center. Per richieste scrivi a vendite@ctrlagency.dev."
+      "Puoi esportare i dati dell'account da Impostazioni e chiedere la cancellazione dal Privacy Center. Per richieste scrivi a vendia@ctrlagency.dev."
     ],
     "termsTitle": "Termini",
     "termsLead": "Questi termini descrivono l'uso di CTRL Business, prodotto CTRL® Agency.",

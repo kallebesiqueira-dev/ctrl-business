@@ -461,7 +461,7 @@ export async function Landing() {
                 />
               </h2>
               <p className="lp-faq-lead">
-                {t("faqEditorial.lead")} <a href="mailto:vendite@ctrlagency.dev">vendite@ctrlagency.dev</a>.
+                {t("faqEditorial.lead")} <a href="mailto:vendia@ctrlagency.dev">vendia@ctrlagency.dev</a>.
               </p>
               <FaqStamp text={t("faqEditorial.stamp")} />
             </div>
@@ -500,8 +500,8 @@ export async function Landing() {
               <span className="lp-logo-chip">
                 <Logo />
               </span>
-              <a className="lp-footer-mail" href="mailto:vendite@ctrlagency.dev">
-                <Mail size={16} /> vendite@ctrlagency.dev
+              <a className="lp-footer-mail" href="mailto:vendia@ctrlagency.dev">
+                <Mail size={16} /> vendia@ctrlagency.dev
               </a>
             </div>
             <nav aria-label="Footer" className="lp-footer-links">

@@ -1,0 +1,10 @@
+▲ Next.js 16.5.3 (Turbopack)
+- Local:         http://localhost:4455
+- Network:       http://192.168.1.103:4455
+- Environments: .env.local
+✓ Ready in 3.3s
+✓ Running next.config.ts took 358ms
+
+ GET /login 200 in 3.2s (next.js: 1257ms, application-code: 1929ms)
+ POST /api/auth/sign-up/email 422 in 6.9s (next.js: 5.4s, application-code: 1445ms)
+[?25h

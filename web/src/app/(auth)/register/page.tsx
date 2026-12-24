@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import {
@@ -16,7 +15,6 @@ import { authClient } from "@/lib/auth-client";
 export default function RegisterPage() {
   const t = useTranslations("auth");
   const tc = useTranslations("common");
-  const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -32,12 +30,14 @@ export default function RegisterPage() {
     }
     setLoading(true);
     const { error } = await authClient.signUp.email({ name, email, password });
-    setLoading(false);
     if (error) {
+      setLoading(false);
       setError(error.message ?? t("errors.generic"));
       return;
     }
-    router.push("/app");
+    // Full navigation: see login page — avoids a suspended router.push
+    // right after the auth cookie changes.
+    window.location.assign(new URL("/app", window.location.origin).toString());
   }
 
   return (

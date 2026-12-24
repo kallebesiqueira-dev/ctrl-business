@@ -68,7 +68,7 @@ export default async function PlanPage() {
               </ul>
               {!isCurrent && plan !== "free" && (
                 <a
-                  href={`mailto:vendite@ctrlagency.dev?subject=${encodeURIComponent(
+                  href={`mailto:vendia@ctrlagency.dev?subject=${encodeURIComponent(
                     `CTRL Business — Upgrade ${t(`${plan}.name`)}`
                   )}`}
                   className="ui-lift ui-sheen gradient-brand mt-7 inline-flex h-10 w-full items-center justify-center rounded-full border border-[#6d28d9] text-sm font-semibold text-white"

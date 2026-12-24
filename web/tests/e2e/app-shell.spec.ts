@@ -16,9 +16,16 @@ async function login(page: import("@playwright/test").Page) {
 }
 
 async function acceptPreferenceCookies(page: import("@playwright/test").Page) {
+  // The banner mounts after hydration — wait for it instead of a
+  // fire-and-forget isVisible(), otherwise consent is never given and
+  // preference persistence (localStorage) stays disabled by design.
   const accept = page.getByRole("button", { name: "Accetta tutti" });
-  if (await accept.isVisible().catch(() => false)) {
+  try {
+    await accept.waitFor({ state: "visible", timeout: 8_000 });
     await accept.click();
+    await accept.waitFor({ state: "hidden", timeout: 4_000 });
+  } catch {
+    /* banner already dismissed in this storage state */
   }
 }
 
@@ -26,6 +33,8 @@ test.describe("shared dashboard shell", () => {
   test.skip(!process.env.DATABASE_URL, "requires a configured database");
 
   test("sidebar collapse persists across dashboard routes", async ({ page }) => {
+    // Ten full page loads: generous budget for dev-server compiles.
+    test.setTimeout(180_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await login(page);
     await acceptPreferenceCookies(page);

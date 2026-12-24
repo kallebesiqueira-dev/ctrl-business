@@ -26,6 +26,16 @@ async function login(page: Page) {
   await page.locator("input#password").fill(PASSWORD);
   await page.locator("button[type=submit]").click();
   await page.waitForURL("**/app", { timeout: 20_000 });
+  // Dismiss the cookie banner so its overlay cannot interfere with the
+  // rapid sidebar clicks below.
+  const accept = page.getByRole("button", { name: "Accetta tutti" });
+  try {
+    await accept.waitFor({ state: "visible", timeout: 8_000 });
+    await accept.click();
+    await accept.waitFor({ state: "hidden", timeout: 4_000 });
+  } catch {
+    /* banner already dismissed */
+  }
 }
 
 async function clickNav(page: Page, href: string) {
@@ -76,19 +86,19 @@ test.describe("GSAP section motion", () => {
     for (const href of ROUTES) {
       await clickNav(page, href);
     }
-    await page.waitForURL("**/app/settings", { timeout: 15_000 });
+    await page.waitForURL("**/app/settings", { timeout: 45_000 });
     await expectSettled(page);
 
     for (const href of [...ROUTES].reverse()) {
       await clickNav(page, href);
       await page.waitForTimeout(80);
     }
-    await page.waitForURL((url) => url.pathname === "/app", { timeout: 15_000 });
+    await page.waitForURL((url) => url.pathname === "/app", { timeout: 45_000 });
     await expectSettled(page);
 
     await clickNav(page, "/app/leads");
     await clickNav(page, "/app/results");
-    await page.waitForURL("**/app/results", { timeout: 15_000 });
+    await page.waitForURL("**/app/results", { timeout: 45_000 });
     await expectSettled(page);
 
     await page.goBack();

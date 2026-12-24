@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import { AuthEmailField, AuthPasswordField } from "@/components/auth/auth-fields";
@@ -12,7 +11,6 @@ import { authClient } from "@/lib/auth-client";
 export default function LoginPage() {
   const t = useTranslations("auth");
   const tc = useTranslations("common");
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(true);
@@ -28,12 +26,15 @@ export default function LoginPage() {
       password,
       rememberMe: remember,
     });
-    setLoading(false);
     if (error) {
+      setLoading(false);
       setError(t("errors.invalidCredentials"));
       return;
     }
-    router.push("/app");
+    // Full navigation (like the Google OAuth flow): guarantees the new
+    // session cookie is picked up server-side; router.push can leave the
+    // transition suspended and never commit the URL change.
+    window.location.assign(new URL("/app", window.location.origin).toString());
   }
 
   return (
