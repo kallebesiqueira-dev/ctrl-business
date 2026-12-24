@@ -208,7 +208,7 @@ La [matrice di conformità](docs/compliance-matrix.md) documenta ~40 controlli (
 ## 📬 Contatti
 
 CTRL Business è un prodotto **CTRL® Agency** — [ctrlagency.dev](https://ctrlagency.dev)
-· vendite: [vendia@ctrlagency.dev](mailto:vendita@ctrlagency.dev)
+· vendite: [vendita@ctrlagency.dev](mailto:vendita@ctrlagency.dev)
 · amministrazione: [amministrazione@ctrlagency.dev](mailto:amministrazione@ctrlagency.dev)
 
 ---
