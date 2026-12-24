@@ -878,7 +878,7 @@
       "current": "Current plan",
       "back": "Back to settings",
       "contactSales": "Contact sales",
-      "salesNote": "Paid plan activation is handled by CTRL Agency (vendia@ctrlagency.dev). Online checkout is coming soon."
+      "salesNote": "Paid plan activation is handled by CTRL Agency (vendite@ctrlagency.dev). Online checkout is coming soon."
     },
     "language": {
       "title": "Language",
@@ -1319,9 +1319,9 @@
     "privacyTitle": "Privacy",
     "privacyLead": "CTRL Business processes account data and the business data needed to run the service, in line with GDPR and data minimization.",
     "privacyBody": [
-      "Controller: CTRL® Agency, Aosta, Aosta Valley, Italy. Contacts: vendia@ctrlagency.dev and amministrazione@ctrlagency.dev.",
+      "Controller: CTRL® Agency, Aosta, Aosta Valley, Italy. Contacts: vendite@ctrlagency.dev and amministrazione@ctrlagency.dev.",
       "We collect registration data, business leads from public sources such as Google Maps, and the content you add in the platform. We do not sell this data.",
-      "You can export account data from Settings and request deletion from the Privacy Center. For requests write to vendia@ctrlagency.dev."
+      "You can export account data from Settings and request deletion from the Privacy Center. For requests write to vendite@ctrlagency.dev."
     ],
     "termsTitle": "Terms",
     "termsLead": "These terms describe the use of CTRL Business, a CTRL® Agency product.",

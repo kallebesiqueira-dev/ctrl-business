@@ -94,7 +94,7 @@ export default function CookiesPage() {
               https://ctrlagency.dev
             </a>
             . Per richieste privacy:{" "}
-            <a href="mailto:vendia@ctrlagency.dev">vendia@ctrlagency.dev</a> e{" "}
+            <a href="mailto:vendite@ctrlagency.dev">vendite@ctrlagency.dev</a> e{" "}
             <a href="mailto:amministrazione@ctrlagency.dev">amministrazione@ctrlagency.dev</a>.
           </p>
         </section>
