@@ -51,6 +51,14 @@ function createAuth() {
     enabled: true,
     minPasswordLength: 8,
   },
+  account: {
+    accountLinking: {
+      enabled: true,
+      // Google verifies email ownership — safe to merge with the
+      // credential account that shares the same address.
+      trustedProviders: ["google"],
+    },
+  },
   // Dev runs on 4455 (dev) and 4456 (prod build). Production also trusts
   // APP_URL, Better Auth, and Vercel deployment origins.
   trustedOrigins: trustedOrigins(),
