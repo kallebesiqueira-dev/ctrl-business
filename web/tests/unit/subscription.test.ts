@@ -1,5 +1,19 @@
 import { describe, it, expect } from "vitest";
-import { computeSubscriptionActive } from "@/server/subscription";
+import { computeSubscriptionActive, parseEmailList } from "@/server/subscription";
+
+describe("free-access allowlist parsing", () => {
+  it("splits, trims, lowercases and drops non-emails", () => {
+    expect(parseEmailList(" A@x.IT , b@y.com ,, not-an-email ")).toEqual([
+      "a@x.it",
+      "b@y.com",
+    ]);
+  });
+
+  it("empty/undefined input yields an empty list", () => {
+    expect(parseEmailList(undefined)).toEqual([]);
+    expect(parseEmailList("")).toEqual([]);
+  });
+});
 
 describe("trial/subscription active rule (spec §6)", () => {
   const now = new Date("2026-12-26T12:00:00Z");

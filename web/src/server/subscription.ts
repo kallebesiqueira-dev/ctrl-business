@@ -17,6 +17,32 @@ export class TrialExpiredError extends Error {
   }
 }
 
+/** Pure helper, unit-tested: parses a comma-separated email allowlist. */
+export function parseEmailList(raw: string | undefined): string[] {
+  return (raw ?? "")
+    .split(",")
+    .map((e) => e.trim().toLowerCase())
+    .filter((e) => e.includes("@"));
+}
+
+/*
+  Complimentary access (founder + invited testers): organizations with
+  at least one member whose email is in FREE_ACCESS_EMAILS never expire.
+  Computed live — removing an email from the list re-enables blocking.
+*/
+async function isComplimentaryOrg(organizationId: string): Promise<boolean> {
+  const allowlist = parseEmailList(process.env.FREE_ACCESS_EMAILS);
+  if (allowlist.length === 0) return false;
+  const db = getDb();
+  const members = await db
+    .select({ email: schema.users.email })
+    .from(schema.organizationMembers)
+    .innerJoin(schema.users, eq(schema.organizationMembers.userId, schema.users.id))
+    .where(eq(schema.organizationMembers.organizationId, organizationId))
+    .limit(100);
+  return members.some((m) => allowlist.includes(m.email.toLowerCase()));
+}
+
 /** Pure rule, unit-tested: is the subscription usable right now? */
 export function computeSubscriptionActive(
   status: string,
@@ -41,6 +67,17 @@ export interface SubscriptionState {
 export async function getSubscriptionState(
   organizationId: string
 ): Promise<SubscriptionState> {
+  // Founder / invited-tester allowlist: always active, nothing persisted.
+  if (await isComplimentaryOrg(organizationId)) {
+    return {
+      active: true,
+      status: "active",
+      planCode: "premium",
+      planName: "Premium (accesso gratuito)",
+      trialEndsAt: null,
+    };
+  }
+
   const db = getDb();
   const [row] = await db
     .select({
