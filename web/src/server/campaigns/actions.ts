@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getDb, schema } from "@/db";
 import { requireOrg } from "../context";
+import { getSubscriptionState } from "../subscription";
 import { resolveSegmentLeads } from "../segments";
 import { sendEmail, emailConfigured } from "../email/resend";
 import { unsubscribeUrl } from "./token";
@@ -95,7 +96,15 @@ export async function listCampaigns() {
 
 export type SendCampaignResult =
   | { ok: true; sent: number; skipped: number; failed: number }
-  | { ok: false; error: "EMAIL_NOT_CONFIGURED" | "NOT_FOUND" | "ALREADY_SENT" | "NO_SEGMENT" };
+  | {
+      ok: false;
+      error:
+        | "EMAIL_NOT_CONFIGURED"
+        | "NOT_FOUND"
+        | "ALREADY_SENT"
+        | "NO_SEGMENT"
+        | "TRIAL_EXPIRED";
+    };
 
 /*
   Sends the campaign now (spec §13). Recipients come from the segment at
@@ -104,6 +113,9 @@ export type SendCampaignResult =
 */
 export async function sendCampaign(campaignId: string): Promise<SendCampaignResult> {
   const ctx = await requireOrg();
+  if (!(await getSubscriptionState(ctx.organizationId)).active) {
+    return { ok: false, error: "TRIAL_EXPIRED" };
+  }
   const db = getDb();
 
   const [campaign] = await db

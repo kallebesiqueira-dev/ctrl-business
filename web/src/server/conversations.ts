@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getDb, schema } from "@/db";
 import { requireOrg } from "./context";
+import { getSubscriptionState } from "./subscription";
 import { consumeCredits, InsufficientCreditsError } from "./credits";
 import { getAiProvider } from "./ai/provider";
 import { sendEmail, EmailNotConfiguredError } from "./email/resend";
@@ -134,7 +135,8 @@ export type SendResult =
         | "NO_RECIPIENT"
         | "SUPPRESSED"
         | "SEND_FAILED"
-        | "NOT_FOUND";
+        | "NOT_FOUND"
+        | "TRIAL_EXPIRED";
     };
 
 export async function sendConversationMessage(
@@ -142,6 +144,9 @@ export async function sendConversationMessage(
   body: string
 ): Promise<SendResult> {
   const ctx = await requireOrg();
+  if (!(await getSubscriptionState(ctx.organizationId)).active) {
+    return { ok: false, error: "TRIAL_EXPIRED" };
+  }
   const text = z.string().trim().min(1).max(10000).parse(body);
   const thread = await getConversationThread(conversationId);
   if (!thread) return { ok: false, error: "NOT_FOUND" };
@@ -220,7 +225,15 @@ class NoRecipientError extends Error {}
 
 export type SuggestResult =
   | { ok: true; suggestion: string }
-  | { ok: false; error: "AI_NOT_CONFIGURED" | "INSUFFICIENT_CREDITS" | "AGENT_FAILED" | "NOT_FOUND" };
+  | {
+      ok: false;
+      error:
+        | "AI_NOT_CONFIGURED"
+        | "INSUFFICIENT_CREDITS"
+        | "AGENT_FAILED"
+        | "NOT_FOUND"
+        | "TRIAL_EXPIRED";
+    };
 
 /*
   Communication Agent (spec §10): drafts a reply from the real thread.
@@ -228,6 +241,9 @@ export type SuggestResult =
 */
 export async function suggestReply(conversationId: string): Promise<SuggestResult> {
   const ctx = await requireOrg();
+  if (!(await getSubscriptionState(ctx.organizationId)).active) {
+    return { ok: false, error: "TRIAL_EXPIRED" };
+  }
   const thread = await getConversationThread(conversationId);
   if (!thread) return { ok: false, error: "NOT_FOUND" };
 

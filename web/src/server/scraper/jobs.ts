@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getDb, schema } from "@/db";
 import { requireOrg } from "../context";
+import { getSubscriptionState } from "../subscription";
 import { parseProspectingQuery } from "../ai/parse-search";
 import { dispatchAutomationEvent } from "../automations/engine";
 import {
@@ -22,10 +23,16 @@ import {
 
 export type StartSearchResult =
   | { ok: true; jobId: string; interpretedBy: "ai" | "rules" }
-  | { ok: false; error: "SCRAPER_NOT_CONFIGURED" | "INVALID_QUERY" | "WORKER_ERROR" };
+  | {
+      ok: false;
+      error: "SCRAPER_NOT_CONFIGURED" | "INVALID_QUERY" | "WORKER_ERROR" | "TRIAL_EXPIRED";
+    };
 
 export async function startProspectingSearch(query: string): Promise<StartSearchResult> {
   const ctx = await requireOrg();
+  if (!(await getSubscriptionState(ctx.organizationId)).active) {
+    return { ok: false, error: "TRIAL_EXPIRED" };
+  }
   const q = z.string().trim().min(3).max(300).safeParse(query);
   if (!q.success) return { ok: false, error: "INVALID_QUERY" };
   const db = getDb();

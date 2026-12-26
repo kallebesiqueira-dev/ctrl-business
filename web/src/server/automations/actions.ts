@@ -5,12 +5,14 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getDb, schema } from "@/db";
 import { requireOrg } from "../context";
+import { assertActiveSubscription } from "../subscription";
 import { automationDefinitionSchema } from "./definitions";
 
 export async function createAutomation(
   input: z.input<typeof automationDefinitionSchema>
 ) {
   const ctx = await requireOrg();
+  await assertActiveSubscription(ctx.organizationId);
   const data = automationDefinitionSchema.parse(input);
   const db = getDb();
 
@@ -54,6 +56,7 @@ export async function updateAutomation(
 
 export async function toggleAutomation(automationId: string, enabled: boolean) {
   const ctx = await requireOrg();
+  if (enabled) await assertActiveSubscription(ctx.organizationId);
   const db = getDb();
   await db
     .update(schema.automations)

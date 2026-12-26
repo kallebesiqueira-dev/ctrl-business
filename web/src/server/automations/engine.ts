@@ -17,6 +17,11 @@ import {
 
 export async function dispatchAutomationEvent(event: AutomationEvent): Promise<void> {
   if (event.cascade === false) return; // actions never re-trigger automations
+
+  // Expired trial: automations stop running (no background credit burn).
+  const { getSubscriptionState } = await import("../subscription");
+  if (!(await getSubscriptionState(event.organizationId)).active) return;
+
   const db = getDb();
 
   const automations = await db

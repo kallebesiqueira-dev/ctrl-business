@@ -124,7 +124,10 @@
         "duration": "3-day trial",
         "line": "Try the platform and see your first leads.",
         "billing": "No card required",
-        "limits": ["Limited Google Maps search", "Limited AI credits"],
+        "limits": [
+          "Limited Google Maps search",
+          "Limited AI credits"
+        ],
         "features": [
           "Platform access",
           "Limited Google Maps search",
@@ -139,7 +142,10 @@
         "price": "€27",
         "line": "Find, qualify and contact customers every day.",
         "billing": "Billed monthly, cancel anytime",
-        "limits": ["Full AI prospecting + Scraper", "WhatsApp, email and automations"],
+        "limits": [
+          "Full AI prospecting + Scraper",
+          "WhatsApp, email and automations"
+        ],
         "features": [
           "Full AI prospecting",
           "Google Maps Scraper",
@@ -156,7 +162,10 @@
         "price": "€47",
         "line": "More capacity, priority agents and support to grow.",
         "billing": "Billed monthly, cancel anytime",
-        "limits": ["More AI credits and capacity", "Priority AI agents and support"],
+        "limits": [
+          "More AI credits and capacity",
+          "Priority AI agents and support"
+        ],
         "features": [
           "Everything in Pro",
           "More AI credits",
@@ -254,9 +263,18 @@
           "titleAccent": "at a glance.",
           "text": "KPIs, customer journey and AI assistant in one view. Open Home and start again from live data.",
           "highlights": [
-            { "icon": "chart", "label": "Live KPIs" },
-            { "icon": "route", "label": "Customer journey" },
-            { "icon": "bot", "label": "AI assistant" }
+            {
+              "icon": "chart",
+              "label": "Live KPIs"
+            },
+            {
+              "icon": "route",
+              "label": "Customer journey"
+            },
+            {
+              "icon": "bot",
+              "label": "AI assistant"
+            }
           ]
         },
         {
@@ -268,9 +286,18 @@
           "titleAccent": "already scored.",
           "text": "Describe your ideal customer. The engine searches Google Maps, enriches the data and ranks the best leads.",
           "highlights": [
-            { "icon": "map", "label": "Maps search" },
-            { "icon": "spark", "label": "Enriched data" },
-            { "icon": "target", "label": "Score 0–100" }
+            {
+              "icon": "map",
+              "label": "Maps search"
+            },
+            {
+              "icon": "spark",
+              "label": "Enriched data"
+            },
+            {
+              "icon": "target",
+              "label": "Score 0–100"
+            }
           ]
         },
         {
@@ -282,9 +309,18 @@
           "titleAccent": "from search to close.",
           "text": "Deduplication, sales stages and dynamic segments. Every opportunity stays visible without scattered sheets.",
           "highlights": [
-            { "icon": "copy", "label": "Deduped" },
-            { "icon": "kanban", "label": "Live Kanban" },
-            { "icon": "filter", "label": "Segments" }
+            {
+              "icon": "copy",
+              "label": "Deduped"
+            },
+            {
+              "icon": "kanban",
+              "label": "Live Kanban"
+            },
+            {
+              "icon": "filter",
+              "label": "Segments"
+            }
           ]
         },
         {
@@ -296,9 +332,18 @@
           "titleAccent": "under your control.",
           "text": "The AI suggests the reply, you approve it. No message leaves without your authorization.",
           "highlights": [
-            { "icon": "inbox", "label": "One inbox" },
-            { "icon": "spark", "label": "AI drafts" },
-            { "icon": "check", "label": "Approved send" }
+            {
+              "icon": "inbox",
+              "label": "One inbox"
+            },
+            {
+              "icon": "spark",
+              "label": "AI drafts"
+            },
+            {
+              "icon": "check",
+              "label": "Approved send"
+            }
           ]
         },
         {
@@ -310,9 +355,18 @@
           "titleAccent": "what is converting.",
           "text": "Conversion, lead source and monthly goals come from platform data, not from estimates.",
           "highlights": [
-            { "icon": "chart", "label": "Conversion" },
-            { "icon": "pie", "label": "Lead source" },
-            { "icon": "flag", "label": "Goals" }
+            {
+              "icon": "chart",
+              "label": "Conversion"
+            },
+            {
+              "icon": "pie",
+              "label": "Lead source"
+            },
+            {
+              "icon": "flag",
+              "label": "Goals"
+            }
           ]
         }
       ]
@@ -369,7 +423,11 @@
       "title1": "Three steps,",
       "title2": "then",
       "titleAccent": "grow",
-      "tags": ["One-time setup", "AI search included", "Real-time score"]
+      "tags": [
+        "One-time setup",
+        "AI search included",
+        "Real-time score"
+      ]
     },
     "bentoShowcase": {
       "kicker": "In your pocket · always live",
@@ -377,16 +435,35 @@
       "titleAccent": "always in your pocket.",
       "text": "Check new lead scores, approve a WhatsApp follow-up, and track deals in 30 seconds — even away from your desk.",
       "chips": [
-        { "icon": "zap", "label": "Replies in 30s" },
-        { "icon": "phone", "label": "Native web app" },
-        { "icon": "bell", "label": "Hot lead alerts" }
+        {
+          "icon": "zap",
+          "label": "Replies in 30s"
+        },
+        {
+          "icon": "phone",
+          "label": "Native web app"
+        },
+        {
+          "icon": "bell",
+          "label": "Hot lead alerts"
+        }
       ],
-      "pills": ["Score 0–100", "One inbox", "Live pipeline"]
+      "pills": [
+        "Score 0–100",
+        "One inbox",
+        "Live pipeline"
+      ]
     },
     "bentoCards": [
-      { "tag": "Real-time" },
-      { "tag": "AI agents included" },
-      { "tag": "Automated workflow" }
+      {
+        "tag": "Real-time"
+      },
+      {
+        "tag": "AI agents included"
+      },
+      {
+        "tag": "Automated workflow"
+      }
     ],
     "pricingEditorial": {
       "eyebrow": "Pricing",
@@ -534,6 +611,11 @@
       "inProgress": "In progress",
       "noDeals": "No deals this week.",
       "viewResults": "View results"
+    },
+    "trial": {
+      "expiredTitle": "Your 3-day free trial has ended.",
+      "expiredText": "Your data is safe. Upgrade to Pro or Premium to re-enable prospecting, AI agents, campaigns and automations.",
+      "upgrade": "Upgrade plan"
     }
   },
   "prospecting": {
@@ -616,7 +698,8 @@
     "errors": {
       "SCRAPER_NOT_CONFIGURED": "The scraping worker is not configured. Set SCRAPER_API_URL and start the Google Maps Scraper service.",
       "WORKER_ERROR": "The scraping worker is not responding. Check that the service is running.",
-      "INVALID_QUERY": "Enter a description of at least 3 characters or select an industry."
+      "INVALID_QUERY": "Enter a description of at least 3 characters or select an industry.",
+      "TRIAL_EXPIRED": "The free trial has ended. Upgrade your plan to re-enable this feature."
     }
   },
   "leads": {
@@ -697,7 +780,8 @@
       "AI_NOT_CONFIGURED": "AI is not configured. Set ANTHROPIC_API_KEY to use qualification.",
       "INSUFFICIENT_CREDITS": "Insufficient AI credits. Upgrade your plan or wait for renewal.",
       "AGENT_FAILED": "The agent could not complete the analysis. No credits charged.",
-      "NOT_FOUND": "Lead not found."
+      "NOT_FOUND": "Lead not found.",
+      "TRIAL_EXPIRED": "The free trial has ended. Upgrade your plan to re-enable this feature."
     },
     "contactEmail": "Contact via email",
     "contactWhatsapp": "Contact via WhatsApp",
@@ -797,7 +881,8 @@
       "NOT_FOUND": "Conversation not found.",
       "AI_NOT_CONFIGURED": "AI is not configured. Set ANTHROPIC_API_KEY.",
       "INSUFFICIENT_CREDITS": "Insufficient AI credits.",
-      "AGENT_FAILED": "The agent could not generate a suggestion. No credits charged."
+      "AGENT_FAILED": "The agent could not generate a suggestion. No credits charged.",
+      "TRIAL_EXPIRED": "The free trial has ended. Upgrade your plan to re-enable this feature."
     }
   },
   "segments": {
@@ -1311,7 +1396,8 @@
       "NO_SEGMENT": "The campaign has no recipient segment.",
       "AI_NOT_CONFIGURED": "AI is not configured. Set ANTHROPIC_API_KEY.",
       "INSUFFICIENT_CREDITS": "Insufficient AI credits.",
-      "AGENT_FAILED": "The agent could not write the campaign. No credits charged."
+      "AGENT_FAILED": "The agent could not write the campaign. No credits charged.",
+      "TRIAL_EXPIRED": "The free trial has ended. Upgrade your plan to re-enable this feature."
     }
   },
   "legal": {

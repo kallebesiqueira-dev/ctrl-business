@@ -2,7 +2,9 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getAuth } from "@/lib/auth";
 import { AppShell } from "@/components/app/app-shell";
+import { TrialBanner } from "@/components/app/trial-banner";
 import { getUnreadInboundCount } from "@/server/stats";
+import { getMySubscriptionState } from "@/server/subscription";
 
 export default async function AppLayout({
   children,
@@ -19,6 +21,14 @@ export default async function AppLayout({
     unreadMessages = 0;
   }
 
+  // Banner is informational; enforcement lives in each server action.
+  let trialExpired = false;
+  try {
+    trialExpired = !(await getMySubscriptionState()).active;
+  } catch {
+    trialExpired = false;
+  }
+
   return (
     <AppShell
       userName={session.user.name}
@@ -26,6 +36,7 @@ export default async function AppLayout({
       userImage={session.user.image ?? undefined}
       unreadMessages={unreadMessages}
     >
+      {trialExpired && <TrialBanner />}
       {children}
     </AppShell>
   );

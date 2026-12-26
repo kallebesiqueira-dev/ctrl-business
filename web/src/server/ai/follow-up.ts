@@ -4,6 +4,7 @@ import { and, desc, eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { getDb, schema } from "@/db";
 import { requireOrg } from "../context";
+import { getSubscriptionState } from "../subscription";
 import { consumeCredits, InsufficientCreditsError } from "../credits";
 import { getAiProvider, extractJson } from "./provider";
 
@@ -21,11 +22,19 @@ export type FollowUpResult =
   | { ok: true; when: string; channel: string; approach: string; reason: string }
   | {
       ok: false;
-      error: "AI_NOT_CONFIGURED" | "INSUFFICIENT_CREDITS" | "NOT_FOUND" | "AGENT_FAILED";
+      error:
+        | "AI_NOT_CONFIGURED"
+        | "INSUFFICIENT_CREDITS"
+        | "NOT_FOUND"
+        | "AGENT_FAILED"
+        | "TRIAL_EXPIRED";
     };
 
 export async function suggestFollowUp(leadId: string): Promise<FollowUpResult> {
   const ctx = await requireOrg();
+  if (!(await getSubscriptionState(ctx.organizationId)).active) {
+    return { ok: false, error: "TRIAL_EXPIRED" };
+  }
   const db = getDb();
 
   const [lead] = await db

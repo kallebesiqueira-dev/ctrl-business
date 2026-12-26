@@ -124,7 +124,10 @@
         "duration": "3 giorni di prova",
         "line": "Per provare la piattaforma e vedere i primi lead.",
         "billing": "Nessuna carta richiesta",
-        "limits": ["Ricerca Google Maps limitata", "Crediti IA limitati"],
+        "limits": [
+          "Ricerca Google Maps limitata",
+          "Crediti IA limitati"
+        ],
         "features": [
           "Accesso alla piattaforma",
           "Ricerca Google Maps limitata",
@@ -139,7 +142,10 @@
         "price": "27 €",
         "line": "Per trovare, qualificare e contattare clienti ogni giorno.",
         "billing": "Pagamento mensile, disdici quando vuoi",
-        "limits": ["Prospezione IA completa + Scraper", "WhatsApp, e-mail e automazioni"],
+        "limits": [
+          "Prospezione IA completa + Scraper",
+          "WhatsApp, e-mail e automazioni"
+        ],
         "features": [
           "Prospezione IA completa",
           "Google Maps Scraper",
@@ -156,7 +162,10 @@
         "price": "47 €",
         "line": "Più capacità, agenti prioritari e supporto per crescere.",
         "billing": "Pagamento mensile, disdici quando vuoi",
-        "limits": ["Maggiori crediti IA e capacità", "Agenti IA con priorità e supporto"],
+        "limits": [
+          "Maggiori crediti IA e capacità",
+          "Agenti IA con priorità e supporto"
+        ],
         "features": [
           "Tutto il piano Pro",
           "Maggiori crediti IA",
@@ -254,9 +263,18 @@
           "titleAccent": "a colpo d'occhio.",
           "text": "KPI, percorso cliente e assistente IA nella stessa vista. Apri la Home e riparti subito dai dati reali.",
           "highlights": [
-            { "icon": "chart", "label": "KPI in tempo reale" },
-            { "icon": "route", "label": "Percorso cliente" },
-            { "icon": "bot", "label": "Assistente IA" }
+            {
+              "icon": "chart",
+              "label": "KPI in tempo reale"
+            },
+            {
+              "icon": "route",
+              "label": "Percorso cliente"
+            },
+            {
+              "icon": "bot",
+              "label": "Assistente IA"
+            }
           ]
         },
         {
@@ -268,9 +286,18 @@
           "titleAccent": "già con uno score.",
           "text": "Descrivi il cliente ideale. Il motore cerca su Google Maps, arricchisce i dati e mette in cima i lead migliori.",
           "highlights": [
-            { "icon": "map", "label": "Ricerca Maps" },
-            { "icon": "spark", "label": "Dati arricchiti" },
-            { "icon": "target", "label": "Score 0–100" }
+            {
+              "icon": "map",
+              "label": "Ricerca Maps"
+            },
+            {
+              "icon": "spark",
+              "label": "Dati arricchiti"
+            },
+            {
+              "icon": "target",
+              "label": "Score 0–100"
+            }
           ]
         },
         {
@@ -282,9 +309,18 @@
           "titleAccent": "dalla ricerca alla chiusura.",
           "text": "Deduplica, stati commerciali e segmenti dinamici. Ogni opportunità resta visibile senza fogli sparsi.",
           "highlights": [
-            { "icon": "copy", "label": "Deduplica" },
-            { "icon": "kanban", "label": "Kanban live" },
-            { "icon": "filter", "label": "Segmenti" }
+            {
+              "icon": "copy",
+              "label": "Deduplica"
+            },
+            {
+              "icon": "kanban",
+              "label": "Kanban live"
+            },
+            {
+              "icon": "filter",
+              "label": "Segmenti"
+            }
           ]
         },
         {
@@ -296,9 +332,18 @@
           "titleAccent": "sotto il tuo controllo.",
           "text": "L'IA suggerisce la risposta, tu approvi. Nessun messaggio parte senza la tua autorizzazione.",
           "highlights": [
-            { "icon": "inbox", "label": "Inbox unica" },
-            { "icon": "spark", "label": "Bozze IA" },
-            { "icon": "check", "label": "Invio approvato" }
+            {
+              "icon": "inbox",
+              "label": "Inbox unica"
+            },
+            {
+              "icon": "spark",
+              "label": "Bozze IA"
+            },
+            {
+              "icon": "check",
+              "label": "Invio approvato"
+            }
           ]
         },
         {
@@ -310,9 +355,18 @@
           "titleAccent": "cosa sta convertendo.",
           "text": "Conversione, origine dei lead e obiettivi mensili arrivano dai dati della piattaforma, non da stime.",
           "highlights": [
-            { "icon": "chart", "label": "Conversione" },
-            { "icon": "pie", "label": "Origine lead" },
-            { "icon": "flag", "label": "Obiettivi" }
+            {
+              "icon": "chart",
+              "label": "Conversione"
+            },
+            {
+              "icon": "pie",
+              "label": "Origine lead"
+            },
+            {
+              "icon": "flag",
+              "label": "Obiettivi"
+            }
           ]
         }
       ]
@@ -369,7 +423,11 @@
       "title1": "Tre passi,",
       "title2": "poi",
       "titleAccent": "cresci",
-      "tags": ["Una volta sola", "Ricerca IA inclusa", "Score in tempo reale"]
+      "tags": [
+        "Una volta sola",
+        "Ricerca IA inclusa",
+        "Score in tempo reale"
+      ]
     },
     "bentoShowcase": {
       "kicker": "In tasca · sempre live",
@@ -377,16 +435,35 @@
       "titleAccent": "sempre in tasca.",
       "text": "Controlla lo score dei nuovi lead, approva un follow-up su WhatsApp e segui le trattative in 30 secondi — anche lontano dalla scrivania.",
       "chips": [
-        { "icon": "zap", "label": "Risposte in 30s" },
-        { "icon": "phone", "label": "Web app nativa" },
-        { "icon": "bell", "label": "Avvisi lead caldi" }
+        {
+          "icon": "zap",
+          "label": "Risposte in 30s"
+        },
+        {
+          "icon": "phone",
+          "label": "Web app nativa"
+        },
+        {
+          "icon": "bell",
+          "label": "Avvisi lead caldi"
+        }
       ],
-      "pills": ["Score 0–100", "Inbox unica", "Pipeline live"]
+      "pills": [
+        "Score 0–100",
+        "Inbox unica",
+        "Pipeline live"
+      ]
     },
     "bentoCards": [
-      { "tag": "In tempo reale" },
-      { "tag": "Agenti IA inclusi" },
-      { "tag": "Workflow automatico" }
+      {
+        "tag": "In tempo reale"
+      },
+      {
+        "tag": "Agenti IA inclusi"
+      },
+      {
+        "tag": "Workflow automatico"
+      }
     ],
     "pricingEditorial": {
       "eyebrow": "Prezzi",
@@ -534,6 +611,11 @@
       "inProgress": "In corso",
       "noDeals": "Nessuna trattativa questa settimana.",
       "viewResults": "Vedi risultati"
+    },
+    "trial": {
+      "expiredTitle": "La prova gratuita di 3 giorni è terminata.",
+      "expiredText": "I tuoi dati sono al sicuro. Passa a Pro o Premium per riattivare prospezione, agenti IA, campagne e automazioni.",
+      "upgrade": "Passa a un piano"
     }
   },
   "prospecting": {
@@ -616,7 +698,8 @@
     "errors": {
       "SCRAPER_NOT_CONFIGURED": "Il worker di scraping non è configurato. Imposta SCRAPER_API_URL e avvia il servizio Google Maps Scraper.",
       "WORKER_ERROR": "Il worker di scraping non risponde. Verifica che il servizio sia attivo.",
-      "INVALID_QUERY": "Inserisci una descrizione di almeno 3 caratteri oppure seleziona un settore."
+      "INVALID_QUERY": "Inserisci una descrizione di almeno 3 caratteri oppure seleziona un settore.",
+      "TRIAL_EXPIRED": "La prova gratuita è terminata. Passa a un piano per riattivare questa funzionalità."
     }
   },
   "leads": {
@@ -697,7 +780,8 @@
       "AI_NOT_CONFIGURED": "L'IA non è configurata. Imposta ANTHROPIC_API_KEY per usare la qualificazione.",
       "INSUFFICIENT_CREDITS": "Crediti IA insufficienti. Passa a un piano superiore o attendi il rinnovo.",
       "AGENT_FAILED": "L'agente non è riuscito a completare l'analisi. Nessun credito addebitato.",
-      "NOT_FOUND": "Lead non trovato."
+      "NOT_FOUND": "Lead non trovato.",
+      "TRIAL_EXPIRED": "La prova gratuita è terminata. Passa a un piano per riattivare questa funzionalità."
     },
     "contactEmail": "Contatta via e-mail",
     "contactWhatsapp": "Contatta via WhatsApp",
@@ -797,7 +881,8 @@
       "NOT_FOUND": "Conversazione non trovata.",
       "AI_NOT_CONFIGURED": "L'IA non è configurata. Imposta ANTHROPIC_API_KEY.",
       "INSUFFICIENT_CREDITS": "Crediti IA insufficienti.",
-      "AGENT_FAILED": "L'agente non è riuscito a generare un suggerimento. Nessun credito addebitato."
+      "AGENT_FAILED": "L'agente non è riuscito a generare un suggerimento. Nessun credito addebitato.",
+      "TRIAL_EXPIRED": "La prova gratuita è terminata. Passa a un piano per riattivare questa funzionalità."
     }
   },
   "segments": {
@@ -1311,7 +1396,8 @@
       "NO_SEGMENT": "La campagna non ha un segmento di destinatari.",
       "AI_NOT_CONFIGURED": "L'IA non è configurata. Imposta ANTHROPIC_API_KEY.",
       "INSUFFICIENT_CREDITS": "Crediti IA insufficienti.",
-      "AGENT_FAILED": "L'agente non è riuscito a scrivere la campagna. Nessun credito addebitato."
+      "AGENT_FAILED": "L'agente non è riuscito a scrivere la campagna. Nessun credito addebitato.",
+      "TRIAL_EXPIRED": "La prova gratuita è terminata. Passa a un piano per riattivare questa funzionalità."
     }
   },
   "legal": {
